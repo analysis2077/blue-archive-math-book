@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{ba-ornament-boxes}
+
+\newbox\BAOBMetricBox
+\newdimen\BAOBMetricHeight
+\newdimen\BAOBMetricLower
+\newdimen\BAOBMetricUpper
+
+\newcommand{\BAOBCheckDefaultHeight}[1]{%
+  \setbox\BAOBMetricBox=\vbox{%
+    \hsize=120mm
+    \linewidth=120mm
+    \csname tcolorbox#1\endcsname[before skip=0pt,after skip=0pt]
+      Height metric test
+    \csname endtcolorbox#1\endcsname
+  }%
+  \BAOBMetricHeight=\ht\BAOBMetricBox
+  \advance\BAOBMetricHeight by \dp\BAOBMetricBox
+  \typeout{BAOB-METRIC-#1: \the\BAOBMetricHeight}%
+  \BAOBMetricLower=28mm \advance\BAOBMetricLower by -.1pt
+  \BAOBMetricUpper=28mm \advance\BAOBMetricUpper by .1pt
+  \ifdim\BAOBMetricHeight<\BAOBMetricLower
+    \PackageError{ornament-boxes-metrics}{Box #1 is shorter than 28mm}{}
+  \fi
+  \ifdim\BAOBMetricHeight>\BAOBMetricUpper
+    \PackageError{ornament-boxes-metrics}{Box #1 is taller than 28mm}{}
+  \fi
+}
+
+\begin{document}
+\BAOBCheckDefaultHeight{1}
+\BAOBCheckDefaultHeight{2}
+\BAOBCheckDefaultHeight{3}
+\BAOBCheckDefaultHeight{4}
+\BAOBCheckDefaultHeight{5}
+\BAOBCheckDefaultHeight{6}
+\BAOBCheckDefaultHeight{7}
+
+\BASetOrnamentBoxHeight{30mm}
+\begin{tcolorbox3}Global height override smoke test.\end{tcolorbox3}
+\BAResetOrnamentBoxHeight
+\begin{tcolorbox3}Default height reset smoke test.\end{tcolorbox3}
+\end{document}

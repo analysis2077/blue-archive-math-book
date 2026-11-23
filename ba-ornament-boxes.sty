@@ -1,0 +1,481 @@
+% ba-ornament-boxes.sty -- Independent Blue Archive ornament boxes
+% Version 1.1.0 (2026/11/23)
+%
+% Seven fixed-height, unnumbered, unbreakable quotation/reflection boxes.
+% The package is deliberately independent of ba-book.cls, the BA theme layer,
+% and the theorem counter system.  Every colour, length, style, and drawing
+% command owned by this package uses the BAOB namespace.
+%
+% v1.1.0 renames the public environments from tcolorbox1 ... tcolorbox7 to
+% BAOrnamentSchale ... BAOrnamentAbydos.  The old numeric names remain as
+% deprecated aliases bound to identical styles.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ba-ornament-boxes}[2026/11/23 v1.1.0 Independent BA ornament boxes]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% --------------------------------------------------------------------------
+% Private colour system.  No BATheme* colour is read or changed here.
+% --------------------------------------------------------------------------
+\definecolor{BAOBInk}{HTML}{263442}
+
+\definecolor{BAOBSchaleBlue}{HTML}{2E78C4}
+\definecolor{BAOBSchaleCyan}{HTML}{63C7E8}
+\definecolor{BAOBSchalePaper}{HTML}{F4FAFF}
+
+\definecolor{BAOBMillenniumCore}{HTML}{7255B5}
+\definecolor{BAOBMillenniumTrace}{HTML}{A99ADF}
+\definecolor{BAOBMillenniumNode}{HTML}{66C6E4}
+\definecolor{BAOBMillenniumPaper}{HTML}{F8F5FF}
+
+\definecolor{BAOBTrinityGold}{HTML}{C7972F}
+\definecolor{BAOBTrinityBlue}{HTML}{78AAD1}
+\definecolor{BAOBTrinityPaper}{HTML}{FFFDF5}
+
+\definecolor{BAOBGehennaCharcoal}{HTML}{333035}
+\definecolor{BAOBGehennaRed}{HTML}{A5262D}
+\definecolor{BAOBGehennaFlame}{HTML}{D85A62}
+\definecolor{BAOBGehennaPaper}{HTML}{FFF7F7}
+
+\definecolor{BAOBShanhaijingJade}{HTML}{397A64}
+\definecolor{BAOBShanhaijingCinnabar}{HTML}{C53D37}
+\definecolor{BAOBShanhaijingCloud}{HTML}{79AA98}
+\definecolor{BAOBShanhaijingPaper}{HTML}{FFFCF4}
+
+\definecolor{BAOBHyakkiyakoIndigo}{HTML}{405B91}
+\definecolor{BAOBHyakkiyakoSakura}{HTML}{D56068}
+\definecolor{BAOBHyakkiyakoWave}{HTML}{91A2C5}
+\definecolor{BAOBHyakkiyakoPaper}{HTML}{FFF7FA}
+
+\definecolor{BAOBAbydosOchre}{HTML}{C7902D}
+\definecolor{BAOBAbydosOasis}{HTML}{319AA6}
+\definecolor{BAOBAbydosSand}{HTML}{E3BC6A}
+\definecolor{BAOBAbydosPaper}{HTML}{FFFBF1}
+
+% --------------------------------------------------------------------------
+% Public size control.  Local tcolorbox options can still override height.
+% --------------------------------------------------------------------------
+\newlength\BAOBDefaultHeight
+\setlength\BAOBDefaultHeight{28mm}
+
+\newcommand{\BASetOrnamentBoxHeight}[1]{%
+  \setlength\BAOBDefaultHeight{#1}%
+}
+\newcommand{\BAResetOrnamentBoxHeight}{%
+  \setlength\BAOBDefaultHeight{28mm}%
+}
+
+% --------------------------------------------------------------------------
+% Namespaced TikZ styles.  Decorations use only elementary paths.
+% --------------------------------------------------------------------------
+\tikzset{
+  ba ornament/fine/.style={line width=.34pt,line cap=round,line join=round},
+  ba ornament/medium/.style={line width=.55pt,line cap=round,line join=round},
+  ba ornament/strong/.style={line width=.82pt,line cap=round,line join=round},
+  ba ornament/node/.style={circle,inner sep=0pt,minimum size=1.7pt},
+}
+
+% A common inner frame, inset far enough to remain clear of the physical rule.
+\newcommand{\BAOB@innerframe}[2][.34pt]{%
+  \draw[#2,line width=#1]
+    ([xshift=1.25mm,yshift=-1.25mm]frame.north west)
+    rectangle
+    ([xshift=-1.25mm,yshift=1.25mm]frame.south east);%
+}
+
+% 1. Schale: archive HUD, grouped scan ticks, and a single halo.
+\newcommand{\BAOB@draw@schale}{%
+  \BAOB@innerframe{BAOBSchaleCyan}%
+  \draw[BAOBSchaleBlue,ba ornament/strong]
+    ([xshift=1.25mm,yshift=-7.3mm]frame.north west) --
+    ([xshift=1.25mm,yshift=-1.25mm]frame.north west) --
+    ([xshift=8.2mm,yshift=-1.25mm]frame.north west);
+  \draw[BAOBSchaleBlue,ba ornament/strong]
+    ([xshift=-8.2mm,yshift=-1.25mm]frame.north east) --
+    ([xshift=-1.25mm,yshift=-1.25mm]frame.north east) --
+    ([xshift=-1.25mm,yshift=-7.3mm]frame.north east);
+  \draw[BAOBSchaleBlue,ba ornament/strong]
+    ([xshift=1.25mm,yshift=7.3mm]frame.south west) --
+    ([xshift=1.25mm,yshift=1.25mm]frame.south west) --
+    ([xshift=8.2mm,yshift=1.25mm]frame.south west);
+  \draw[BAOBSchaleBlue,ba ornament/strong]
+    ([xshift=-8.2mm,yshift=1.25mm]frame.south east) --
+    ([xshift=-1.25mm,yshift=1.25mm]frame.south east) --
+    ([xshift=-1.25mm,yshift=7.3mm]frame.south east);
+  \draw[BAOBSchaleBlue,ba ornament/medium]
+    ([yshift=-3.7mm]frame.north) circle (1.85mm);
+  \draw[BAOBSchaleCyan,ba ornament/fine]
+    ([yshift=-3.7mm]frame.north) circle (.68mm);
+  \foreach \x/\h in {22/1.3,25/2.0,28/1.3,31/2.0,34/1.3}{%
+    \draw[BAOBSchaleCyan,ba ornament/fine]
+      ([xshift=\x mm,yshift=-1.3mm]frame.north west) -- ++(0,-\h mm);
+    \draw[BAOBSchaleCyan,ba ornament/fine]
+      ([xshift=-\x mm,yshift=-1.3mm]frame.north east) -- ++(0,-\h mm);
+  }%
+  \foreach \y in {-3.2,0,3.2}{%
+    \draw[BAOBSchaleCyan,ba ornament/fine]
+      ([xshift=1.3mm,yshift=\y mm]frame.west) -- ++(2.2mm,0);
+    \draw[BAOBSchaleCyan,ba ornament/fine]
+      ([xshift=-1.3mm,yshift=\y mm]frame.east) -- ++(-2.2mm,0);
+  }%
+}
+
+% 2. Millennium: sparse orthogonal circuits and two hand-drawn chip cores.
+\newcommand{\BAOB@millenniumhex}[1]{%
+  \draw[BAOBMillenniumCore,ba ornament/medium]
+    ($(#1)+(0:3.25mm)$) -- ($(#1)+(60:3.25mm)$) --
+    ($(#1)+(120:3.25mm)$) -- ($(#1)+(180:3.25mm)$) --
+    ($(#1)+(240:3.25mm)$) -- ($(#1)+(300:3.25mm)$) -- cycle;
+  \draw[BAOBMillenniumTrace,ba ornament/fine] (#1) circle (1.15mm);
+  \fill[BAOBMillenniumNode] (#1) circle (.48mm);
+}
+\newcommand{\BAOB@draw@millennium}{%
+  \BAOB@innerframe{BAOBMillenniumTrace}%
+  \coordinate (BAOB@ML) at ([xshift=8.1mm]frame.west);
+  \coordinate (BAOB@MR) at ([xshift=-8.1mm]frame.east);
+  \BAOB@millenniumhex{BAOB@ML}%
+  \BAOB@millenniumhex{BAOB@MR}%
+  \draw[BAOBMillenniumCore,ba ornament/medium]
+    ([xshift=13mm,yshift=-3.2mm]frame.north west) -- ++(4.5mm,0) --
+    ++(2.2mm,-2.0mm) -- ++(7.0mm,0) -- ++(2.2mm,2.0mm) -- ++(6.5mm,0);
+  \draw[BAOBMillenniumTrace,ba ornament/fine]
+    ([xshift=15mm,yshift=3.5mm]frame.south west) -- ++(5.5mm,0) --
+    ++(2.0mm,1.8mm) -- ++(5.8mm,0) -- ++(2.0mm,-1.8mm) -- ++(5.0mm,0);
+  \draw[BAOBMillenniumCore,ba ornament/medium]
+    ([xshift=-13mm,yshift=-3.2mm]frame.north east) -- ++(-4.5mm,0) --
+    ++(-2.2mm,-2.0mm) -- ++(-7.0mm,0) -- ++(-2.2mm,2.0mm) -- ++(-6.5mm,0);
+  \draw[BAOBMillenniumTrace,ba ornament/fine]
+    ([xshift=-15mm,yshift=3.5mm]frame.south east) -- ++(-5.5mm,0) --
+    ++(-2.0mm,1.8mm) -- ++(-5.8mm,0) -- ++(-2.0mm,-1.8mm) -- ++(-5.0mm,0);
+  \foreach \p in {([xshift=13mm,yshift=-3.2mm]frame.north west),
+                    ([xshift=35.4mm,yshift=-3.2mm]frame.north west),
+                    ([xshift=-13mm,yshift=-3.2mm]frame.north east),
+                    ([xshift=-35.4mm,yshift=-3.2mm]frame.north east),
+                    ([xshift=15mm,yshift=3.5mm]frame.south west),
+                    ([xshift=-15mm,yshift=3.5mm]frame.south east)}{%
+    \fill[BAOBMillenniumNode] \p circle (.55mm);
+  }%
+  \draw[BAOBMillenniumCore,ba ornament/medium]
+    ([xshift=1.3mm,yshift=-6.2mm]frame.north west) --
+    ([xshift=6.2mm,yshift=-1.3mm]frame.north west) --
+    ([xshift=10.0mm,yshift=-1.3mm]frame.north west);
+  \draw[BAOBMillenniumCore,ba ornament/medium]
+    ([xshift=-1.3mm,yshift=6.2mm]frame.south east) --
+    ([xshift=-6.2mm,yshift=1.3mm]frame.south east) --
+    ([xshift=-10.0mm,yshift=1.3mm]frame.south east);
+}
+
+% 3. Trinity: restrained Gothic arches, rose window, wing lines, and diamond.
+\newcommand{\BAOB@draw@trinity}{%
+  \BAOB@innerframe{BAOBTrinityBlue}%
+  \coordinate (BAOB@Rose) at ([yshift=-4.1mm]frame.north);
+  \draw[BAOBTrinityGold,ba ornament/medium] (BAOB@Rose) circle (2.35mm);
+  \draw[BAOBTrinityBlue,ba ornament/fine] (BAOB@Rose) circle (.70mm);
+  \foreach \a in {0,60,...,300}{%
+    \draw[BAOBTrinityGold,ba ornament/fine]
+      ($(BAOB@Rose)+(\a:.75mm)$) -- ($(BAOB@Rose)+(\a:2.20mm)$);
+  }%
+  \draw[BAOBTrinityGold,ba ornament/medium]
+    ([xshift=2.0mm,yshift=2.0mm]frame.south west)
+      .. controls ([xshift=1.8mm]frame.west) and
+                  ([xshift=4.0mm,yshift=-4.4mm]frame.north west) ..
+    ([xshift=6.5mm,yshift=-2.0mm]frame.north west)
+      .. controls ([xshift=9.0mm,yshift=-4.4mm]frame.north west) and
+                  ([xshift=11.2mm]frame.west) ..
+    ([xshift=11.0mm,yshift=2.0mm]frame.south west);
+  \draw[BAOBTrinityBlue,ba ornament/fine]
+    ([xshift=3.3mm,yshift=2.0mm]frame.south west)
+      .. controls ([xshift=3.1mm]frame.west) and
+                  ([xshift=5.0mm,yshift=-5.0mm]frame.north west) ..
+    ([xshift=6.5mm,yshift=-3.1mm]frame.north west)
+      .. controls ([xshift=8.0mm,yshift=-5.0mm]frame.north west) and
+                  ([xshift=9.9mm]frame.west) ..
+    ([xshift=9.7mm,yshift=2.0mm]frame.south west);
+  \draw[BAOBTrinityGold,ba ornament/medium]
+    ([xshift=-2.0mm,yshift=2.0mm]frame.south east)
+      .. controls ([xshift=-1.8mm]frame.east) and
+                  ([xshift=-4.0mm,yshift=-4.4mm]frame.north east) ..
+    ([xshift=-6.5mm,yshift=-2.0mm]frame.north east)
+      .. controls ([xshift=-9.0mm,yshift=-4.4mm]frame.north east) and
+                  ([xshift=-11.2mm]frame.east) ..
+    ([xshift=-11.0mm,yshift=2.0mm]frame.south east);
+  \draw[BAOBTrinityBlue,ba ornament/fine]
+    ([xshift=-3.3mm,yshift=2.0mm]frame.south east)
+      .. controls ([xshift=-3.1mm]frame.east) and
+                  ([xshift=-5.0mm,yshift=-5.0mm]frame.north east) ..
+    ([xshift=-6.5mm,yshift=-3.1mm]frame.north east)
+      .. controls ([xshift=-8.0mm,yshift=-5.0mm]frame.north east) and
+                  ([xshift=-9.9mm]frame.east) ..
+    ([xshift=-9.7mm,yshift=2.0mm]frame.south east);
+  \draw[BAOBTrinityBlue,ba ornament/fine]
+    ([xshift=-4mm,yshift=2.4mm]frame.south)
+      .. controls ([xshift=-8mm,yshift=4.8mm]frame.south) and
+                  ([xshift=-14mm,yshift=1.8mm]frame.south) ..
+    ([xshift=-18mm,yshift=3.4mm]frame.south);
+  \draw[BAOBTrinityBlue,ba ornament/fine]
+    ([xshift=4mm,yshift=2.4mm]frame.south)
+      .. controls ([xshift=8mm,yshift=4.8mm]frame.south) and
+                  ([xshift=14mm,yshift=1.8mm]frame.south) ..
+    ([xshift=18mm,yshift=3.4mm]frame.south);
+  \draw[BAOBTrinityGold,ba ornament/medium]
+    ([yshift=1.3mm]frame.south) ++(0,1.2mm) -- ++(1.4mm,1.4mm) --
+    ++(-1.4mm,1.4mm) -- ++(-1.4mm,-1.4mm) -- cycle;
+}
+
+% 4. Gehenna: complete charcoal frame plus broken red lines and sharp armour.
+\newcommand{\BAOB@draw@gehenna}{%
+  \draw[BAOBGehennaRed,ba ornament/medium]
+    ([xshift=9.0mm,yshift=-1.3mm]frame.north west) --
+    ([xshift=-18mm,yshift=-1.3mm]frame.north);
+  \draw[BAOBGehennaRed,ba ornament/medium]
+    ([xshift=18mm,yshift=-1.3mm]frame.north) --
+    ([xshift=-9.0mm,yshift=-1.3mm]frame.north east);
+  \draw[BAOBGehennaRed,ba ornament/medium]
+    ([xshift=9.0mm,yshift=1.3mm]frame.south west) --
+    ([xshift=-18mm,yshift=1.3mm]frame.south);
+  \draw[BAOBGehennaRed,ba ornament/medium]
+    ([xshift=18mm,yshift=1.3mm]frame.south) --
+    ([xshift=-9.0mm,yshift=1.3mm]frame.south east);
+  \draw[BAOBGehennaRed,ba ornament/fine]
+    ([xshift=1.3mm,yshift=-9mm]frame.north west) --
+    ([xshift=1.3mm,yshift=9mm]frame.south west);
+  \draw[BAOBGehennaRed,ba ornament/fine]
+    ([xshift=-1.3mm,yshift=-9mm]frame.north east) --
+    ([xshift=-1.3mm,yshift=9mm]frame.south east);
+  \fill[BAOBGehennaCharcoal]
+    ([xshift=1.25mm,yshift=-1.25mm]frame.north west) -- ++(7mm,0) --
+    ++(-2.5mm,-2.5mm) -- ++(-4.5mm,0) -- cycle;
+  \fill[BAOBGehennaCharcoal]
+    ([xshift=-1.25mm,yshift=-1.25mm]frame.north east) -- ++(-7mm,0) --
+    ++(2.5mm,-2.5mm) -- ++(4.5mm,0) -- cycle;
+  \fill[BAOBGehennaCharcoal]
+    ([xshift=1.25mm,yshift=1.25mm]frame.south west) -- ++(7mm,0) --
+    ++(-2.5mm,2.5mm) -- ++(-4.5mm,0) -- cycle;
+  \fill[BAOBGehennaCharcoal]
+    ([xshift=-1.25mm,yshift=1.25mm]frame.south east) -- ++(-7mm,0) --
+    ++(2.5mm,2.5mm) -- ++(4.5mm,0) -- cycle;
+  \draw[BAOBGehennaCharcoal,ba ornament/medium]
+    ([xshift=4.2mm,yshift=-4.2mm]frame.north west)
+      .. controls ++(-.2mm,-2.4mm) and ++(-2.1mm,-.4mm) .. ++(-1.4mm,-4.2mm);
+  \draw[BAOBGehennaCharcoal,ba ornament/medium]
+    ([xshift=-4.2mm,yshift=-4.2mm]frame.north east)
+      .. controls ++(.2mm,-2.4mm) and ++(2.1mm,-.4mm) .. ++(1.4mm,-4.2mm);
+  \draw[BAOBGehennaFlame,ba ornament/medium]
+    ([xshift=4.0mm,yshift=1.5mm]frame.south west)
+      .. controls ++(1.2mm,3.6mm) and ++(-.7mm,5.0mm) .. ++(3.2mm,6.2mm)
+      .. controls ++(.6mm,-3.1mm) and ++(-.6mm,-2.2mm) .. ++(2.8mm,-4.7mm);
+  \draw[BAOBGehennaFlame,ba ornament/medium]
+    ([xshift=-4.0mm,yshift=1.5mm]frame.south east)
+      .. controls ++(-1.2mm,3.6mm) and ++(.7mm,5.0mm) .. ++(-3.2mm,6.2mm)
+      .. controls ++(-.6mm,-3.1mm) and ++(.6mm,-2.2mm) .. ++(-2.8mm,-4.7mm);
+}
+
+% 5. Shanhaijing: geometric meanders, jade bi discs, seals, and cloud lines.
+\newcommand{\BAOB@draw@shanhaijing}{%
+  \BAOB@innerframe{BAOBShanhaijingJade}%
+  \draw[BAOBShanhaijingJade,ba ornament/strong]
+    ([xshift=1.4mm,yshift=-8.8mm]frame.north west) -- ++(0,7.4mm) --
+    ++(8.0mm,0) -- ++(0,-2.2mm) -- ++(-5.2mm,0) --
+    ++(0,-4.1mm) -- ++(3.0mm,0) -- ++(0,2.0mm) -- ++(-1.2mm,0);
+  \draw[BAOBShanhaijingJade,ba ornament/strong]
+    ([xshift=-1.4mm,yshift=-8.8mm]frame.north east) -- ++(0,7.4mm) --
+    ++(-8.0mm,0) -- ++(0,-2.2mm) -- ++(5.2mm,0) --
+    ++(0,-4.1mm) -- ++(-3.0mm,0) -- ++(0,2.0mm) -- ++(1.2mm,0);
+  \draw[BAOBShanhaijingJade,ba ornament/strong]
+    ([xshift=1.4mm,yshift=8.8mm]frame.south west) -- ++(0,-7.4mm) --
+    ++(8.0mm,0) -- ++(0,2.2mm) -- ++(-5.2mm,0) --
+    ++(0,4.1mm) -- ++(3.0mm,0) -- ++(0,-2.0mm) -- ++(-1.2mm,0);
+  \draw[BAOBShanhaijingJade,ba ornament/strong]
+    ([xshift=-1.4mm,yshift=8.8mm]frame.south east) -- ++(0,-7.4mm) --
+    ++(-8.0mm,0) -- ++(0,2.2mm) -- ++(5.2mm,0) --
+    ++(0,4.1mm) -- ++(-3.0mm,0) -- ++(0,-2.0mm) -- ++(1.2mm,0);
+  \coordinate (BAOB@JL) at ([xshift=7.1mm]frame.west);
+  \coordinate (BAOB@JR) at ([xshift=-7.1mm]frame.east);
+  \draw[BAOBShanhaijingJade,ba ornament/medium] (BAOB@JL) circle (3.05mm);
+  \draw[BAOBShanhaijingJade,ba ornament/fine] (BAOB@JL) circle (1.40mm);
+  \draw[BAOBShanhaijingJade,ba ornament/medium] (BAOB@JR) circle (3.05mm);
+  \draw[BAOBShanhaijingJade,ba ornament/fine] (BAOB@JR) circle (1.40mm);
+  \draw[BAOBShanhaijingCinnabar,ba ornament/medium]
+    ([xshift=13.5mm,yshift=-3.0mm]frame.north west) rectangle ++(2.8mm,-2.8mm);
+  \draw[BAOBShanhaijingCinnabar,ba ornament/medium]
+    ([xshift=-13.5mm,yshift=-3.0mm]frame.north east) rectangle ++(-2.8mm,-2.8mm);
+  \draw[BAOBShanhaijingCloud,ba ornament/fine]
+    ([xshift=15mm,yshift=3.0mm]frame.south west)
+      .. controls ++(4mm,3mm) and ++(-3mm,3mm) .. ++(8mm,0)
+      .. controls ++(3mm,-2mm) and ++(-2mm,-2mm) .. ++(6mm,0);
+  \draw[BAOBShanhaijingCloud,ba ornament/fine]
+    ([xshift=-15mm,yshift=3.0mm]frame.south east)
+      .. controls ++(-4mm,3mm) and ++(3mm,3mm) .. ++(-8mm,0)
+      .. controls ++(-3mm,-2mm) and ++(2mm,-2mm) .. ++(-6mm,0);
+}
+
+% 6. Hyakkiyako: clipped seigaiha corners, a five-petal blossom, and a knot.
+\newcommand{\BAOB@draw@hyakkiyako}{%
+  \BAOB@innerframe{BAOBHyakkiyakoSakura}%
+  \begin{tcbclipframe}
+    \begin{scope}[shift={(frame.north west)},x=1mm,y=1mm]
+      \foreach \r in {0,1,2}{%
+        \foreach \c in {0,1,2,3,4}{%
+          \draw[BAOBHyakkiyakoWave,ba ornament/fine]
+            ({-1+4*\c-2*\r},{-1.4-2.25*\r}) arc[start angle=180,end angle=0,radius=2mm];
+        }%
+      }%
+    \end{scope}
+    \begin{scope}[shift={(frame.south east)},x=1mm,y=1mm]
+      \foreach \r in {0,1,2}{%
+        \foreach \c in {0,1,2,3,4}{%
+          \draw[BAOBHyakkiyakoWave,ba ornament/fine]
+            ({1-4*\c+2*\r},{1.4+2.25*\r}) arc[start angle=0,end angle=180,radius=2mm];
+        }%
+      }%
+    \end{scope}
+  \end{tcbclipframe}
+  \coordinate (BAOB@Sakura) at ([yshift=-4.0mm]frame.north);
+  \begin{scope}[shift={(BAOB@Sakura)}]
+    \foreach \a in {18,90,162,234,306}{%
+      \begin{scope}[rotate=\a]
+        \draw[BAOBHyakkiyakoSakura,ba ornament/fine]
+          (0,.55mm)
+            .. controls (-.85mm,1.15mm) and (-.72mm,2.35mm) .. (0,2.75mm)
+            .. controls (.72mm,2.35mm) and (.85mm,1.15mm) .. (0,.55mm) -- cycle;
+      \end{scope}
+    }%
+    \fill[BAOBHyakkiyakoSakura] (0,0) circle (.52mm);
+  \end{scope}
+  \draw[BAOBHyakkiyakoSakura,ba ornament/fine]
+    ([xshift=-7mm,yshift=2.3mm]frame.south) --
+    ([xshift=-3mm,yshift=4.2mm]frame.south) --
+    ([yshift=2.3mm]frame.south) --
+    ([xshift=3mm,yshift=4.2mm]frame.south) --
+    ([xshift=7mm,yshift=2.3mm]frame.south);
+  \fill[BAOBHyakkiyakoIndigo] ([xshift=-7mm,yshift=2.3mm]frame.south) circle (.48mm);
+  \fill[BAOBHyakkiyakoIndigo] ([xshift=7mm,yshift=2.3mm]frame.south) circle (.48mm);
+}
+
+% 7. Abydos: a small sun, open dunes, ruin triangles, and sparse sand points.
+\newcommand{\BAOB@draw@abydos}{%
+  \BAOB@innerframe{BAOBAbydosOasis}%
+  \coordinate (BAOB@Sun) at ([yshift=-4.5mm]frame.north);
+  \draw[BAOBAbydosOchre,ba ornament/medium] (BAOB@Sun) circle (1.65mm);
+  \foreach \a in {0,45,...,315}{%
+    \draw[BAOBAbydosOchre,ba ornament/fine]
+      ($(BAOB@Sun)+(\a:2.25mm)$) -- ($(BAOB@Sun)+(\a:3.45mm)$);
+  }%
+  \draw[BAOBAbydosSand,ba ornament/medium]
+    ([xshift=13mm,yshift=2.0mm]frame.south west)
+      .. controls ([xshift=27mm,yshift=7.0mm]frame.south west) and
+                  ([xshift=-28mm,yshift=5.5mm]frame.south) ..
+    ([xshift=-11mm,yshift=2.0mm]frame.south);
+  \draw[BAOBAbydosSand,ba ornament/medium]
+    ([xshift=-13mm,yshift=2.0mm]frame.south east)
+      .. controls ([xshift=-27mm,yshift=7.0mm]frame.south east) and
+                  ([xshift=28mm,yshift=5.5mm]frame.south) ..
+    ([xshift=11mm,yshift=2.0mm]frame.south);
+  \draw[BAOBAbydosOasis,ba ornament/medium]
+    ([xshift=4mm,yshift=2mm]frame.south west) -- ++(4.2mm,5.0mm) -- ++(4.2mm,-5.0mm) -- cycle;
+  \draw[BAOBAbydosOchre,ba ornament/fine]
+    ([xshift=8mm,yshift=2mm]frame.south west) -- ++(3.0mm,3.4mm) -- ++(3.0mm,-3.4mm) -- cycle;
+  \draw[BAOBAbydosOasis,ba ornament/medium]
+    ([xshift=-4mm,yshift=2mm]frame.south east) -- ++(-4.2mm,5.0mm) -- ++(-4.2mm,-5.0mm) -- cycle;
+  \draw[BAOBAbydosOchre,ba ornament/fine]
+    ([xshift=-8mm,yshift=2mm]frame.south east) -- ++(-3.0mm,3.4mm) -- ++(-3.0mm,-3.4mm) -- cycle;
+  \foreach \y/\r in {-3.4/.42,0/.58,3.4/.42}{%
+    \fill[BAOBAbydosSand] ([xshift=3.1mm,yshift=\y mm]frame.west) circle (\r pt);
+    \fill[BAOBAbydosSand] ([xshift=-3.1mm,yshift=\y mm]frame.east) circle (\r pt);
+  }%
+}
+
+% --------------------------------------------------------------------------
+% Common tcolorbox geometry and seven independent style bindings.
+% User options are deliberately last in each environment and therefore win.
+% --------------------------------------------------------------------------
+\tcbset{
+  ba ornament/base/.style={
+    enhanced,
+    % tcolorbox is unbreakable by default.  The breakable library is not
+    % loaded, so this fixed-height package cannot silently become breakable.
+    width=\linewidth,
+    height=\BAOBDefaultHeight,
+    valign=center,
+    halign=center,
+    sharp corners,
+    boxrule=.55pt,
+    boxsep=0pt,
+    left=18mm,
+    right=18mm,
+    top=4.6mm,
+    bottom=4.6mm,
+    before skip=6pt plus 1.5pt minus .5pt,
+    after skip=6pt plus 1.5pt minus .5pt,
+    fontupper=\normalfont\normalsize,
+    coltext=BAOBInk,
+  },
+  ba ornament/schale/.style={
+    ba ornament/base,
+    colback=BAOBSchalePaper,
+    colframe=BAOBSchaleBlue,
+    overlay={\BAOB@draw@schale},
+  },
+  ba ornament/millennium/.style={
+    ba ornament/base,
+    colback=BAOBMillenniumPaper,
+    colframe=BAOBMillenniumCore,
+    overlay={\BAOB@draw@millennium},
+  },
+  ba ornament/trinity/.style={
+    ba ornament/base,
+    colback=BAOBTrinityPaper,
+    colframe=BAOBTrinityGold,
+    overlay={\BAOB@draw@trinity},
+  },
+  ba ornament/gehenna/.style={
+    ba ornament/base,
+    colback=BAOBGehennaPaper,
+    colframe=BAOBGehennaCharcoal,
+    overlay={\BAOB@draw@gehenna},
+  },
+  ba ornament/shanhaijing/.style={
+    ba ornament/base,
+    colback=BAOBShanhaijingPaper,
+    colframe=BAOBShanhaijingJade,
+    overlay={\BAOB@draw@shanhaijing},
+  },
+  ba ornament/hyakkiyako/.style={
+    ba ornament/base,
+    colback=BAOBHyakkiyakoPaper,
+    colframe=BAOBHyakkiyakoIndigo,
+    overlay={\BAOB@draw@hyakkiyako},
+  },
+  ba ornament/abydos/.style={
+    ba ornament/base,
+    colback=BAOBAbydosPaper,
+    colframe=BAOBAbydosOchre,
+    overlay={\BAOB@draw@abydos},
+  },
+}
+
+% v1.1.0 public environment names.
+\newtcolorbox{BAOrnamentSchale}[1][]{ba ornament/schale,#1}
+\newtcolorbox{BAOrnamentMillennium}[1][]{ba ornament/millennium,#1}
+\newtcolorbox{BAOrnamentTrinity}[1][]{ba ornament/trinity,#1}
+\newtcolorbox{BAOrnamentGehenna}[1][]{ba ornament/gehenna,#1}
+\newtcolorbox{BAOrnamentShanhaijing}[1][]{ba ornament/shanhaijing,#1}
+\newtcolorbox{BAOrnamentHyakkiyako}[1][]{ba ornament/hyakkiyako,#1}
+\newtcolorbox{BAOrnamentAbydos}[1][]{ba ornament/abydos,#1}
+
+% Deprecated numeric aliases kept for v1.0.0 source compatibility.
+% They bind to exactly the same styles as the named environments above.
+\newtcolorbox{tcolorbox1}[1][]{ba ornament/schale,#1}
+\newtcolorbox{tcolorbox2}[1][]{ba ornament/millennium,#1}
+\newtcolorbox{tcolorbox3}[1][]{ba ornament/trinity,#1}
+\newtcolorbox{tcolorbox4}[1][]{ba ornament/gehenna,#1}
+\newtcolorbox{tcolorbox5}[1][]{ba ornament/shanhaijing,#1}
+\newtcolorbox{tcolorbox6}[1][]{ba ornament/hyakkiyako,#1}
+\newtcolorbox{tcolorbox7}[1][]{ba ornament/abydos,#1}
+
+\endinput

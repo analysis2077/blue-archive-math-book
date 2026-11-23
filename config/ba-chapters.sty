@@ -1,0 +1,334 @@
+% config/ba-chapters.sty -- Cover, Part pages, Chapter banners, and Part appendices, v1.2.0
+% The current visual system follows this design:
+%   - cover uses the configured cover CG behind a light title panel;
+%   - the Part gate page uses the active Part CG, with a clean centered title only;
+%   - chapter art becomes a top banner occupying roughly the upper third of a page,
+%     after which the title and body content continue on the same page;
+%   - each numbered part may contain its own local appendix block, with
+%     appendix chapters numbered as <part>.A, <part>.B, ... without consuming
+%     the ordinary global chapter counter.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-chapters}[2026/09/02 v1.2.0 Multi-school chapters, Part ToC hooks, and inline appendices]
+
+\RequirePackage{config/ba-assets}
+\RequirePackage{xparse}
+\RequirePackage{tikz}
+\RequirePackage{eso-pic}
+\RequirePackage{needspace}
+
+\newcommand{\BA@SmallCaps}[1]{{\sffamily\bfseries #1}}
+
+\newlength{\BAChapterImageHeight}
+\setlength{\BAChapterImageHeight}{88mm}
+
+
+\newlength{\BAChapterReserve}
+\setlength{\BAChapterReserve}{66mm}
+
+% -----------------------------------------------------------------------------
+% Local per-part appendix mode.
+% -----------------------------------------------------------------------------
+% Ordinary chapters use a local per-part chapter counter: Chapter 1, Chapter 2,
+% ... restart inside every numbered Part.  Part appendices use a separate counter
+% so adding Appendix I.A after Part I does not affect the ordinary chapters of
+% Part II.  While appendix mode is active, \thechapter is temporarily interpreted
+% through the local appendix counter; section/equation/theorem numbers therefore
+% become I.A.1, I.A.2, etc.
+\newcounter{BApartappendix}[part]
+\renewcommand{\theBApartappendix}{\thepart.\Alph{BApartappendix}}
+% Short display used only for appendix section-level numbering and ToC entries.
+% Example: Appendix III.A keeps its full chapter identity, while its sections
+% are displayed as A.1, A.2, ... instead of III.A.1, III.A.2, ... .
+\newcommand{\theBApartappendixshort}{\Alph{BApartappendix}}
+\providecommand*{\theHBApartappendix}{partappendix.\arabic{part}.\arabic{BApartappendix}}
+\newif\ifBA@partappendix
+\BA@partappendixfalse
+
+% Restart ordinary chapter numbering from 1 inside each numbered Part.
+\@addtoreset{chapter}{part}
+
+\renewcommand{\thechapter}{\ifBA@partappendix\theBApartappendix\else\arabic{chapter}\fi}
+\providecommand*{\theHchapter}{\arabic{chapter}}
+\renewcommand*{\theHchapter}{\ifBA@partappendix partappendix.\arabic{part}.\arabic{BApartappendix}\else\arabic{part}.\arabic{chapter}\fi}
+
+% In part appendices, keep chapter numbers as III.A, III.B, ... so equations,
+% figures, theorem groups and hyperlinks remain globally unambiguous.  For
+% section-level labels, use the shorter A.1, A.2, ... style; this makes the
+% table of contents compact and visually closer to ordinary chapter sections.
+\let\BA@ordinarythesection\thesection
+\renewcommand{\thesection}{%
+  \ifBA@partappendix
+    \theBApartappendixshort.\arabic{section}%
+  \else
+    \BA@ordinarythesection
+  \fi
+}
+
+\providecommand*{\theHsection}{\theHchapter.\arabic{section}}
+\let\BA@ordinarytheHsection\theHsection
+\renewcommand*{\theHsection}{%
+  \ifBA@partappendix
+    partappendix.\arabic{part}.\arabic{BApartappendix}.\arabic{section}%
+  \else
+    \arabic{part}.\arabic{chapter}.\arabic{section}%
+  \fi
+}
+
+\providecommand*{\theHsubsection}{\theHsection.\arabic{subsection}}
+\let\BA@ordinarytheHsubsection\theHsubsection
+\renewcommand*{\theHsubsection}{%
+  \ifBA@partappendix
+    partappendix.\arabic{part}.\arabic{BApartappendix}.\arabic{section}.\arabic{subsection}%
+  \else
+    \arabic{part}.\arabic{chapter}.\arabic{section}.\arabic{subsection}%
+  \fi
+}
+
+\providecommand*{\theHsubsubsection}{\theHsubsection.\arabic{subsubsection}}
+\let\BA@ordinarytheHsubsubsection\theHsubsubsection
+\renewcommand*{\theHsubsubsection}{%
+  \ifBA@partappendix
+    partappendix.\arabic{part}.\arabic{BApartappendix}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}%
+  \else
+    \arabic{part}.\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}%
+  \fi
+}
+
+\newcommand{\BA@ChapterNumberTag}{%
+  \ifBA@partappendix APPENDIX~\thechapter\else\BA@chapterlabel\space\thechapter\fi
+}
+
+\newcommand{\BA@ResetChapterLevelCounters}{%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \setcounter{equation}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+  \@ifundefined{c@theorem}{}{\setcounter{theorem}{0}}%
+}
+
+% -----------------------------------------------------------------------------
+% Cover page.
+% -----------------------------------------------------------------------------
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \BA@PutBackgroundImage{\BA@coverimage}{1.00}
+    \fill[BAThemeWhite,opacity=0.20] (current page.south west) rectangle (current page.north east);
+
+    % A high-contrast but still light Schale title panel.
+    \fill[BAThemeWhite,opacity=0.88,rounded corners=15pt]
+      ([xshift=20mm,yshift=-62mm]current page.north west)
+      rectangle ([xshift=-20mm,yshift=-158mm]current page.north east);
+    \draw[BAThemeAccent,line width=2.4pt]
+      ([xshift=28mm,yshift=-149mm]current page.north west) --
+      ([xshift=-28mm,yshift=-149mm]current page.north east);
+    \draw[BAThemeDark!28,line width=0.7pt,rounded corners=15pt]
+      ([xshift=20mm,yshift=-62mm]current page.north west)
+      rectangle ([xshift=-20mm,yshift=-158mm]current page.north east);
+
+    \node[anchor=north west,align=left,text=BAThemeTitle]
+      at ([xshift=29mm,yshift=-76mm]current page.north west)
+      {\fontsize{11}{13}\selectfont\BA@SmallCaps{\BA@ThemeDisplayName}};
+
+    \node[anchor=north west,align=left,text=BAThemeDark,text width=0.72\paperwidth]
+      at ([xshift=29mm,yshift=-93mm]current page.north west)
+      {\fontsize{29}{35}\selectfont\sffamily\bfseries\BA@title};
+
+    \node[anchor=north west,align=left,text=BAThemeSecondary,text width=0.76\paperwidth]
+      at ([xshift=31mm,yshift=-129mm]current page.north west)
+      {\fontsize{14}{18}\selectfont\sffamily\BA@subtitle};
+
+    % Bottom archive info block.  It avoids character naming on the pure cover.
+    \fill[BAThemeDark,opacity=0.72,rounded corners=11pt]
+      ([xshift=22mm,yshift=24mm]current page.south west)
+      rectangle ([xshift=-22mm,yshift=61mm]current page.south east);
+    \draw[BAThemeAccent!85!white,line width=0.9pt,rounded corners=11pt]
+      ([xshift=22mm,yshift=24mm]current page.south west)
+      rectangle ([xshift=-22mm,yshift=61mm]current page.south east);
+
+    \node[anchor=west,align=left,text=BAThemeWhite]
+      at ([xshift=31mm,yshift=47mm]current page.south west)
+      {\fontsize{12}{15}\selectfont\sffamily\bfseries \BA@author\qquad
+       \fontsize{10}{13}\selectfont\sffamily \BA@affiliation};
+    \node[anchor=west,align=left,text=BAThemeWhite!86]
+      at ([xshift=31mm,yshift=34mm]current page.south west)
+      {\fontsize{9.5}{12}\selectfont\sffamily \BA@date};
+  \end{tikzpicture}%
+  \null
+  \end{titlepage}%
+  \clearpage
+}
+
+% -----------------------------------------------------------------------------
+% Part opening page.  The page is intentionally clean: only a centered part
+% number and title.  v1.2 may print a separate local ToC on the following page.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@PartOpeningPage}[2]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \BA@PutBackgroundImage{\BA@partimage}{1.00}
+    \fill[BAThemeWhite,opacity=0.14] (current page.south west) rectangle (current page.north east);
+
+    \fill[BAThemeWhite,opacity=0.86,rounded corners=14pt]
+      ([xshift=28mm,yshift=-78mm]current page.north west)
+      rectangle ([xshift=-28mm,yshift=-135mm]current page.north east);
+    \draw[BAThemeAccent,line width=2.2pt]
+      ([xshift=43mm,yshift=-126mm]current page.north west) --
+      ([xshift=-43mm,yshift=-126mm]current page.north east);
+    \draw[BAThemeDark!30,line width=0.7pt,rounded corners=14pt]
+      ([xshift=28mm,yshift=-78mm]current page.north west)
+      rectangle ([xshift=-28mm,yshift=-135mm]current page.north east);
+
+    \node[anchor=north,align=center,text=BAThemeTitle]
+      at ([yshift=-89mm]current page.north)
+      {\fontsize{13}{16}\selectfont\BA@SmallCaps{PART\ifstrempty{#2}{}{~#2}}};
+    \node[anchor=north,align=center,text=BAThemeDark,text width=0.74\paperwidth]
+      at ([yshift=-106mm]current page.north)
+      {\fontsize{30}{36}\selectfont\sffamily\bfseries #1};
+
+    % School logo badge.  The Schale mark supplied by the user is vertically
+    % oriented, so the badge becomes a compact archive card instead of a wide pill.
+    \fill[BAThemeWhite,opacity=0.90,rounded corners=9pt]
+      ([xshift=-58mm,yshift=12mm]current page.south east)
+      rectangle ([xshift=-14mm,yshift=56mm]current page.south east);
+    \draw[BAThemeDark!35,line width=0.55pt,rounded corners=9pt]
+      ([xshift=-58mm,yshift=12mm]current page.south east)
+      rectangle ([xshift=-14mm,yshift=56mm]current page.south east);
+    \node[anchor=center]
+      at ([xshift=-36mm,yshift=34mm]current page.south east)
+      {\BAThemeLogo[29mm]};
+  \end{tikzpicture}%
+  \null
+  \clearpage
+}
+
+\RenewDocumentCommand{\part}{s o m}{%
+  \BA@partappendixfalse
+  \setcounter{BApartappendix}{0}%
+  \IfBooleanTF{#1}{%
+    \BA@StopPartTOC
+    \BA@PartOpeningPage{#3}{}%
+  }{%
+    \refstepcounter{part}%
+    % Starting the next named partial ToC automatically closes the preceding
+    % one before any current-Part chapter entries are written.
+    \BA@StartPartTOC
+    \IfNoValueTF{#2}{%
+      \addcontentsline{toc}{part}{\protect\numberline{\thepart}#3}%
+    }{%
+      \addcontentsline{toc}{part}{\protect\numberline{\thepart}#2}%
+    }%
+    \BA@PartOpeningPage{#3}{\thepart}%
+    \BA@PrintPartTOC{#3}{\thepart}%
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Public Part appendix environment.
+% v1.2 deliberately has no appendix gate page and no synthetic ToC heading.
+% Appendix chapters follow the ordinary chapters directly and remain collected
+% in the current Part's global and local contents streams.
+% -----------------------------------------------------------------------------
+\NewDocumentEnvironment{BAPartAppendices}{O{Part Appendix}}{%
+  \clearpage
+  \BA@partappendixtrue
+  \setcounter{BApartappendix}{0}%
+}{%
+  \clearpage
+  \BA@partappendixfalse
+}
+
+
+% -----------------------------------------------------------------------------
+% Chapter banner.  The chapter title is no longer placed on a separate opening
+% page.  Instead, the image works like the VividBook-style top CG band.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@ChapterVisualStart}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \BA@PutTopBandImage{\BA@chapterimage}{\BAChapterImageHeight}{1.00}
+    \fill[BAThemeWhite,opacity=0.10]
+      (current page.north west) rectangle ([yshift=-\BAChapterImageHeight]current page.north east);
+    \fill[BAThemeDark,opacity=0.20]
+      (current page.north west) rectangle ([yshift=-\BAChapterImageHeight]current page.north east);
+    \draw[BAThemeAccent,line width=1.8pt]
+      ([yshift=-\BAChapterImageHeight]current page.north west) --
+      ([yshift=-\BAChapterImageHeight]current page.north east);
+  \end{tikzpicture}%
+
+  \vspace*{\BAChapterReserve}
+  \noindent
+  \begin{tikzpicture}
+    \node[anchor=north west,inner sep=0pt] (box) at (0,0) {%
+      \begin{minipage}{\textwidth}
+      \raggedright
+      \begin{tcolorbox}[
+        enhanced,
+        colback=BAThemeWhite,
+        colframe=BAThemeAccent,
+        boxrule=0.7pt,
+        arc=2.5mm,
+        left=4mm,
+        right=4mm,
+        top=2.2mm,
+        bottom=2.4mm,
+        borderline west={2.2pt}{0pt}{BAThemeAccent},
+        drop fuzzy shadow=BAThemeSecondary!12
+      ]
+      \raggedright
+      {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\textcolor{BAThemeTitle}{\BA@ChapterNumberTag}}
+      \par\vspace{1.5mm}
+      {\sffamily\bfseries\fontsize{23}{28}\selectfont\textcolor{BAThemeDark}{#1}\par}
+      \vspace{2.2mm}
+      {\sffamily\fontsize{9.5}{12}\selectfont\textcolor{BAThemeInk}{\BA@chaptermission}}
+      \end{tcolorbox}
+      \end{minipage}%
+    };
+  \end{tikzpicture}
+  \par\vspace{3mm}%
+}
+
+\let\BA@OldChapter\chapter
+\RenewDocumentCommand{\chapter}{s o m}{%
+  \IfBooleanTF{#1}{%
+    \BA@OldChapter*{#3}%
+  }{%
+    \clearpage
+    \thispagestyle{plain}%
+    \global\@topnum\z@
+    \ifBA@partappendix
+      \refstepcounter{BApartappendix}%
+      \BA@ResetChapterLevelCounters
+      \typeout{Part Appendix \thechapter.}%
+    \else
+      \refstepcounter{chapter}%
+      \BA@ResetChapterLevelCounters
+      \typeout{Chapter \thechapter.}%
+    \fi
+    \IfNoValueTF{#2}{%
+      \ifBA@partappendix
+        \addcontentsline{toc}{chapter}{\protect\numberline{\theBApartappendixshort}#3}%
+      \else
+        \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#3}%
+      \fi
+      \chaptermark{#3}%
+    }{%
+      \ifBA@partappendix
+        \addcontentsline{toc}{chapter}{\protect\numberline{\theBApartappendixshort}#2}%
+      \else
+        \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#2}%
+      \fi
+      \chaptermark{#2}%
+    }%
+    \addtocontents{lof}{\protect\addvspace{10\p@}}%
+    \addtocontents{lot}{\protect\addvspace{10\p@}}%
+    \BA@ChapterVisualStart{#3}%
+    \@afterheading
+  }%
+}
+
+\endinput

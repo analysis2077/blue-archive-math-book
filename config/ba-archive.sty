@@ -1,0 +1,523 @@
+% config/ba-archive.sty -- Student Archive UI and book-structure boxes, v1.1
+% This module adds chapter dossier cards, student archive summaries, mission
+% boards, local mission cards, archive notes, mission-complete summaries,
+% preface panels, and themed part-introduction panels.
+%
+% Design rule: these UI elements must behave like mathematical navigation tools.
+% They give learning objectives, prerequisites, route maps, and chapter summaries;
+% they do not replace theorem/proof/exercise environments.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-archive}[2026/06/11 v1.1 Book Structure Boxes and Student Archive Dossier]
+
+\RequirePackage{xparse}
+\RequirePackage{pgfkeys}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage{needspace}
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% -----------------------------------------------------------------------------
+% Shared card styles.
+% -----------------------------------------------------------------------------
+\tcbset{
+  ba archive ui base/.style={
+    enhanced,
+    boxrule=0.58pt,
+    arc=2.6mm,
+    outer arc=2.6mm,
+    left=3.0mm,
+    right=3.0mm,
+    top=2.4mm,
+    bottom=2.6mm,
+    before skip=0.65\baselineskip plus 2pt minus 1pt,
+    after skip=0.65\baselineskip plus 2pt minus 1pt,
+    fonttitle=\sffamily\bfseries\small,
+    coltitle=BAThemeWhite,
+    drop fuzzy shadow=BAThemeSecondary!10,
+    overlay unbroken and first={
+      \BA@ArchiveDotsCard
+    },
+  },
+  ba chapter dossier/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.66pt,
+    arc=2.8mm,
+    outer arc=2.8mm,
+    left=4.0mm,
+    right=4.0mm,
+    top=3.0mm,
+    bottom=3.1mm,
+    before skip=0.55\baselineskip plus 2pt minus 1pt,
+    after skip=0.75\baselineskip plus 2pt minus 1pt,
+    fonttitle=\sffamily\bfseries\large,
+    coltitle=BAThemeWhite,
+    colback=BAThemeWhite,
+    colbacklower=BAThemeBoxBack,
+    colframe=BAThemeAccent!88!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    borderline west={2.0pt}{0pt}{BAThemeAccent},
+    drop fuzzy shadow=BAThemeSecondary!12,
+    segmentation style={draw=BAThemePrimary!70!white,line width=0.45pt},
+    overlay unbroken and first={
+      \BA@ArchiveDotsDossier
+    },
+  },
+  ba student card/.style={
+    ba archive ui base,
+    colback=BAThemeWhite,
+    colframe=BAThemePrimary!82!BAThemeSecondary,
+    colbacktitle=BAThemeSecondary,
+    borderline west={1.7pt}{0pt}{BAThemePrimary},
+  },
+  ba mission board/.style={
+    ba archive ui base,
+    colback=BAThemeBoxBack,
+    colframe=BAThemeAccent!82!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    borderline west={1.9pt}{0pt}{BAThemeAccent},
+  },
+  ba local mission/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.55pt,
+    arc=2.2mm,
+    outer arc=2.2mm,
+    left=3.2mm,
+    right=3.2mm,
+    top=2.2mm,
+    bottom=2.3mm,
+    before skip=0.75\baselineskip plus 2pt minus 1pt,
+    after skip=0.75\baselineskip plus 2pt minus 1pt,
+    colback=BABoxYellow!58!BAThemeWhite,
+    colframe=BAYellow!84!BAThemeSecondary,
+    colbacktitle=BAYellow!55!black,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\small,
+    borderline west={1.5pt}{0pt}{BAYellow!86!black},
+  },
+  ba mission complete/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.58pt,
+    arc=2.4mm,
+    outer arc=2.4mm,
+    left=3.2mm,
+    right=3.2mm,
+    top=2.4mm,
+    bottom=2.5mm,
+    before skip=0.85\baselineskip plus 2pt minus 1pt,
+    after skip=0.85\baselineskip plus 2pt minus 1pt,
+    colback=BABoxGreen!62!BAThemeWhite,
+    colframe=BAGreen!72!BAThemeSecondary,
+    colbacktitle=BAGreen!45!black,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\small,
+    borderline west={1.7pt}{0pt}{BAGreen!75!black},
+  },
+  ba archive note/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.5pt,
+    arc=2.1mm,
+    outer arc=2.1mm,
+    left=3.0mm,
+    right=3.0mm,
+    top=2.1mm,
+    bottom=2.2mm,
+    before skip=0.7\baselineskip plus 2pt minus 1pt,
+    after skip=0.7\baselineskip plus 2pt minus 1pt,
+    colback=BABoxGray,
+    colframe=BAThemeLine!88!BAThemeSecondary,
+    colbacktitle=BAThemeMuted,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\small,
+    borderline west={1.2pt}{0pt}{BAThemeLine},
+  },
+}
+
+% -----------------------------------------------------------------------------
+% Small reusable UI fragments.
+% -----------------------------------------------------------------------------
+\newcommand{\BAArchiveTag}[1]{%
+  \tikz[baseline=(BAT.base)]{%
+    \node[
+      inner xsep=4.2pt,
+      inner ysep=1.55pt,
+      rounded corners=4.5pt,
+      draw=BAThemePrimary!62,
+      fill=BAThemeSoft!88!white,
+      line width=0.32pt,
+      font=\sffamily\scriptsize\bfseries\color{BAThemeSecondary}
+    ] (BAT) {#1};%
+  }%
+}
+
+\newcommand{\BACheckpoint}[2]{%
+  \par\noindent
+  \tikz[baseline=(BAN.base)]{%
+    \node[
+      inner xsep=4.2pt,
+      inner ysep=1.55pt,
+      rounded corners=4.5pt,
+      draw=BAThemePrimary!65,
+      fill=BAThemeWhite,
+      line width=0.32pt,
+      font=\sffamily\scriptsize\bfseries\color{BAThemeSecondary}
+    ] (BAN) {#1};%
+  }%
+  \hspace{0.45em}{\sffamily\small\color{BAThemeInk}#2}\par
+}
+
+\newcommand{\BASuccessItem}[1]{%
+  \par\noindent
+  \textcolor{BAGreen!55!black}{\footnotesize$\checkmark$}%
+  \hspace{0.45em}{\sffamily\small\color{BAThemeInk}#1}\par
+}
+
+\newcommand{\BA@ArchiveField}[2]{%
+  {\sffamily\scriptsize\bfseries\color{BAThemeTitle}#1}\par
+  {\sffamily\small\color{BAThemeInk}#2}\par\vspace{1.2mm}%
+}
+
+\newcommand{\BA@MissionField}[2]{%
+  {\sffamily\scriptsize\bfseries\color{BAThemeTitle}#1}\par
+  {\sffamily\small\color{BAThemeInk}#2}\par\vspace{1.35mm}%
+}
+
+% A robust fallback avatar. It avoids mandatory external character assets;
+% if the user later drops transparent PNGs into assets/character/, the same code
+% will automatically use them.
+\newcommand{\BA@StudentAvatarFallback}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=(base.base)]
+    \coordinate (base) at (0,-14);
+    \path[shade,top color=BAThemeSoft,bottom color=BAThemeWhite,rounded corners=5pt]
+      (-13,-15) rectangle (13,15);
+    \draw[BAThemePrimary!70,line width=0.45pt,rounded corners=5pt]
+      (-13,-15) rectangle (13,15);
+    \draw[BAThemePrimary!58,line width=0.7pt] (0,8.3) ellipse (7.6 and 2.4);
+    \draw[BAThemeSecondary!45,line width=0.45pt] (0,8.3) ellipse (10.0 and 3.2);
+    \fill[BAThemeWhite] (0,-1.2) circle (5.6);
+    \draw[BAThemeSecondary!45,line width=0.45pt] (0,-1.2) circle (5.6);
+    \draw[BAThemePrimary!70,line width=0.6pt] (-5.8,-9.5) .. controls (-2.0,-6.6) and (2.0,-6.6) .. (5.8,-9.5);
+    \fill[BAThemePrimary!38] (-2.0,0.0) circle (0.65);
+    \fill[BAThemePrimary!38] (2.0,0.0) circle (0.65);
+    \draw[BAThemeSecondary!35,line width=0.4pt] (-2.0,-3.0) .. controls (-0.7,-3.7) and (0.7,-3.7) .. (2.0,-3.0);
+    \node[font=\sffamily\tiny\bfseries,text=BAThemeSecondary!70] at (0,-13.2) {ARCHIVE};
+  \end{tikzpicture}%
+}
+
+\newcommand{\BA@StudentAvatar}[1]{%
+  \begingroup
+  \edef\BA@tmpimage{#1}%
+  \ifx\BA@tmpimage\@empty
+    \endgroup\BA@StudentAvatarFallback
+  \else
+    \IfFileExists{\BA@tmpimage}{%
+      \endgroup
+      \begin{tikzpicture}[x=1mm,y=1mm,baseline=(base.base)]
+        \coordinate (base) at (0,-14);
+        \path[rounded corners=5pt,fill=BAThemeSoft!70!white]
+          (-13,-15) rectangle (13,15);
+        \clip[rounded corners=5pt] (-13,-15) rectangle (13,15);
+        \node[inner sep=0pt] at (0,0) {\includegraphics[width=26mm,height=30mm,keepaspectratio]{#1}};
+        \draw[BAThemePrimary!78,line width=0.45pt,rounded corners=5pt]
+          (-13,-15) rectangle (13,15);
+      \end{tikzpicture}%
+    }{%
+      \endgroup\BA@StudentAvatarFallback
+    }%
+  \fi
+}
+
+% -----------------------------------------------------------------------------
+% Student Archive data keys.
+% -----------------------------------------------------------------------------
+\def\BA@studentname{Schale Student}
+\def\BA@studentschool{Schale}
+\def\BA@studentrole{Archive Navigator}
+\def\BA@studentfocus{Definitions, estimates, and notation}
+\def\BA@studentadvice{Keep the assumptions visible before applying a theorem.}
+\def\BA@studentduty{Guide the reader through the chapter route.}
+\def\BA@studentimage{}
+
+\newcommand{\BA@ResetStudent}{%
+  \def\BA@studentname{\BA@chapterstudent}%
+  \def\BA@studentschool{Schale}%
+  \def\BA@studentrole{Archive Navigator}%
+  \def\BA@studentfocus{Definitions, estimates, and notation}%
+  \def\BA@studentadvice{Keep the assumptions visible before applying a theorem.}%
+  \def\BA@studentduty{Guide the reader through the chapter route.}%
+  \def\BA@studentimage{}%
+}
+
+\pgfkeys{/ba/student/.is family, /ba/student,
+  name/.store in=\BA@studentname,
+  school/.store in=\BA@studentschool,
+  role/.store in=\BA@studentrole,
+  focus/.store in=\BA@studentfocus,
+  advice/.store in=\BA@studentadvice,
+  duty/.store in=\BA@studentduty,
+  image/.store in=\BA@studentimage
+}
+
+% Standalone student card retained for compatibility and narrow side notes.
+\NewDocumentCommand{\BAStudentCard}{O{} m}{%
+  \begingroup
+  \BA@ResetStudent
+  \pgfkeys{/ba/student,#2}%
+  \begin{tcolorbox}[ba student card,#1,title={STUDENT ARCHIVE}]
+    \centering\BA@StudentAvatar{\BA@studentimage}\par
+    \vspace{1.2mm}
+    {\sffamily\bfseries\normalsize\color{BAThemeDark}\BA@studentname\par}
+    \vspace{0.6mm}
+    \BAArchiveTag{\BA@studentschool}\par
+    \vspace{1.8mm}
+    \raggedright
+    \BA@ArchiveField{ROLE}{\BA@studentrole}
+    \BA@ArchiveField{FOCUS}{\BA@studentfocus}
+    \BA@ArchiveField{ADVICE}{\BA@studentadvice}
+    \BA@ArchiveField{CHAPTER DUTY}{\BA@studentduty}
+  \end{tcolorbox}%
+  \endgroup
+}
+
+% Student row used by the unified dossier.
+\newcommand{\BA@StudentDossierRow}{%
+  \noindent
+  \begin{minipage}[t]{0.185\linewidth}
+    \vspace{0pt}%
+    \centering\BA@StudentAvatar{\BA@studentimage}%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.785\linewidth}
+    \vspace{0pt}%
+    {\sffamily\scriptsize\bfseries\color{BAThemeTitle}STUDENT ARCHIVE}\par
+    \vspace{0.6mm}%
+    {\sffamily\bfseries\Large\color{BAThemeDark}\BA@studentname}%
+    \hspace{0.65em}\BAArchiveTag{\BA@studentschool}\par
+    \vspace{1.6mm}%
+    \begin{minipage}[t]{0.48\linewidth}
+      \vspace{0pt}%
+      \BA@ArchiveField{ROLE}{\BA@studentrole}
+      \BA@ArchiveField{FOCUS}{\BA@studentfocus}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\linewidth}
+      \vspace{0pt}%
+      \BA@ArchiveField{ADVICE}{\BA@studentadvice}
+      \BA@ArchiveField{CHAPTER DUTY}{\BA@studentduty}
+    \end{minipage}%
+  \end{minipage}%
+}
+
+% -----------------------------------------------------------------------------
+% Mission Board data keys.
+% -----------------------------------------------------------------------------
+\def\BA@dossiertitle{MISSION DOSSIER}
+\def\BA@missiontitle{MISSION BOARD}
+\def\BA@missionobjective{State the main definitions and identify the estimates.}
+\def\BA@missionprereq{Basic notation and previous chapter material.}
+\def\BA@missionroute{\BACheckpoint{01}{Read the definitions.}\BACheckpoint{02}{Locate the main estimate.}\BACheckpoint{03}{Check the proof strategy.}}
+\def\BA@missionoutput{A usable summary of the chapter.}
+
+\newcommand{\BA@ResetMission}{%
+  \def\BA@dossiertitle{MISSION DOSSIER}%
+  \def\BA@missiontitle{MISSION BOARD}%
+  \def\BA@missionobjective{State the main definitions and identify the estimates.}%
+  \def\BA@missionprereq{Basic notation and previous chapter material.}%
+  \def\BA@missionroute{\BACheckpoint{01}{Read the definitions.}\BACheckpoint{02}{Locate the main estimate.}\BACheckpoint{03}{Check the proof strategy.}}%
+  \def\BA@missionoutput{A usable summary of the chapter.}%
+}
+
+\pgfkeys{/ba/mission/.is family, /ba/mission,
+  dossier/.store in=\BA@dossiertitle,
+  dossier title/.store in=\BA@dossiertitle,
+  title/.store in=\BA@missiontitle,
+  objective/.store in=\BA@missionobjective,
+  prerequisites/.store in=\BA@missionprereq,
+  prereq/.store in=\BA@missionprereq,
+  route/.store in=\BA@missionroute,
+  output/.store in=\BA@missionoutput
+}
+
+% Standalone mission board card retained for compatibility.
+\NewDocumentCommand{\BAMissionBoardCard}{O{} m}{%
+  \begingroup
+  \BA@ResetMission
+  \pgfkeys{/ba/mission,#2}%
+  \begin{tcolorbox}[ba mission board,#1,title={\BA@missiontitle}]
+    \BA@MissionField{MAIN OBJECTIVE}{\BA@missionobjective}
+    \BA@MissionField{PREREQUISITES}{\BA@missionprereq}
+    {\sffamily\scriptsize\bfseries\color{BAThemeTitle}ROUTE}\par\vspace{0.6mm}
+    \BA@missionroute
+    \vspace{1.0mm}
+    \BA@MissionField{OUTPUT}{\BA@missionoutput}
+  \end{tcolorbox}%
+  \endgroup
+}
+
+% Mission row used by the unified dossier.  The mission content gets the full
+% text width, so long objectives and route items wrap more gracefully than in
+% the old two-card side-by-side layout.
+\newcommand{\BA@MissionDossierRow}{%
+  \noindent
+  {\sffamily\scriptsize\bfseries\color{BAThemeTitle}\BA@missiontitle}\par
+  \vspace{1.1mm}%
+  \begin{minipage}[t]{0.48\linewidth}
+    \vspace{0pt}%
+    \BA@MissionField{MAIN OBJECTIVE}{\BA@missionobjective}
+    \BA@MissionField{PREREQUISITES}{\BA@missionprereq}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \vspace{0pt}%
+    {\sffamily\scriptsize\bfseries\color{BAThemeTitle}ROUTE}\par\vspace{0.35mm}%
+    \BA@missionroute
+  \end{minipage}%
+  \par\vspace{0.6mm}%
+  \BA@MissionField{OUTPUT}{\BA@missionoutput}%
+}
+
+% Unified chapter dossier: upper student archive row + lower mission row.  This
+% replaces the old left/right layout and removes top/bottom alignment problems.
+\NewDocumentCommand{\BAChapterDossier}{m m}{%
+  \begingroup
+  \BA@ResetStudent
+  \BA@ResetMission
+  \pgfkeys{/ba/student,#1}%
+  \pgfkeys{/ba/mission,#2}%
+  \Needspace{72mm}%
+  \par\smallskip
+  \noindent
+  \begin{tcolorbox}[ba chapter dossier,title={\BA@dossiertitle}]
+    \BA@StudentDossierRow
+    \tcblower
+    \BA@MissionDossierRow
+  \end{tcolorbox}%
+  \par\vspace{1.0mm}%
+  \endgroup
+}
+
+% Backward-compatible name: existing chapter files can keep using
+% \BAChapterBriefing while receiving the new unified dossier layout.
+\NewDocumentCommand{\BAChapterBriefing}{m m}{%
+  \BAChapterDossier{#1}{#2}%
+}
+
+
+% -----------------------------------------------------------------------------
+% Whole-book structure boxes: preface and part-level introductions.
+% -----------------------------------------------------------------------------
+\tcbset{
+  ba preface box/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.64pt,
+    arc=3.0mm,
+    outer arc=3.0mm,
+    left=5.0mm,
+    right=5.0mm,
+    top=3.5mm,
+    bottom=3.8mm,
+    before skip=0.8\baselineskip plus 2pt minus 1pt,
+    after skip=1.0\baselineskip plus 2pt minus 1pt,
+    colback=BAThemeWhite,
+    colframe=BAThemePrimary!82!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\large,
+    borderline west={2.2pt}{0pt}{BAThemePrimary},
+    drop fuzzy shadow=BAThemeSecondary!12,
+    overlay unbroken and first={
+      \BA@ArchiveDotsDossier
+      \node[anchor=north east,inner sep=0pt,opacity=0.10]
+        at ([xshift=-4mm,yshift=-5mm]frame.north east) {\BAThemeLogo[28mm]};
+    },
+  },
+  ba part intro box/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.62pt,
+    arc=2.8mm,
+    outer arc=2.8mm,
+    left=4.2mm,
+    right=4.2mm,
+    top=3.0mm,
+    bottom=3.2mm,
+    before skip=0.75\baselineskip plus 2pt minus 1pt,
+    after skip=0.95\baselineskip plus 2pt minus 1pt,
+    colback=BAThemeBoxBack!72!BAThemeWhite,
+    colframe=BAThemeAccent!86!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\large,
+    borderline west={2.0pt}{0pt}{BAThemeAccent},
+    drop fuzzy shadow=BAThemeSecondary!12,
+    segmentation style={draw=BAThemePrimary!65!white,line width=0.42pt},
+    overlay unbroken and first={
+      \BA@ArchiveDotsDossier
+      \node[anchor=north east,inner sep=0pt,opacity=0.12]
+        at ([xshift=-4mm,yshift=-5mm]frame.north east) {\BAThemeLogo[24mm]};
+    },
+  },
+}
+
+\NewDocumentEnvironment{BAPreface}{O{ARCHIVE PREFACE}}{% 
+  \clearpage
+  \thispagestyle{plain}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Preface}%
+  \begin{tcolorbox}[ba preface box,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+  \clearpage
+}
+
+\NewDocumentEnvironment{BAPartIntroduction}{O{PART BRIEFING}}{% 
+  \thispagestyle{plain}%
+  \Needspace{48mm}%
+  \begin{tcolorbox}[ba part intro box,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+}
+
+\NewDocumentCommand{\BAPartIntro}{O{PART BRIEFING} m}{%
+  \begin{BAPartIntroduction}[#1]#2\end{BAPartIntroduction}%
+}
+
+% -----------------------------------------------------------------------------
+% Standalone mission/note environments for use inside chapters.
+% -----------------------------------------------------------------------------
+\NewDocumentEnvironment{BAMission}{O{LOCAL MISSION}}{%
+  \begin{tcolorbox}[ba local mission,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+}
+
+\NewDocumentCommand{\BALocalMission}{O{LOCAL MISSION} m}{%
+  \begin{BAMission}[#1]#2\end{BAMission}%
+}
+
+\NewDocumentEnvironment{BAMissionComplete}{O{MISSION COMPLETE}}{%
+  \begin{tcolorbox}[ba mission complete,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+}
+
+\NewDocumentCommand{\BAArchiveNote}{O{ARCHIVE NOTE} m}{%
+  \begin{tcolorbox}[ba archive note,title={#1}]
+  \sffamily\small\color{BAThemeInk}#2%
+  \end{tcolorbox}%
+}
+
+\endinput

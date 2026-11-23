@@ -1,0 +1,48 @@
+\documentclass[lang=en,theme=schale,flavor=light,nosolutions]{ba-book}
+
+\BASetup{
+  theme = schale,
+  title = {Minimal Blue Archive Math Book},
+  subtitle = {A Small v1.2.0 Standalone-Part Test},
+  author = {Analysis2077},
+  affiliation = {Schale Mathematical Archive},
+  date = {v1.2.0 minimal example}
+}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\BAPartSetup{theme = schale}
+\part{Analysis}
+
+\BAChapterSetup{
+  student = {Arona},
+  mission = {Check that the template compiles without external artwork.},
+  label = {SCHALE MISSION}
+}
+\chapter{A Minimal Chapter}
+
+\section{Definitions}
+
+\begin{definition}[Normed space]
+A normed space is a vector space $X$ together with a norm $\|\cdot\|$.
+\end{definition}
+
+\begin{theorem}[Triangle inequality]
+For all $x,y\in X$, one has $\|x+y\|\leq \|x\|+\|y\|$.
+\end{theorem}
+
+\begin{proofidea}
+This is part of the norm axioms, but it is also the first estimate every later argument remembers.
+\end{proofidea}
+
+\begin{exercise}
+Show that convergence in norm implies convergence of distances to a fixed point.
+\end{exercise}
+
+\begin{solution}
+This solution is hidden because the example uses the `nosolutions` class option.
+\end{solution}
+
+\end{document}

@@ -1,0 +1,114 @@
+﻿\documentclass[lang=en,theme=gehenna,flavor=normal,solutions=true]{ba-book}
+
+% Optional and independent: removing this line leaves the BA v1.2.0 core unchanged.
+\usepackage{ba-ornament-boxes}
+
+\BASetup{
+  theme = gehenna,
+  title = {BA Ornament Boxes},
+  subtitle = {v1.2.0 Compatibility and Visual Test},
+  author = {Analysis2077},
+  affiliation = {Schale Mathematical Archive},
+  date = {2026/08/08}
+}
+
+\begin{document}
+
+\BAChapterSetup{
+  theme = gehenna,
+  image = {assets/cg/gehenna/chapter/gehenna-chapter-default.jpg},
+  student = {Mika},
+  mission = {Verify the seven fixed-height quotation boxes inside BA v1.2.0.},
+  label = {ORNAMENT BOX QA}
+}
+\chapter{Independent Ornament Box Gallery}
+
+% Cross-theme test: Trinity ornament inside a Gehenna chapter.
+\begin{BAOrnamentTrinity}[fontupper=\normalfont\normalsize\itshape]
+Be still, and know that I am God.
+\end{BAOrnamentTrinity}
+
+\BAChapterBriefing{
+  name = {Mika},
+  school = {Trinity},
+  role = {QA Reviewer},
+  focus = {Height, safe text area, and package isolation},
+  advice = {Keep the central text quiet.},
+  duty = {Audit all seven independent ornaments.},
+  image = {assets/character/mika.png}
+}{
+  dossier = {ORNAMENT QA DOSSIER},
+  title = {INDEPENDENT BOX ROUTE},
+  objective = {Fit one 28 mm quotation box between the chapter card and dossier.},
+  prerequisites = {XeLaTeX, TikZ, tcolorbox, and BA v1.2.0.},
+  route = {\BACheckpoint{01}{Compile, cross themes, and audit counters.}},
+  output = {One optional style file independent of the theorem and theme systems.}
+}
+
+\section{Seven-school gallery}
+
+\begin{BAOrnamentSchale}
+Archive the idea; keep the center quiet.
+\end{BAOrnamentSchale}
+
+\begin{BAOrnamentMillennium}
+Every theorem has an architecture beneath it.
+\end{BAOrnamentMillennium}
+
+\begin{BAOrnamentTrinity}[fontupper=\normalfont\normalsize\itshape]
+Be still, and know that I am God.
+\end{BAOrnamentTrinity}
+
+\begin{BAOrnamentGehenna}
+Order can survive even at the edge of chaos.
+\end{BAOrnamentGehenna}
+
+\begin{BAOrnamentShanhaijing}
+Still water keeps the shape of the sky.
+\end{BAOrnamentShanhaijing}
+
+\begin{BAOrnamentHyakkiyako}
+Even a brief season can leave a lasting proof.
+\end{BAOrnamentHyakkiyako}
+
+\begin{BAOrnamentAbydos}
+What endures is often drawn with the lightest line.
+\end{BAOrnamentAbydos}
+
+\section{Content and option tests}
+
+\begin{BAOrnamentSchale}
+Inline mathematics remains centered: $e^{t\Delta}u_0$ smooths for every $t>0$.
+\end{BAOrnamentSchale}
+
+\begin{BAOrnamentShanhaijing}[height=34mm]
+This local override has two short lines.  The ornament follows the enlarged
+frame while the package default remains unchanged at 28 mm.
+\end{BAOrnamentShanhaijing}
+
+\begin{minipage}{0.74\linewidth}
+\begin{BAOrnamentMillennium}[left=15mm,right=15mm]
+The width follows \texttt{\string\linewidth}, including inside a minipage.
+\end{BAOrnamentMillennium}
+\end{minipage}
+
+\section{Theorem-system conflict test}
+
+\begin{theorem}[Counter checkpoint]
+The ornament package does not create, reset, or increment a theorem counter.
+\end{theorem}
+
+\edef\BAOBTheoremBefore{\arabic{theorem}}
+\begin{BAOrnamentAbydos}
+This box is deliberately placed between two numbered theorem environments.
+\end{BAOrnamentAbydos}
+\ifnum\value{theorem}=\BAOBTheoremBefore\relax\else
+  \PackageError{ornament-boxes-demo}{The theorem counter changed inside an ornament box}{}
+\fi
+
+\begin{observation}[Independent visual language]
+The active Gehenna theorem palette remains theme-aware, while the Abydos
+ornament above retains its own ochre and oasis-blue palette.
+\end{observation}
+
+\end{document}

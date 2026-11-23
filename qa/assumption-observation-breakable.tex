@@ -1,0 +1,28 @@
+\documentclass[theme=gehenna,flavor=light]{ba-book}
+\BASetup{title={Breakable Environment Test},author={Analysis2077}}
+\newcount\BAQACount
+\newcommand{\BAQAParagraph}{%
+  This deliberately repeated paragraph checks page breaking with displayed
+  mathematics.  For every admissible $u\in X$, assume
+  \[
+    \|u\|_X^2\leq C\bigl(\mathcal E(u)+\|f\|_{X'}^2\bigr).
+  \]
+}
+\begin{document}
+\chapter{Cross-page Test}
+\begin{assumption}[Long standing hypothesis]\label{ass:qa-long}
+\BAQACount=0
+\loop\ifnum\BAQACount<12
+  \BAQAParagraph
+  \advance\BAQACount by 1
+\repeat
+\end{assumption}
+\begin{observation}[Long recorded consequence]\label{obs:qa-long}
+\BAQACount=0
+\loop\ifnum\BAQACount<12
+  \BAQAParagraph
+  \advance\BAQACount by 1
+\repeat
+\end{observation}
+The references \cref{ass:qa-long,obs:qa-long} remain valid after page breaks.
+\end{document}

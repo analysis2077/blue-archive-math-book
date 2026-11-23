@@ -1,0 +1,182 @@
+% config/ba-headerfooter.sty -- multi-school themed header/footer system, v1.2.0
+% Goal: a stable, light UI layer for ordinary pages.  It keeps chapter/part
+% pages visually clean while giving body pages a consistent archive identity.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-headerfooter}[2026/08/28 v1.2.0 Multi-school themed header/footer]
+
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+% Fancyhdr needs enough vertical room for the capsule-free header text.
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{7mm}
+
+% Clean running marks.  The chapter mark is deliberately short enough to behave
+% well in a long mathematical book.
+\renewcommand{\chaptermark}[1]{%
+  \ifBA@partappendix
+    \edef\BA@chaptermarkprefix{Appendix~\thechapter}%
+  \else
+    \edef\BA@chaptermarkprefix{Chapter~\thechapter}%
+  \fi
+  \expandafter\markboth\expandafter{\BA@chaptermarkprefix\enspace |\enspace #1}{}%
+}
+\renewcommand{\sectionmark}[1]{%
+  \markright{\thesection\enspace #1}%
+}
+
+% Header brand: use the current theme display name so body pages follow
+% Schale, Millennium, Gehenna, or Trinity after a part/theme switch.
+\providecommand{\BA@ThemeDisplayName}{Schale Mathematical Archive}
+\newcommand{\BA@HeaderBrand}{\BA@ThemeDisplayName}
+
+% A small vector halo-like mark.  This avoids external icon dependencies and
+% keeps compilation robust.
+\newcommand{\BAFooterIcon}{%
+  \tikz[baseline=-0.55ex,x=1pt,y=1pt]{%
+    \draw[BAThemePrimary!72,line width=0.45pt] (0,0) circle [radius=3.8];%
+    \draw[BAThemePrimary!38,line width=0.35pt] (0,0) circle [radius=6.2];%
+    \fill[BAThemePrimary!60] (0,0) circle [radius=0.9];%
+  }%
+}
+
+% Center page-number capsule.  It is intentionally textual rather than only a
+% number, so the footer has a light "archive file" feeling.
+\newcommand{\BAPageCapsule}{%
+  \tikz[baseline=(BAP.base)]{%
+    \node[
+      inner xsep=10pt,
+      inner ysep=3.1pt,
+      rounded corners=7.5pt,
+      draw=BAThemePrimary!68,
+      fill=BAThemeSoft!88!white,
+      line width=0.42pt,
+      font=\sffamily\footnotesize\bfseries\color{BAThemeSecondary}
+    ] (BAP) {Archive Page~\thepage};%
+  }%
+}
+
+% Neutral archive-level folio for the global contents.  It is deliberately
+% independent of BATheme* so the global ToC never looks like another Schale
+% part merely because Schale is the class default.
+\newcommand{\BAGlobalTOCPageCapsule}{%
+  \tikz[baseline=(BAP.base)]{%
+    \node[
+      inner xsep=10pt,
+      inner ysep=3.1pt,
+      rounded corners=7.5pt,
+      draw=BAGlobalTOCInk!62,
+      fill=BAYouthBlue!7!white,
+      line width=0.42pt,
+      font=\sffamily\footnotesize\bfseries\color{BAGlobalTOCInk}
+    ] (BAP) {Archive Page~\thepage};%
+  }%
+}
+
+% School-coloured folio for local Part contents pages.  No logo is used: the
+% identity comes from colour and line work only.
+\newcommand{\BAPartTOCPageCapsule}{%
+  \tikz[baseline=(BAP.base)]{%
+    \node[
+      inner xsep=10pt,
+      inner ysep=3.1pt,
+      rounded corners=7.5pt,
+      draw=BAThemeTOCText!68,
+      fill=BAThemeTOCLine!10!white,
+      line width=0.42pt,
+      font=\sffamily\footnotesize\bfseries\color{BAThemeTOCText}
+    ] (BAP) {Archive Page~\thepage};%
+  }%
+}
+
+\newcommand{\BAHeaderFont}{\sffamily\small\color{BAThemeSecondary}}
+\newcommand{\BAHeaderMutedFont}{\sffamily\small\color{BAThemeSecondary!88!black}}
+
+% Main body page style.
+% Even pages carry the current chapter title; odd pages carry the archive name.
+% The opposite sides are left empty to keep the page calm.
+\fancypagestyle{ba-main}{%
+  \fancyhf{}%
+  \fancyhead[LE]{\BAHeaderFont\nouppercase{\leftmark}}%
+  \fancyhead[RO]{\BAHeaderFont\nouppercase{\rightmark}}%
+  \fancyfoot[C]{\BAPageCapsule}%
+  \fancyfoot[LE,RO]{\BAFooterIcon}%
+  \renewcommand{\headrulewidth}{0.42pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\headrule}{%
+    {\color{BAThemePrimary!55}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+  }%
+}
+
+% Chapter-opening style: no ordinary header, only the capsule.  This avoids
+% fighting with the chapter CG banner.
+\fancypagestyle{ba-chapter}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\BAPageCapsule}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Empty visual pages: cover, part gates, and future full-page CG pages.
+\fancypagestyle{ba-empty}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Global contents: neutral ink plus one fixed youthful-blue hairline.
+\fancypagestyle{ba-global-toc}{%
+  \fancyhf{}%
+  \fancyhead[LE]{\sffamily\small\color{BAGlobalTOCMuted}\BA@title}%
+  \fancyhead[RO]{\sffamily\small\color{BAGlobalTOCInk}Contents}%
+  \fancyfoot[C]{\BAGlobalTOCPageCapsule}%
+  \renewcommand{\headrulewidth}{0.42pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\headrule}{%
+    {\color{BAYouthBlue!72}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+  }%
+}
+
+\fancypagestyle{ba-global-toc-first}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\BAGlobalTOCPageCapsule}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Local Part contents: a quiet school-coloured continuation header.  The first
+% page receives its identity from the title block and therefore keeps no header.
+\fancypagestyle{ba-parttoc}{%
+  \fancyhf{}%
+  \fancyhead[LE]{\sffamily\small\color{BAThemeTOCText}%
+    Part~\BA@PartTOCRunningNumber\enspace |\enspace \BA@PartTOCRunningTitle}%
+  \fancyhead[RO]{\sffamily\small\color{BAThemeTOCText}Contents}%
+  \fancyfoot[C]{\BAPartTOCPageCapsule}%
+  \renewcommand{\headrulewidth}{0.42pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\headrule}{%
+    {\color{BAThemeTOCLine!88}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+  }%
+}
+
+\fancypagestyle{ba-parttoc-first}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\BAPartTOCPageCapsule}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Standard LaTeX uses the page style named 'plain' for chapter openings and the
+% ordinary unnumbered chapters.  Contents pages select explicit v1.2 styles.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\BAPageCapsule}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\AtBeginDocument{\pagestyle{ba-main}}
+
+\endinput

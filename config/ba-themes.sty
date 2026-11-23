@@ -1,0 +1,394 @@
+% config/ba-themes.sty -- v1.1 seven-school theme system
+% This module is the semantic theme layer for the Blue Archive mathematical
+% template.  Visual modules should read BATheme* aliases and theme asset paths
+% instead of hard-coding one concrete school palette.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-themes}[2026/08/28 v1.2 Seven-school theme and contents palette system]
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{xparse}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+% -----------------------------------------------------------------------------
+% School palettes.
+% Schale keeps the original colours from ba-colors; the other schools define
+% concrete palettes and then expose them through the shared BATheme* aliases.
+% -----------------------------------------------------------------------------
+\definecolor{BAMillenniumPrimary}{HTML}{2F80ED}
+\definecolor{BAMillenniumSecondary}{HTML}{5E60CE}
+\definecolor{BAMillenniumAccent}{HTML}{72DDF7}
+\definecolor{BAMillenniumSoft}{HTML}{EEF6FF}
+\definecolor{BAMillenniumSoftAlt}{HTML}{F4F1FF}
+\definecolor{BAMillenniumDark}{HTML}{172554}
+\definecolor{BAMillenniumTitle}{HTML}{1D4ED8}
+\definecolor{BAMillenniumLine}{HTML}{7DD3FC}
+\definecolor{BAMillenniumBox}{HTML}{F1F7FF}
+\definecolor{BAMillenniumMuted}{HTML}{586174}
+
+\definecolor{BAGehennaPrimary}{HTML}{D94343}
+\definecolor{BAGehennaSecondary}{HTML}{6D1B7B}
+\definecolor{BAGehennaAccent}{HTML}{FF7A90}
+\definecolor{BAGehennaSoft}{HTML}{FFF1F3}
+\definecolor{BAGehennaSoftAlt}{HTML}{F7EEF8}
+\definecolor{BAGehennaDark}{HTML}{2A1020}
+\definecolor{BAGehennaTitle}{HTML}{8A1C2C}
+\definecolor{BAGehennaLine}{HTML}{F87171}
+\definecolor{BAGehennaBox}{HTML}{FFF5F7}
+\definecolor{BAGehennaMuted}{HTML}{6B4B5C}
+
+\definecolor{BATrinityPrimary}{HTML}{D6A83A}
+\definecolor{BATrinitySecondary}{HTML}{6CA6D9}
+\definecolor{BATrinityAccent}{HTML}{9DD9FF}
+\definecolor{BATrinitySoft}{HTML}{FFF9E8}
+\definecolor{BATrinitySoftAlt}{HTML}{F3FAFF}
+\definecolor{BATrinityDark}{HTML}{31405E}
+\definecolor{BATrinityTitle}{HTML}{8A6A1F}
+\definecolor{BATrinityLine}{HTML}{EACB72}
+\definecolor{BATrinityBox}{HTML}{FFFCF1}
+\definecolor{BATrinityMuted}{HTML}{6C7280}
+\definecolor{BATrinityTOCBlue}{HTML}{416F9D}
+\definecolor{BATrinityTOCDark}{HTML}{31405E}
+
+% v1.1 additions.
+% Shanhaijing: jade, vermilion, and warm gold.  Best for classical analysis,
+% algebraic structure, number-theory-like notes, and orderly foundations.
+\definecolor{BAShanhaijingPrimary}{HTML}{1B9A8A}
+\definecolor{BAShanhaijingSecondary}{HTML}{C85C3A}
+\definecolor{BAShanhaijingAccent}{HTML}{D8B45A}
+\definecolor{BAShanhaijingSoft}{HTML}{F1FBF8}
+\definecolor{BAShanhaijingSoftAlt}{HTML}{FFF7EC}
+\definecolor{BAShanhaijingDark}{HTML}{123D3A}
+\definecolor{BAShanhaijingTitle}{HTML}{0F766E}
+\definecolor{BAShanhaijingLine}{HTML}{7DD3C7}
+\definecolor{BAShanhaijingBox}{HTML}{F4FCFA}
+\definecolor{BAShanhaijingMuted}{HTML}{5C6F69}
+
+% Hyakkiyako: warm vermilion, wisteria, and sakura tones.  Best for geometry,
+% manifolds, topology, and chapters where diagrams/structure matter.
+\definecolor{BAHyakkiyakoPrimary}{HTML}{E86A5B}
+\definecolor{BAHyakkiyakoSecondary}{HTML}{7C5FB0}
+\definecolor{BAHyakkiyakoAccent}{HTML}{F2A7C6}
+\definecolor{BAHyakkiyakoSoft}{HTML}{FFF4F2}
+\definecolor{BAHyakkiyakoSoftAlt}{HTML}{F8F3FF}
+\definecolor{BAHyakkiyakoDark}{HTML}{3E2747}
+\definecolor{BAHyakkiyakoTitle}{HTML}{A64F67}
+\definecolor{BAHyakkiyakoLine}{HTML}{F4B2A8}
+\definecolor{BAHyakkiyakoBox}{HTML}{FFF8F6}
+\definecolor{BAHyakkiyakoMuted}{HTML}{6E5F72}
+\definecolor{BAHyakkiyakoTOCPurple}{HTML}{674A91}
+
+% Abydos: sand, oasis blue, and desert dusk.  Best for introductory material,
+% heat equation, basic PDE, and survival-route notes where readability is king.
+\definecolor{BAAbydosPrimary}{HTML}{D4A24A}
+\definecolor{BAAbydosSecondary}{HTML}{2D8BB8}
+\definecolor{BAAbydosAccent}{HTML}{79D3F2}
+\definecolor{BAAbydosSoft}{HTML}{FFF8E7}
+\definecolor{BAAbydosSoftAlt}{HTML}{EDF9FC}
+\definecolor{BAAbydosDark}{HTML}{4A3417}
+\definecolor{BAAbydosTitle}{HTML}{9A6A22}
+\definecolor{BAAbydosLine}{HTML}{E9C77F}
+\definecolor{BAAbydosBox}{HTML}{FFFBF0}
+\definecolor{BAAbydosMuted}{HTML}{6C6252}
+\definecolor{BAAbydosTOCBlue}{HTML}{247DA4}
+
+% -----------------------------------------------------------------------------
+% Current theme metadata.  Every \BA@Apply<School>Theme macro sets the same
+% variables and semantic colour aliases.
+% -----------------------------------------------------------------------------
+\def\BA@ThemeId{schale}
+\def\BA@ThemeName{Schale}
+\def\BA@ThemeDisplayName{Schale Mathematical Archive}
+\def\BA@ThemeLogoPath{assets/school-logos/schale/schale-logo-primary-transparent.png}
+\def\BA@ThemeLogoLightPath{assets/school-logos/schale/schale-logo-primary-transparent.png}
+\def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}
+\def\BA@ThemePartImage{assets/cg/schale/part/schale-part-default.jpg}
+\def\BA@ThemeChapterDefaultImage{assets/cg/schale/chapter/schale-chapter-default.jpg}
+\def\BA@ThemeGridImage{assets/cg/schale/background/schale-grid-blue.jpg}
+
+\newcommand{\BA@ApplySchaleTheme}{%
+  \def\BA@ThemeId{schale}%
+  \def\BA@ThemeName{Schale}%
+  \def\BA@ThemeDisplayName{Schale Mathematical Archive}%
+  \def\BA@ThemeLogoPath{assets/school-logos/schale/schale-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/schale/schale-logo-primary-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/schale/part/schale-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/schale/chapter/schale-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/schale/background/schale-grid-blue.jpg}%
+  \colorlet{BAThemePrimary}{BASkyBlue}%
+  \colorlet{BAThemeSecondary}{BADeepBlue}%
+  \colorlet{BAThemeAccent}{BACyanStrong}%
+  \colorlet{BAThemeSoft}{BALightBlue}%
+  \colorlet{BAThemeSoftAlt}{BASoftBlue}%
+  \colorlet{BAThemeDark}{BAContrastNavy}%
+  \colorlet{BAThemeTitle}{BAContrastBlue}%
+  \colorlet{BAThemeLine}{BALineBlue}%
+  \colorlet{BAThemeBoxBack}{BABoxBlue}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAContrastBlue}%
+  \colorlet{BAThemeTOCText}{BAContrastBlue}%
+  \colorlet{BAThemeTOCAccent}{BACyanStrong}%
+  \colorlet{BAThemeTOCLine}{BALineBlue}%
+}
+
+\newcommand{\BA@ApplyMillenniumTheme}{%
+  \def\BA@ThemeId{millennium}%
+  \def\BA@ThemeName{Millennium}%
+  \def\BA@ThemeDisplayName{Millennium Science School}%
+  \def\BA@ThemeLogoPath{assets/school-logos/millennium/millennium-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/millennium/millennium-logo-white-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/millennium/part/millennium-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/millennium/chapter/millennium-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/millennium/chapter/millennium-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BAMillenniumPrimary}%
+  \colorlet{BAThemeSecondary}{BAMillenniumSecondary}%
+  \colorlet{BAThemeAccent}{BAMillenniumAccent}%
+  \colorlet{BAThemeSoft}{BAMillenniumSoft}%
+  \colorlet{BAThemeSoftAlt}{BAMillenniumSoftAlt}%
+  \colorlet{BAThemeDark}{BAMillenniumDark}%
+  \colorlet{BAThemeTitle}{BAMillenniumTitle}%
+  \colorlet{BAThemeLine}{BAMillenniumLine}%
+  \colorlet{BAThemeBoxBack}{BAMillenniumBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAMillenniumMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAMillenniumTitle}%
+  \colorlet{BAThemeTOCText}{BAMillenniumTitle}%
+  \colorlet{BAThemeTOCAccent}{BAMillenniumSecondary}%
+  \colorlet{BAThemeTOCLine}{BAMillenniumLine}%
+}
+
+\newcommand{\BA@ApplyGehennaTheme}{%
+  \def\BA@ThemeId{gehenna}%
+  \def\BA@ThemeName{Gehenna}%
+  \def\BA@ThemeDisplayName{Gehenna Academy}%
+  \def\BA@ThemeLogoPath{assets/school-logos/gehenna/gehenna-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/gehenna/gehenna-logo-white-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/gehenna/part/gehenna-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/gehenna/chapter/gehenna-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/gehenna/chapter/gehenna-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BAGehennaPrimary}%
+  \colorlet{BAThemeSecondary}{BAGehennaSecondary}%
+  \colorlet{BAThemeAccent}{BAGehennaAccent}%
+  \colorlet{BAThemeSoft}{BAGehennaSoft}%
+  \colorlet{BAThemeSoftAlt}{BAGehennaSoftAlt}%
+  \colorlet{BAThemeDark}{BAGehennaDark}%
+  \colorlet{BAThemeTitle}{BAGehennaTitle}%
+  \colorlet{BAThemeLine}{BAGehennaLine}%
+  \colorlet{BAThemeBoxBack}{BAGehennaBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAGehennaMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAGehennaTitle}%
+  \colorlet{BAThemeTOCText}{BAGehennaTitle}%
+  \colorlet{BAThemeTOCAccent}{BAGehennaSecondary}%
+  \colorlet{BAThemeTOCLine}{BAGehennaLine}%
+}
+
+\newcommand{\BA@ApplyTrinityTheme}{%
+  \def\BA@ThemeId{trinity}%
+  \def\BA@ThemeName{Trinity}%
+  \def\BA@ThemeDisplayName{Trinity General School}%
+  \def\BA@ThemeLogoPath{assets/school-logos/trinity/trinity-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/trinity/trinity-logo-white-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/trinity/part/trinity-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/trinity/chapter/trinity-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/trinity/chapter/trinity-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BATrinityPrimary}%
+  \colorlet{BAThemeSecondary}{BATrinitySecondary}%
+  \colorlet{BAThemeAccent}{BATrinityAccent}%
+  \colorlet{BAThemeSoft}{BATrinitySoft}%
+  \colorlet{BAThemeSoftAlt}{BATrinitySoftAlt}%
+  \colorlet{BAThemeDark}{BATrinityDark}%
+  \colorlet{BAThemeTitle}{BATrinityTitle}%
+  \colorlet{BAThemeLine}{BATrinityLine}%
+  \colorlet{BAThemeBoxBack}{BATrinityBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BATrinityMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  % The Trinity contents palette is intentionally blue-grey only.  Gold is
+  % attractive at display size but loses contrast in long small-text lists.
+  \colorlet{BAThemeTOCTitle}{BATrinityTOCDark}%
+  \colorlet{BAThemeTOCText}{BATrinityTOCBlue}%
+  \colorlet{BAThemeTOCAccent}{BATrinitySecondary}%
+  \colorlet{BAThemeTOCLine}{BATrinityAccent}%
+}
+
+\newcommand{\BA@ApplyShanhaijingTheme}{%
+  \def\BA@ThemeId{shanhaijing}%
+  \def\BA@ThemeName{Shanhaijing}%
+  \def\BA@ThemeDisplayName{Shanhaijing Senior Secondary School}%
+  \def\BA@ThemeLogoPath{assets/school-logos/shanhaijing/shanhaijing-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/shanhaijing/shanhaijing-logo-primary-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/shanhaijing/part/shanhaijing-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/shanhaijing/chapter/shanhaijing-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/shanhaijing/chapter/shanhaijing-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BAShanhaijingPrimary}%
+  \colorlet{BAThemeSecondary}{BAShanhaijingSecondary}%
+  \colorlet{BAThemeAccent}{BAShanhaijingAccent}%
+  \colorlet{BAThemeSoft}{BAShanhaijingSoft}%
+  \colorlet{BAThemeSoftAlt}{BAShanhaijingSoftAlt}%
+  \colorlet{BAThemeDark}{BAShanhaijingDark}%
+  \colorlet{BAThemeTitle}{BAShanhaijingTitle}%
+  \colorlet{BAThemeLine}{BAShanhaijingLine}%
+  \colorlet{BAThemeBoxBack}{BAShanhaijingBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAShanhaijingMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAShanhaijingTitle}%
+  \colorlet{BAThemeTOCText}{BAShanhaijingTitle}%
+  \colorlet{BAThemeTOCAccent}{BAShanhaijingSecondary}%
+  \colorlet{BAThemeTOCLine}{BAShanhaijingLine}%
+}
+
+\newcommand{\BA@ApplyHyakkiyakoTheme}{%
+  \def\BA@ThemeId{hyakkiyako}%
+  \def\BA@ThemeName{Hyakkiyako}%
+  \def\BA@ThemeDisplayName{Hyakkiyako Alliance Academy}%
+  \def\BA@ThemeLogoPath{assets/school-logos/hyakkiyako/hyakkiyako-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/hyakkiyako/hyakkiyako-logo-primary-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/hyakkiyako/part/hyakkiyako-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/hyakkiyako/chapter/hyakkiyako-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/hyakkiyako/chapter/hyakkiyako-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BAHyakkiyakoPrimary}%
+  \colorlet{BAThemeSecondary}{BAHyakkiyakoSecondary}%
+  \colorlet{BAThemeAccent}{BAHyakkiyakoAccent}%
+  \colorlet{BAThemeSoft}{BAHyakkiyakoSoft}%
+  \colorlet{BAThemeSoftAlt}{BAHyakkiyakoSoftAlt}%
+  \colorlet{BAThemeDark}{BAHyakkiyakoDark}%
+  \colorlet{BAThemeTitle}{BAHyakkiyakoTitle}%
+  \colorlet{BAThemeLine}{BAHyakkiyakoLine}%
+  \colorlet{BAThemeBoxBack}{BAHyakkiyakoBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAHyakkiyakoMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAHyakkiyakoDark}%
+  \colorlet{BAThemeTOCText}{BAHyakkiyakoTOCPurple}%
+  \colorlet{BAThemeTOCAccent}{BAHyakkiyakoPrimary}%
+  \colorlet{BAThemeTOCLine}{BAHyakkiyakoLine}%
+}
+
+\newcommand{\BA@ApplyAbydosTheme}{%
+  \def\BA@ThemeId{abydos}%
+  \def\BA@ThemeName{Abydos}%
+  \def\BA@ThemeDisplayName{Abydos High School}%
+  \def\BA@ThemeLogoPath{assets/school-logos/abydos/abydos-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/abydos/abydos-logo-primary-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/cover/cover-main.jpg}%
+  \def\BA@ThemePartImage{assets/cg/abydos/part/abydos-part-default.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/abydos/chapter/abydos-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/abydos/chapter/abydos-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BAAbydosPrimary}%
+  \colorlet{BAThemeSecondary}{BAAbydosSecondary}%
+  \colorlet{BAThemeAccent}{BAAbydosAccent}%
+  \colorlet{BAThemeSoft}{BAAbydosSoft}%
+  \colorlet{BAThemeSoftAlt}{BAAbydosSoftAlt}%
+  \colorlet{BAThemeDark}{BAAbydosDark}%
+  \colorlet{BAThemeTitle}{BAAbydosTitle}%
+  \colorlet{BAThemeLine}{BAAbydosLine}%
+  \colorlet{BAThemeBoxBack}{BAAbydosBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAAbydosMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAAbydosTOCBlue}%
+  \colorlet{BAThemeTOCText}{BAAbydosTOCBlue}%
+  \colorlet{BAThemeTOCAccent}{BAAbydosPrimary}%
+  \colorlet{BAThemeTOCLine}{BAAbydosAccent}%
+}
+
+% Registry-based dispatcher.  Adding a new school now only requires defining the
+% apply macro and registering a lowercase theme id here.
+\csdef{BA@ApplyTheme@schale}{\BA@ApplySchaleTheme}
+\csdef{BA@ApplyTheme@millennium}{\BA@ApplyMillenniumTheme}
+\csdef{BA@ApplyTheme@gehenna}{\BA@ApplyGehennaTheme}
+\csdef{BA@ApplyTheme@trinity}{\BA@ApplyTrinityTheme}
+\csdef{BA@ApplyTheme@shanhaijing}{\BA@ApplyShanhaijingTheme}
+\csdef{BA@ApplyTheme@hyakkiyako}{\BA@ApplyHyakkiyakoTheme}
+\csdef{BA@ApplyTheme@abydos}{\BA@ApplyAbydosTheme}
+
+\def\BARegisteredThemes{schale, millennium, gehenna, trinity, shanhaijing, hyakkiyako, abydos}
+
+\NewDocumentCommand{\BATheme}{m}{%
+  \ifcsdef{BA@ApplyTheme@#1}{%
+    \csuse{BA@ApplyTheme@#1}%
+  }{%
+    \PackageWarning{ba-themes}{Theme `#1' is not registered. Falling back to `schale'}%
+    \BA@ApplySchaleTheme
+  }%
+}
+
+\NewDocumentCommand{\BAPartTheme}{m}{\BATheme{#1}}
+\NewDocumentCommand{\BAChapterTheme}{m}{\BATheme{#1}}
+\NewDocumentCommand{\BAThemeReset}{ }{\BATheme{schale}}
+
+% -----------------------------------------------------------------------------
+% Logo helpers.  Preferred path: include the current theme logo image.
+% Fallback path: draw a small vector badge so missing logo files never break
+% compilation.  The fallback follows the active semantic colours.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@DrawVectorThemeLogo}[1]{%
+  \begin{tikzpicture}[x=1pt,y=1pt,baseline=-3pt]
+    \draw[#1,line width=1.05pt] (8,8) circle [radius=6.4];
+    \draw[#1,line width=0.42pt,opacity=0.62] (8,8) circle [radius=9.1];
+    \fill[#1,opacity=0.85] (8,8) circle [radius=1.25];
+    \draw[#1,line width=0.55pt,opacity=0.72] (3.3,2.4) -- (12.7,13.6);
+    \draw[#1,line width=0.55pt,opacity=0.72] (12.9,2.8) -- (3.1,13.2);
+    \node[anchor=west,font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=#1]
+      at (20,10.0) {\BA@ThemeName};
+    \node[anchor=west,font=\sffamily\fontsize{3.8}{3.8}\selectfont,text=#1]
+      at (20.5,5.0) {MATHEMATICAL ARCHIVE};
+    \draw[#1,line width=0.35pt,opacity=0.72] (20,3.2) -- (75,3.2);
+  \end{tikzpicture}%
+}
+
+\NewDocumentCommand{\BAThemeLogo}{O{32mm}}{%
+  \IfFileExists{\BA@ThemeLogoPath}{%
+    \includegraphics[width=#1]{\BA@ThemeLogoPath}%
+  }{%
+    \resizebox{#1}{!}{\BA@DrawVectorThemeLogo{BAThemeDark}}%
+  }%
+}
+
+\NewDocumentCommand{\BAThemeLogoLight}{O{36mm}}{%
+  \IfFileExists{\BA@ThemeLogoLightPath}{%
+    \includegraphics[width=#1]{\BA@ThemeLogoLightPath}%
+  }{%
+    \resizebox{#1}{!}{\BA@DrawVectorThemeLogo{BAWhite}}%
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Shared archive-corner decoration: three fading primary-colour dots at the
+% frame's north-east corner.  The three shapes keep the historical metrics of
+% the card families that use them: theorem boxes, archive UI cards, and the
+% dossier/preface/part-intro/reading-guide family.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@ArchiveDotsTheorem}{%
+  \fill[BAThemePrimary!55!white] ([xshift=-3.8mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+  \fill[BAThemePrimary!35!white] ([xshift=-6.2mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+  \fill[BAThemePrimary!20!white] ([xshift=-8.6mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+}
+\newcommand{\BA@ArchiveDotsCard}{%
+  \fill[BAThemePrimary!60!white] ([xshift=-3.6mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+  \fill[BAThemePrimary!38!white] ([xshift=-5.9mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+  \fill[BAThemePrimary!22!white] ([xshift=-8.2mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+}
+\newcommand{\BA@ArchiveDotsDossier}{%
+  \fill[BAThemePrimary!60!white] ([xshift=-3.8mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+  \fill[BAThemePrimary!38!white] ([xshift=-6.2mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+  \fill[BAThemePrimary!22!white] ([xshift=-8.6mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+}
+
+\BA@ApplySchaleTheme
+
+\endinput

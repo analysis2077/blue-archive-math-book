@@ -1,0 +1,247 @@
+% config/ba-parttoc.sty -- global and per-Part contents system, v1.2.0
+%
+% Design contract:
+%   * the global ToC is neutral archive-level typography;
+%   * a local ToC is inserted automatically after each numbered Part gate when
+%     the class option parttoc=true is active;
+%   * both lists stop at Section, while body subsections remain numbered;
+%   * local ToCs use colour, fine rules, and one tiny vector motif -- no box,
+%     school logo, CG, or full-page background.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-parttoc}[2026/09/02 v1.2.0 Global and per-Part contents]
+
+\RequirePackage{titletoc}
+\RequirePackage{xparse}
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+\RequirePackage{tikz}
+
+\newcommand{\BAPartContentsName}{Contents}
+\newif\ifBA@parttocactive
+\BA@parttocactivefalse
+
+\def\BA@PartTOCRunningTitle{Part Contents}
+\def\BA@PartTOCRunningNumber{}
+
+% -----------------------------------------------------------------------------
+% Minimal theme motifs.  They are intentionally abstract and are not logos.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@PartTOCOrnamentSchale}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCAccent,line width=0.48pt] (2.2,0) circle[radius=1.65];%
+    \draw[BAThemeTOCLine,line width=0.36pt] (2.2,0) circle[radius=2.65];%
+    \fill[BAThemeTOCText] (2.2,0) circle[radius=0.30];%
+    \draw[BAThemeTOCLine,line width=0.42pt] (5.3,0)--(12.5,0);%
+  }%
+}
+
+\newcommand{\BA@PartTOCOrnamentMillennium}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCText,line width=0.48pt]
+      (0,0)--(3.2,0)--(3.2,2.1)--(7.0,2.1)--(7.0,-1.2)--(11.5,-1.2);%
+    \foreach \x/\y in {0/0,3.2/2.1,7/-1.2,11.5/-1.2}
+      \fill[BAThemeTOCAccent] (\x,\y) circle[radius=0.42];%
+  }%
+}
+
+\newcommand{\BA@PartTOCOrnamentGehenna}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCText,line width=0.62pt] (0,-1.8)--(4.4,1.8);%
+    \draw[BAThemeTOCAccent,line width=0.62pt] (4.0,-1.8)--(8.4,1.8);%
+    \draw[BAThemeTOCLine,line width=0.42pt] (9.4,0)--(13.5,0);%
+  }%
+}
+
+\newcommand{\BA@PartTOCOrnamentTrinity}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCText,line width=0.46pt]
+      (0,0)..controls(2.4,2.3)and(5.0,2.3)..(7.4,0);%
+    \draw[BAThemeTOCAccent,line width=0.42pt]
+      (0,-1.0)..controls(2.4,1.3)and(5.0,1.3)..(7.4,-1.0);%
+    \draw[BAThemeTOCLine,line width=0.40pt] (8.8,0)--(13.3,0);%
+  }%
+}
+
+\newcommand{\BA@PartTOCOrnamentShanhaijing}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCText,line width=0.48pt]
+      (0,-1.5)--(0,1.5)--(3.0,1.5)--(3.0,-0.4)--(5.8,-0.4)--(5.8,1.0);%
+    \draw[BAThemeTOCAccent,line width=0.48pt]
+      (7.2,-1.2)--(7.2,1.2)--(10.0,1.2)--(10.0,-1.2)--(13.0,-1.2);%
+  }%
+}
+
+\newcommand{\BA@PartTOCOrnamentHyakkiyako}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCText,line width=0.44pt]
+      (0,-1.2)..controls(2.0,1.8)and(4.0,1.8)..(6.0,-1.2);%
+    \draw[BAThemeTOCAccent,line width=0.44pt]
+      (3.2,-1.2)..controls(5.2,1.8)and(7.2,1.8)..(9.2,-1.2);%
+    \draw[BAThemeTOCLine,line width=0.44pt]
+      (6.4,-1.2)..controls(8.4,1.8)and(10.4,1.8)..(12.4,-1.2);%
+  }%
+}
+
+\newcommand{\BA@PartTOCOrnamentAbydos}{%
+  \tikz[baseline=-0.55ex,x=1mm,y=1mm]{%
+    \draw[BAThemeTOCText,line width=0.48pt] (0,0)--(13.5,0);%
+    \draw[BAThemeTOCAccent,line width=0.48pt]
+      (4.3,0) arc[start angle=180,end angle=0,radius=2.45];%
+    \draw[BAThemeTOCLine,line width=0.38pt] (1.8,-1.3)--(11.8,-1.3);%
+  }%
+}
+
+% Theme ids are lowercase registry keys; keep the readable mixed-case drawing
+% macro names above and expose lowercase dispatcher aliases here.
+\expandafter\let\csname BA@PartTOCOrnamentschale\endcsname\BA@PartTOCOrnamentSchale
+\expandafter\let\csname BA@PartTOCOrnamentmillennium\endcsname\BA@PartTOCOrnamentMillennium
+\expandafter\let\csname BA@PartTOCOrnamentgehenna\endcsname\BA@PartTOCOrnamentGehenna
+\expandafter\let\csname BA@PartTOCOrnamenttrinity\endcsname\BA@PartTOCOrnamentTrinity
+\expandafter\let\csname BA@PartTOCOrnamentshanhaijing\endcsname\BA@PartTOCOrnamentShanhaijing
+\expandafter\let\csname BA@PartTOCOrnamenthyakkiyako\endcsname\BA@PartTOCOrnamentHyakkiyako
+\expandafter\let\csname BA@PartTOCOrnamentabydos\endcsname\BA@PartTOCOrnamentAbydos
+
+\newcommand{\BA@PartTOCOrnament}{%
+  \ifcsname BA@PartTOCOrnament\BA@ThemeId\endcsname
+    \csname BA@PartTOCOrnament\BA@ThemeId\endcsname
+  \else
+    \BA@PartTOCOrnamentSchale
+  \fi
+}
+
+% -----------------------------------------------------------------------------
+% Entry styles are registered once, while the package is loaded and before
+% titletoc changes \titlecontents into a mid-document writer.  The global ToC
+% uses the ordinary entry names.  Part ToCs use a private `bapart' prefix, so
+% their colours can never leak into the main .toc file or the global styles.
+% -----------------------------------------------------------------------------
+% Final v1.2.0 density pass.  The first directory prototype deliberately used
+% generous display-like spacing.  Real notes contain many chapters and
+% sections, so the stable release returns to a book-like rhythm: Part entries
+% remain the strongest level, while Chapter and Section entries use the more
+% compact text sizes familiar from the pre-v1.2 directory.
+\titlecontents{part}
+  [3.2em]
+  {\addvspace{0.58em}\sffamily\bfseries\normalsize\color{BAGlobalTOCInk}}
+  {\contentslabel[\color{BAGlobalTOCInk}\thecontentslabel]{3.2em}}
+  {\hspace*{-3.2em}}
+  {\hfill\bfseries\contentspage}
+\titlecontents{chapter}
+  [2.7em]
+  {\addvspace{0.28em}\sffamily\bfseries\small\color{BAGlobalTOCInk}}
+  {\contentslabel[\color{BAGlobalTOCInk}\thecontentslabel]{2.7em}}
+  {\hspace*{-2.7em}}
+  {\hfill\bfseries\contentspage}
+\titlecontents{section}
+  [6.3em]
+  {\addvspace{0pt}\sffamily\small\color{BAGlobalTOCMuted}}
+  {\contentslabel[\color{BAGlobalTOCMuted}\thecontentslabel]{2.6em}}
+  {\hspace*{-2.6em}}
+  {\color{BAGlobalTOCMuted!55}\titlerule*[0.58pc]{.}%
+   \color{BAGlobalTOCMuted}\contentspage}
+
+\titlecontents{bapartchapter}
+  [2.9em]
+  {\addvspace{0.34em}\sffamily\bfseries\small\color{BAThemeTOCText}}
+  {\contentslabel[\color{BAThemeTOCTitle}\thecontentslabel]{2.9em}}
+  {\hspace*{-2.9em}}
+  {\hfill\bfseries\contentspage}
+\titlecontents{bapartsection}
+  [6.3em]
+  {\addvspace{0pt}\sffamily\small\color{BAThemeTOCText!82!white}}
+  {\contentslabel[\color{BAThemeTOCText!88!white}\thecontentslabel]{2.6em}}
+  {\hspace*{-2.6em}}
+  {\color{BAThemeTOCLine!72}\titlerule*[0.58pc]{.}%
+   \color{BAThemeTOCText!88!white}\contentspage}
+
+% -----------------------------------------------------------------------------
+% Neutral global table of contents.
+% -----------------------------------------------------------------------------
+\renewcommand{\tableofcontents}{%
+  \clearpage
+  \begingroup
+    \colorlet{BAThemeDark}{BAGlobalTOCInk}%
+    \colorlet{BAThemeLine}{BAYouthBlue}%
+    \hypersetup{linktoc=all,linkcolor=BAGlobalTOCInk}%
+    \pagestyle{ba-global-toc}%
+    \if@twocolumn
+      \@restonecoltrue\onecolumn
+    \else
+      \@restonecolfalse
+    \fi
+    \chapter*{\contentsname
+      \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
+    \thispagestyle{ba-global-toc-first}%
+    \contentsmargin{2.8em}% stable right-aligned page-number column
+    \@starttoc{toc}%
+    \if@restonecol\twocolumn\fi
+    \clearpage
+  \endgroup
+  \hypersetup{linkcolor=BAThemeSecondary}%
+  \pagestyle{ba-main}%
+}
+
+% -----------------------------------------------------------------------------
+% Partial contents lifecycle.  ba-chapters calls these hooks from \part.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@StartPartTOC}{%
+  \ifBAPartTOC
+    \startcontents[bapart]% startcontents closes the preceding bapart stream
+    \global\BA@parttocactivetrue
+  \fi
+}
+
+\newcommand{\BA@StopPartTOC}{%
+  \ifBA@parttocactive
+    \stopcontents[bapart]%
+    \global\BA@parttocactivefalse
+  \fi
+}
+
+\newcommand{\BA@PartTOCTitleBlock}[2]{%
+  \vspace*{-7mm}%
+  {\sffamily\bfseries\fontsize{9.5}{12}\selectfont\color{BAThemeTOCAccent}%
+    PART~#2\enspace\textbullet\enspace\MakeUppercase{\BAPartContentsName}\par}%
+  \vspace{2.7mm}%
+  {\sffamily\bfseries\fontsize{24}{29}\selectfont\color{BAThemeTOCTitle}%
+    \raggedright #1\par}%
+  \vspace{4.2mm}%
+  \noindent
+  \color{BAThemeTOCLine}%
+  \rule[0.55ex]{\dimexpr\linewidth-18mm\relax}{0.55pt}%
+  \hfill\BA@PartTOCOrnament
+  \par\vspace{5.0mm}%
+}
+
+\newcommand{\BA@PrintPartTOC}[2]{%
+  \ifBAPartTOC
+    \clearpage
+    \gdef\BA@PartTOCRunningTitle{#1}%
+    \gdef\BA@PartTOCRunningNumber{#2}%
+    \begingroup
+      \hypersetup{linktoc=all,linkcolor=BAThemeTOCText}%
+      \pagestyle{ba-parttoc}%
+      \thispagestyle{ba-parttoc-first}%
+      \BA@PartTOCTitleBlock{#1}{#2}%
+      \contentsmargin{2.8em}% stable right-aligned page-number column
+      \printcontents[bapart]{bapart}{0}[1]{}%
+      \clearpage
+    \endgroup
+    \hypersetup{linkcolor=BAThemeSecondary}%
+    \pagestyle{ba-main}%
+  \fi
+}
+
+% Public runtime switches are useful for mixed standalone/collected builds.
+% They do not require changing any existing Part source.
+\NewDocumentCommand{\BAPartTOCOn}{}{\BAPartTOCtrue}
+\NewDocumentCommand{\BAPartTOCOff}{}{\BA@StopPartTOC\BAPartTOCfalse}
+
+% Prevent global back matter from being collected into the last Part.
+\pretocmd{\backmatter}{\BA@StopPartTOC}{}{% 
+  \PackageWarning{ba-parttoc}{Could not patch \string\backmatter}%
+}
+\AtEndDocument{\BA@StopPartTOC}
+
+\endinput

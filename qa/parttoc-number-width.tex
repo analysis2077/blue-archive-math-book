@@ -1,0 +1,41 @@
+\documentclass[
+  lang=en,
+  theme=schale,
+  flavor=light,
+  draft=true,
+  parttoc=true
+]{ba-book}
+
+\BASetup{
+  title={Contents Number-Width Test},
+  subtitle={Two-digit Chapters and Sections},
+  author={BA Template QA},
+  affiliation={Schale Mathematical Archive},
+  date={v1.2.0}
+}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+
+\BAPartSetup{theme=schale}
+\part{Compact Number Columns}
+
+\setcounter{chapter}{9}
+\BAChapterSetup{student={Arona},mission={Verify the compact Section number box.}}
+\chapter{A Two-Digit Chapter}
+\setcounter{section}{11}
+\section{A Section Labelled 10.12}
+The Section title must not collide with its number in either contents list.
+
+\begin{BAPartAppendices}[Number-Width Appendix]
+  \BAChapterSetup{student={Arona},mission={Verify an appendix Section number.}}
+  \chapter{A Lettered Appendix}
+  \setcounter{section}{11}
+  \section{An Appendix Section Labelled A.12}
+  The appendix Section title must use the same safe compact number box.
+\end{BAPartAppendices}
+
+\end{document}

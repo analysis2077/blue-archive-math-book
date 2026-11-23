@@ -1,0 +1,50 @@
+\documentclass[lang=en,theme=schale,flavor=light,solutions=true]{ba-book}
+
+\BASetup{
+  title = {Assumption and Observation Demo},
+  subtitle = {Seven-theme regression test},
+  author = {Analysis2077},
+  date = {v1.2.0}
+}
+
+\newcommand{\BAEnvironmentThemeTest}[2]{%
+  \BATheme{#1}%
+  \section{#2}
+  \begin{assumption}[Uniform structural hypothesis]
+  \label{ass:#1}
+  There exists a constant $c_{#1}>0$ such that
+  \[
+    \mathcal E(u)\geq c_{#1}\|u\|_X^2
+  \]
+  for every admissible state $u\in X$.
+  \end{assumption}
+
+  \begin{observation}[Immediate consequence]
+  \label{obs:#1}
+  The active #2 palette is inherited through the semantic
+  \texttt{BATheme*} colours.  In particular, \cref{ass:#1} yields coercive
+  control of the $X$-norm.
+  \end{observation}
+}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\BAChapterSetup{mission={Test the two new theorem environments in all seven themes.}}
+\chapter{Seven-School Environment Gallery}
+
+\BAEnvironmentThemeTest{schale}{Schale}
+\BAEnvironmentThemeTest{millennium}{Millennium}
+\BAEnvironmentThemeTest{gehenna}{Gehenna}
+\BAEnvironmentThemeTest{trinity}{Trinity}
+\BAEnvironmentThemeTest{shanhaijing}{Shanhaijing}
+\BAEnvironmentThemeTest{hyakkiyako}{Hyakkiyako}
+\BAEnvironmentThemeTest{abydos}{Abydos}
+
+\BAThemeReset
+\section{Cross-reference check}
+The shared counter and type-aware references remain distinct:
+\Cref{ass:schale,obs:schale,ass:abydos,obs:abydos}.
+
+\end{document}

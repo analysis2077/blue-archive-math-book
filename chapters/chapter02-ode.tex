@@ -1,0 +1,77 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/millennium-chapter-default.jpg},
+  student = {Yuuka},
+  mission = {Test the Millennium theme with ODE notation, phase portraits, and stability statements.},
+  label = {MILLENNIUM MISSION}
+}
+\chapter{Linear Systems and Stability}
+
+\BAChapterBriefing{
+  name = {Yuuka},
+  school = {Millennium},
+  role = {ODE Interface Tester},
+  focus = {Linear systems, eigenvalues, stability, and phase-plane language},
+  advice = {A good phase portrait is just a theorem with arrows. Keep the assumptions visible.},
+  duty = {Check blue-purple theme colours across title panels, boxes, headers, and logo badges.},
+  image = {assets/character/yuuka.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {ODE ROUTE},
+  objective = {Use a short ODE chapter to test the technology-flavoured school theme.},
+  prerequisites = {Matrix exponentials, eigenvalues, elementary linear algebra, and basic differential equations.},
+  route = {\BACheckpoint{01}{Define equilibria and linear systems.}\BACheckpoint{02}{State the eigenvalue stability criterion.}\BACheckpoint{03}{Run theorem and exercise boxes under the Millennium palette.}},
+  output = {A working Millennium part suitable for ODE, dynamical systems, and control-flavoured notes.}
+}
+
+\section{Autonomous Linear Systems}
+
+\begin{definition}[Equilibrium point]
+Consider an autonomous system
+\[
+  \dot{x}=F(x),\qquad x(t)\in\mathbb{R}^n.
+\]
+A point $x_\ast\in\mathbb{R}^n$ is an equilibrium point if $F(x_\ast)=0$. For a
+linear system $\dot{x}=Ax$, the origin is always an equilibrium point.
+\end{definition}
+
+\begin{theorem}[Linear stability criterion]
+Let $A\in\mathbb{R}^{n\times n}$ and consider $\dot{x}=Ax$. If every eigenvalue
+$\lambda$ of $A$ satisfies $\operatorname{Re}\lambda<0$, then the origin is
+asymptotically stable. If some eigenvalue satisfies $\operatorname{Re}\lambda>0$,
+then the origin is unstable.
+\end{theorem}
+
+\begin{proofidea}
+Solutions are described by $x(t)=e^{tA}x_0$. The real parts of the eigenvalues
+control exponential growth or decay. Negative real parts give decay; a positive
+real part produces an expanding mode.
+\end{proofidea}
+
+\begin{example}[Spiral sink]
+For
+\[
+  A=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix},
+\]
+the eigenvalues are $-1\pm 2i$. Hence all trajectories near the origin rotate
+while decaying exponentially. The origin is a spiral sink.
+\end{example}
+
+\begin{remark}[ODE as a theme test]
+The Millennium style should feel sharper and more technological than Schale, but
+the mathematical layout must stay unchanged. Only the theme map is switching;
+the proof is not secretly using a second template.
+\end{remark}
+
+\begin{exercise}
+Classify the origin for
+\[
+  \dot{x}=\begin{pmatrix}2&1\\0&-1\end{pmatrix}x.
+\]
+Is the origin stable, asymptotically stable, or unstable?
+\end{exercise}
+
+\begin{BAMissionComplete}[MILLENNIUM CHECK COMPLETE]
+\BASuccessItem{The Part page uses the Millennium CG and logo.}
+\BASuccessItem{The chapter banner uses the Millennium ODE image.}
+\BASuccessItem{The theorem boxes, headers, and footer capsule follow the blue-purple theme.}
+\end{BAMissionComplete}

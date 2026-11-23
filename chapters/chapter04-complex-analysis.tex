@@ -1,0 +1,82 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/trinity-chapter-default.jpg},
+  student = {Mika},
+  mission = {Test the Trinity theme with holomorphic functions, contour integrals, and Cauchy's theorem.},
+  label = {TRINITY MISSION}
+}
+\chapter{Holomorphic Functions and Cauchy's Theorem}
+
+\BAChapterBriefing{
+  name = {Mika},
+  school = {Trinity},
+  role = {Complex Analysis Theme Tester},
+  focus = {Holomorphic functions, contour integrals, and analytic rigidity},
+  advice = {Let the gold stay gentle. Complex analysis already has enough elegance without overdecorating the page.},
+  duty = {Check the light gold-blue palette on theorem boxes, headers, and mission cards.},
+  image = {assets/character/mika.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {COMPLEX ANALYSIS ROUTE},
+  objective = {Use a short complex-analysis chapter to test the Trinity theme.},
+  prerequisites = {Complex differentiation, curves, line integrals, and elementary topology of domains.},
+  route = {\BACheckpoint{01}{Define holomorphic functions.}\BACheckpoint{02}{State Cauchy's integral theorem.}\BACheckpoint{03}{Check example and exercise boxes under the Trinity palette.}},
+  output = {A calm white-gold theme for complex analysis, harmonic analysis, and elliptic material.}
+}
+
+\section{Holomorphic Functions}
+
+\begin{definition}[Holomorphic function]
+Let $\Omega\subset\mathbb{C}$ be open. A function $f:\Omega\to\mathbb{C}$ is
+holomorphic in $\Omega$ if the complex derivative
+\[
+  f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}{h}
+\]
+exists for every $z\in\Omega$.
+\end{definition}
+
+\begin{theorem}[Cauchy's integral theorem]
+Let $\Omega\subset\mathbb{C}$ be a simply connected domain and let
+$f$ be holomorphic in $\Omega$. If $\gamma$ is a closed piecewise smooth curve in
+$\Omega$, then
+\[
+  \int_\gamma f(z)\,dz=0.
+\]
+\end{theorem}
+
+\begin{proofidea}
+The theorem reflects the rigidity of complex differentiability. In a first
+course, one proves it through primitives or through Green's theorem together
+with the Cauchy--Riemann equations.
+\end{proofidea}
+
+\begin{example}[A contour integral]
+If $\gamma$ is the unit circle with positive orientation, then
+\[
+  \int_\gamma z^2\,dz=0,
+\]
+because $z^2$ is entire. By contrast,
+\[
+  \int_\gamma \frac{1}{z}\,dz=2\pi i,
+\]
+since $1/z$ is not holomorphic at the origin.
+\end{example}
+
+\begin{remark}[Analytic rigidity]
+Holomorphicity is much stronger than real differentiability. Once Cauchy's
+formula is available, values inside a contour are controlled by values on the
+contour. This is the core reason complex analysis feels unusually rigid.
+\end{remark}
+
+\begin{exercise}
+Let $f$ be holomorphic in a neighbourhood of the closed unit disk. Use Cauchy's
+integral formula to show that
+\[
+  |f^{(n)}(0)|\leq n!\max_{|z|=1}|f(z)|.
+\]
+\end{exercise}
+
+\begin{BAMissionComplete}[TRINITY CHECK COMPLETE]
+\BASuccessItem{The Trinity Part page uses the white-gold complex-analysis CG and logo.}
+\BASuccessItem{The chapter banner and header/footer follow the Trinity palette.}
+\BASuccessItem{The complex-analysis sample confirms the fourth theme in the demo book.}
+\end{BAMissionComplete}

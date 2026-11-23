@@ -1,0 +1,61 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/hyakkiyako-chapter-default.jpg},
+  student = {Hyakkiyako Guide},
+  quote = {Local coordinates are just festival maps with better notation.},
+  mission = {Test the Hyakkiyako warm festival palette with geometry-flavoured mathematical navigation.},
+  label = {HYAKKIYAKO MISSION}
+}
+\chapter{Charts, Coordinates, and Local Structure}
+
+\BAChapterBriefing{
+  name = {Hyakkiyako Guide},
+  school = {Hyakkiyako},
+  role = {Geometry Theme Inspector},
+  focus = {Local charts, coordinate changes, and structural intuition},
+  advice = {Do not panic when the notation changes costume; the underlying map is still the same guest at the festival.},
+  duty = {Check that the warm red, wisteria, and sakura palette remains gentle enough for long reading.},
+  image = {}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {GEOMETRY ROUTE},
+  objective = {Use a geometry-style chapter to test the new Hyakkiyako school theme.},
+  prerequisites = {Open subsets of Euclidean spaces, continuous maps, and differentiability.},
+  route = {\BACheckpoint{01}{Introduce charts as local coordinate systems.}\BACheckpoint{02}{State compatibility through transition maps.}\BACheckpoint{03}{Check readable theorem boxes under a warmer theme.}},
+  output = {A theme option suitable for geometry, topology, manifolds, and diagram-heavy chapters.}
+}
+
+\section{Local Coordinates}
+
+\begin{definition}[Chart]
+Let $M$ be a topological space. A chart on $M$ is a pair $(U,\varphi)$ where
+$U\subset M$ is open and $\varphi:U\to \varphi(U)\subset\mathbb R^n$ is a
+homeomorphism onto an open subset of $\mathbb R^n$.
+\end{definition}
+
+\begin{definition}[Compatible charts]
+Two charts $(U,\varphi)$ and $(V,\psi)$ are smoothly compatible if, whenever
+$U\cap V\neq\varnothing$, the transition map
+\[
+  \psi\circ\varphi^{-1}:\varphi(U\cap V)\to \psi(U\cap V)
+\]
+is smooth, and its inverse is also smooth.
+\end{definition}
+
+\begin{remark}[Why this theme fits geometry]
+Geometry chapters often need many local-to-global reminders. A warmer theme can
+make navigation cards visible without making theorem statements look like alarm
+bells. The festival is allowed; mathematical chaos is not.
+\end{remark}
+
+\begin{exercise}
+Show that compatibility of charts is symmetric. That is, if
+$\psi\circ\varphi^{-1}$ is a diffeomorphism on the overlap, then
+$\varphi\circ\psi^{-1}$ is also smooth.
+\end{exercise}
+
+\begin{BAMissionComplete}[HYAKKIYAKO CHECK COMPLETE]
+\BASuccessItem{The Hyakkiyako theme is registered and selectable by theme key.}
+\BASuccessItem{The warm palette works for definitions, remarks, exercises, and mission cards.}
+\BASuccessItem{The generated default banner can be replaced later by real CG without changing the theme code.}
+\end{BAMissionComplete}

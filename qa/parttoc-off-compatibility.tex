@@ -1,0 +1,32 @@
+\documentclass[lang=en,theme=schale,flavor=light,draft=true]{ba-book}
+
+\BASetup{
+  title={v1.1 Source Compatibility},
+  subtitle={Part contents disabled by default},
+  author={BA Template QA},
+  affiliation={Schale Mathematical Archive},
+  date={v1.2.0}
+}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% This is intentionally the old v1.1.x structure: no parttoc option, no
+% frontmatter/mainmatter commands, and no local contents command.
+\BAPartSetup{theme=gehenna}
+\part{Legacy Part Source}
+\BAPartIntro{Old Part files compile without modification.}
+\BAChapterSetup{student={Hina},mission={Verify the compatibility path.}}
+\chapter{Legacy Chapter}
+\section{Legacy section}
+\subsection{Still absent from the global contents}
+Compatibility text.
+
+\begin{BAPartAppendices}[Legacy Appendix Gate Title]
+  \BAChapterSetup{student={Hina},mission={Verify the old optional argument.}}
+  \chapter{Legacy Appendix}
+  \section{Appendix section}
+\end{BAPartAppendices}
+
+\end{document}

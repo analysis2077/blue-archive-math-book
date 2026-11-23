@@ -1,0 +1,67 @@
+\documentclass[
+  lang=en,
+  theme=schale,
+  flavor=light,
+  solutions=false,
+  draft=true,
+  parttoc=true
+]{ba-book}
+
+\BASetup{
+  title={Part Contents Regression},
+  subtitle={Compatibility, depth, appendix, and collection boundaries},
+  author={BA Template QA},
+  affiliation={Schale Mathematical Archive},
+  date={v1.2.0}
+}
+
+\begin{document}
+\frontmatter
+\maketitle
+\begin{BAPreface}
+This page and the following global contents use Roman page numbers.
+\end{BAPreface}
+\tableofcontents
+\mainmatter
+
+\BAPartSetup{theme=schale}
+\part{Analysis Collection}
+\BAPartIntro{This source uses the same Part, chapter, and section commands as v1.1.x.}
+
+\BAChapterSetup{student={Arona},mission={Test ordinary chapters and depth filtering.}}
+\chapter{Foundations}
+\section{Normed spaces}
+\subsection{A numbered subsection hidden from both contents lists}
+Subsections remain numbered in the body.
+\section{Completeness}
+
+\BAChapterSetup{student={Arona},mission={Test a second chapter in the same Part.}}
+\chapter{Compactness}
+\section{Sequential compactness}
+\section{Finite-dimensional criteria}
+
+% The legacy optional title is deliberately retained.  v1.2 accepts it but no
+% longer creates a synthetic appendix gate or directory entry.
+\begin{BAPartAppendices}[Analysis Appendix]
+  \BAChapterSetup{student={Arona},mission={Test an inline Part appendix.}}
+  \chapter{Auxiliary Estimates}
+  \section{A compactness lemma}
+  \subsection{Technical details hidden from the contents}
+  Appendix text follows the ordinary Part chapters directly.
+\end{BAPartAppendices}
+
+\BAPartSetup{theme=trinity}
+\part{Complex Analysis}
+\BAChapterSetup{student={Mika},mission={Verify the blue-grey, gold-free Trinity contents.}}
+\chapter{Holomorphic Functions}
+\section{Cauchy's theorem}
+\section{Maximum principles}
+
+\backmatter
+\chapter*{Global Reading Guide}
+\phantomsection
+\addcontentsline{toc}{chapter}{Global Reading Guide}
+This back-matter chapter must appear in the global contents and must not leak
+into the Trinity local contents.
+
+\end{document}

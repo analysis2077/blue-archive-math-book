@@ -1,0 +1,54 @@
+\documentclass[lang=en,theme=schale,flavor=light,nosolutions]{ba-book}
+
+% Demonstrates the annotated reading-guide module (config/ba-readingguide.sty):
+% introduction card, role card, level names, annotated book entries, and a
+% suggested reading path.
+
+\BASetup{
+  title = {Reading Guide Demo},
+  subtitle = {ba-readingguide module demonstration},
+  author = {Analysis2077}
+}
+
+\begin{document}
+
+\BAChapterSetup{mission={Show every public box of the reading-guide module.}}
+\chapter{Annotated Reading Guide}
+
+\begin{BAReadingGuideIntro}
+This chapter exercises the public interface of \texttt{ba-readingguide.sty}.
+The module is intentionally independent of any BibTeX database: it builds a
+practical reading map, not a formal reference list.
+\end{BAReadingGuideIntro}
+
+\begin{BAReadingRole}[ROLE OF FUNCTIONAL ANALYSIS]
+Functional analysis supplies the language in which every estimate of this
+template is written. Readers comfortable with normed spaces and weak
+convergence can start anywhere; other readers should follow the paths below.
+\end{BAReadingRole}
+
+\BAReadingLevelName{1}{First pass}
+
+\BABookEntry{Rudin}{Functional Analysis}{1}
+{Chapters 1--2 cover the normed-space vocabulary used by every chapter of
+the template.}
+
+\BABookEntry{Brezis}{Functional Analysis, Sobolev Spaces and Partial
+Differential Equations}{1}
+{A gentler first contact; the chapters on weak convergence map directly onto
+the PDE parts.}
+
+\BAReadingLevelName{2}{Second pass}
+
+\BABookEntry{Evans}{Partial Differential Equations}{2}
+{The Sobolev-space and compactness chapters support the weak-solution and
+energy-estimate material.}
+
+\begin{BAReadingPath}[SUGGESTED READING PATH]
+\BAPath{Warm-up route}
+\BATargetLine{Normed spaces, completeness, and one basic energy estimate.}
+\BAPath{Research route}
+\BATargetLine{Weak solutions, compactness, and modern energy methods.}
+\end{BAReadingPath}
+
+\end{document}

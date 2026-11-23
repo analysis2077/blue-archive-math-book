@@ -1,0 +1,78 @@
+\documentclass[
+  lang=en,
+  theme=schale,
+  flavor=normal,
+  solutions=true,
+  parttoc=true
+]{ba-book}
+
+\BASetup{
+  theme = schale,
+  title = {Blue Archive Mathematical Book},
+  subtitle = {Seven-School Template Demonstration},
+  author = {Analysis2077},
+  affiliation = {Schale Mathematical Archive},
+  date = {\BAVersion},
+  coverimage = {assets/cg/cover/cover-main.jpg}
+}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\begin{BAPreface}
+This demonstration book verifies the reusable seven-school theme system,
+chapter banners, automatic school-themed Part contents, inline Part appendices,
+archive cards, and theorem-like environments.  Version~\BAVersion{} keeps the
+global contents neutral and prints every local contents list through Section.
+\end{BAPreface}
+
+\tableofcontents
+\mainmatter
+
+\BAPartSetup{theme=schale,image={assets/cg/schale/part/schale-part-default.jpg}}
+\part{Analysis}
+\BAPartIntro{The Schale part supplies the baseline mathematical layout and the
+reference implementation of the two new theorem environments.}
+\input{chapters/chapter01-analysis}
+\begin{BAPartAppendices}[Analysis Appendix]
+  \input{chapters/appendix01-analysis-tools}
+\end{BAPartAppendices}
+
+\BAPartSetup{theme=millennium,image={assets/cg/millennium/part/millennium-part-default.jpg}}
+\part{Ordinary Differential Equations}
+\BAPartIntro{Millennium tests the blue-purple technology palette on linear
+systems and stability.}
+\input{chapters/chapter02-ode}
+
+\BAPartSetup{theme=gehenna,image={assets/cg/gehenna/part/gehenna-part-default.jpg}}
+\part{Modern Partial Differential Equations}
+\BAPartIntro{Gehenna stress-tests darker red-purple accents on weak solutions
+and energy estimates.}
+\input{chapters/chapter03-modern-pde}
+
+\BAPartSetup{theme=trinity,image={assets/cg/trinity/part/trinity-part-default.jpg}}
+\part{Complex Analysis}
+\BAPartIntro{Trinity provides a calm gold-blue route through holomorphic
+functions and Cauchy's theorem.}
+\input{chapters/chapter04-complex-analysis}
+
+\BAPartSetup{theme=shanhaijing,image={assets/cg/shanhaijing/part/shanhaijing-part-default.jpg}}
+\part{Shanhaijing Structure Module}
+\BAPartIntro{Shanhaijing uses jade, vermilion, and gold for orderly structural
+arguments.}
+\input{chapters/chapter05-shanhaijing}
+
+\BAPartSetup{theme=hyakkiyako,image={assets/cg/hyakkiyako/part/hyakkiyako-part-default.jpg}}
+\part{Hyakkiyako Geometry Module}
+\BAPartIntro{Hyakkiyako uses warm festival colours for geometry and local
+coordinate systems.}
+\input{chapters/chapter06-hyakkiyako}
+
+\BAPartSetup{theme=abydos,image={assets/cg/abydos/part/abydos-part-default.jpg}}
+\part{Abydos Introductory PDE Module}
+\BAPartIntro{Abydos closes the test route with a soft sand-oasis palette and an
+introductory heat-equation estimate.}
+\input{chapters/chapter07-abydos}
+
+\end{document}

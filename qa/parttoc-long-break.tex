@@ -1,0 +1,35 @@
+\documentclass[
+  lang=en,
+  theme=millennium,
+  flavor=light,
+  draft=true,
+  parttoc=true
+]{ba-book}
+
+\BASetup{
+  title={Long Part Contents Test},
+  subtitle={Automatic continuation pages},
+  author={BA Template QA},
+  affiliation={Schale Mathematical Archive},
+  date={v1.2.0}
+}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+
+\BAPartSetup{theme=millennium}
+\part{A Long Mathematical Part with Many Sections}
+\BAChapterSetup{student={Yuuka},mission={Force the local contents to continue onto another page.}}
+\chapter{A Chapter with a Long Local Navigation List}
+
+\foreach \n in {1,...,60}{%
+  \section{Section \n: A representative mathematical topic with a readable title}
+  This short paragraph creates the body destination for Section~\n.
+  \subsection{Hidden subsection \n}
+  This numbered subsection must never occur in a contents list.
+}
+
+\end{document}

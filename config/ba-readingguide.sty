@@ -1,0 +1,165 @@
+% config/ba-readingguide.sty -- Annotated Bibliography and Reading Guide, v1.1
+% This module provides Schale-flavoured, compact, reusable boxes for the final
+% annotated bibliography chapter.  It is intentionally independent from any
+% BibTeX database: the goal is a practical reading map, not a formal reference
+% list.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-readingguide}[2026/06/11 v1.1 Annotated Bibliography and Reading Guide]
+
+\RequirePackage{xparse}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable,raster}
+
+\tcbset{
+  ba reading guide intro/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.7pt,
+    arc=3.0mm,
+    outer arc=3.0mm,
+    left=4.6mm,
+    right=4.6mm,
+    top=3.6mm,
+    bottom=3.7mm,
+    before skip=0.85\baselineskip plus 2pt minus 1pt,
+    after skip=0.95\baselineskip plus 2pt minus 1pt,
+    colback=BAThemeWhite,
+    colframe=BAThemePrimary!86!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\large,
+    borderline west={2.4pt}{0pt}{BAThemeAccent},
+    drop fuzzy shadow=BAThemeSecondary!12,
+    segmentation style={draw=BAThemePrimary!62!white,line width=0.42pt},
+    overlay unbroken and first={
+      \BA@ArchiveDotsDossier
+      \node[anchor=north east,inner sep=0pt,opacity=0.10]
+        at ([xshift=-4mm,yshift=-5mm]frame.north east) {\BAThemeLogo[26mm]};
+    },
+  },
+  ba reading role/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.55pt,
+    arc=2.4mm,
+    outer arc=2.4mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.6mm,
+    bottom=2.8mm,
+    before skip=0.65\baselineskip plus 2pt minus 1pt,
+    after skip=0.75\baselineskip plus 2pt minus 1pt,
+    colback=BAThemeBoxBack!70!BAThemeWhite,
+    colframe=BAThemePrimary!78!BAThemeSecondary,
+    colbacktitle=BAThemeSecondary,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\small,
+    borderline west={1.6pt}{0pt}{BAThemePrimary},
+  },
+  ba book entry/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.44pt,
+    arc=2.0mm,
+    outer arc=2.0mm,
+    left=3.0mm,
+    right=3.0mm,
+    top=2.4mm,
+    bottom=2.5mm,
+    before skip=0.42\baselineskip plus 1pt minus 1pt,
+    after skip=0.42\baselineskip plus 1pt minus 1pt,
+    colback=BAThemeWhite,
+    colframe=BAThemeLine!92!BAThemeSecondary,
+    borderline west={1.35pt}{0pt}{BAThemePrimary},
+    drop fuzzy shadow=BAThemeSecondary!6,
+  },
+  ba reading path/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxrule=0.55pt,
+    arc=2.3mm,
+    outer arc=2.3mm,
+    left=3.4mm,
+    right=3.4mm,
+    top=2.6mm,
+    bottom=2.7mm,
+    before skip=0.75\baselineskip plus 2pt minus 1pt,
+    after skip=0.85\baselineskip plus 2pt minus 1pt,
+    colback=BAThemeSoft!76!BAThemeWhite,
+    colframe=BAThemeAccent!78!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    coltitle=BAThemeWhite,
+    fonttitle=\sffamily\bfseries\small,
+    borderline west={1.65pt}{0pt}{BAThemeAccent},
+    drop fuzzy shadow=BAThemeSecondary!8,
+  },
+}
+
+\NewDocumentCommand{\BAReadingLevelBadge}{m}{%
+  \tikz[baseline=(BAL.base)]{%
+    \node[
+      inner xsep=4.5pt,
+      inner ysep=1.65pt,
+      rounded corners=5pt,
+      draw=BAThemePrimary!72!BAThemeSecondary,
+      fill=BAThemeSoft!88!white,
+      line width=0.35pt,
+      font=\sffamily\scriptsize\bfseries\color{BAThemeSecondary}
+    ] (BAL) {Level~#1};%
+  }%
+}
+
+\NewDocumentCommand{\BAReadingLevelName}{mm}{%
+  \par\noindent\BAReadingLevelBadge{#1}\hspace{0.55em}{\sffamily\small\bfseries\color{BAThemeTitle}#2}\par%
+}
+
+\NewDocumentEnvironment{BAReadingGuideIntro}{O{READING GUIDE DOSSIER}}{%
+  \begin{tcolorbox}[ba reading guide intro,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+}
+
+\NewDocumentEnvironment{BAReadingRole}{O{ROLE OF THIS AREA}}{%
+  \begin{tcolorbox}[ba reading role,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+}
+
+\NewDocumentCommand{\BABookEntry}{mmmm}{%
+  \begin{tcolorbox}[ba book entry]
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+      {\sffamily\small\bfseries\color{BAThemeDark}#1, \textit{#2}.} & \BAReadingLevelBadge{#3}
+    \end{tabularx}\par
+    \vspace{0.65mm}
+    {\sffamily\small\color{BAThemeInk}#4}
+  \end{tcolorbox}%
+}
+
+\NewDocumentEnvironment{BAReadingPath}{O{SUGGESTED READING PATH}}{%
+  \begin{tcolorbox}[ba reading path,title={#1}]
+  \sffamily\small\color{BAThemeInk}%
+}{%
+  \end{tcolorbox}%
+}
+
+\NewDocumentCommand{\BAPath}{m}{%
+  \par\vspace{0.3em}\noindent
+  {\sffamily\bfseries\color{BAThemeDark}#1}\par\vspace{0.3em}%
+}
+
+\NewDocumentCommand{\BATargetLine}{m}{%
+  \par\vspace{0.35em}\noindent
+  \tikz[baseline=(BAT.base)]{\node[inner xsep=4.2pt,inner ysep=1.5pt,rounded corners=4.5pt,draw=BAThemeAccent!75,fill=BAThemeWhite,line width=0.32pt,font=\sffamily\scriptsize\bfseries\color{BAThemeTitle}] (BAT) {CORE TARGET};}%
+  \hspace{0.55em}{\sffamily\small\color{BAThemeInk}#1}\par%
+}
+
+\endinput

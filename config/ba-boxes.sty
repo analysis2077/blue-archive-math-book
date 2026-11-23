@@ -1,0 +1,154 @@
+% config/ba-boxes.sty -- Blue Archive theorem box visual language, v1.1.3
+% This file contains visual tcolorbox styles only. Numbering and environments
+% are defined in config/ba-theorems.sty.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-boxes}[2026/07/13 v1.1.3 Multi-theme theorem box styles]
+
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Shared style: light HUD card, rounded corners, breakable, readable spacing.
+\tcbset{
+  ba theorem base/.style={
+    enhanced jigsaw,
+    breakable,
+    pad at break=1mm,
+    boxsep=1mm,
+    left=2.8mm,
+    right=2.8mm,
+    top=4.2mm,
+    bottom=2.0mm,
+    before skip=0.85\baselineskip plus 2pt minus 1pt,
+    after skip=0.85\baselineskip plus 2pt minus 1pt,
+    arc=2mm,
+    outer arc=2mm,
+    boxrule=0.55pt,
+    opacityback=0.98,
+    fonttitle=\sffamily\bfseries,
+    attach boxed title to top left={xshift=2.8mm,yshift=-2.0mm},
+    boxed title style={
+      enhanced,
+      arc=1.6mm,
+      outer arc=1.6mm,
+      boxrule=0pt,
+      left=2.2mm,
+      right=2.2mm,
+      top=0.6mm,
+      bottom=0.6mm,
+    },
+    overlay unbroken and first={
+      \BA@ArchiveDotsTheorem
+    },
+  },
+  ba theorem box/.style={
+    ba theorem base,
+    colback=BAWhite,
+    colframe=BAThemeSecondary,
+    colbacktitle=BAThemeSecondary,
+    coltitle=BAWhite,
+    borderline west={1.4pt}{0pt}{BAThemePrimary},
+  },
+  ba definition box/.style={
+    ba theorem base,
+    colback=BAThemeBoxBack,
+    colframe=BAThemePrimary!75!BAThemeSecondary,
+    colbacktitle=BAThemeTitle,
+    coltitle=BAWhite,
+    borderline west={1.4pt}{0pt}{BAThemePrimary},
+  },
+  % Assumptions are formal standing hypotheses.  The secondary/accent pairing
+  % gives them a distinct identity while remaining fully theme-aware.
+  ba assumption box/.style={
+    ba theorem base,
+    colback=BAThemeSoftAlt!72!BAThemeWhite,
+    colframe=BAThemeSecondary!62!BAThemeAccent,
+    colbacktitle=BAThemeSecondary!82!BAThemeDark,
+    coltitle=BAWhite,
+    borderline west={1.4pt}{0pt}{BAThemeAccent!88!BAThemeSecondary},
+  },
+  ba lemma box/.style={
+    ba theorem base,
+    colback=BAThemeSoftAlt,
+    colframe=BAThemeSecondary!55!BAThemePrimary,
+    colbacktitle=BAThemeSecondary!86!white,
+    coltitle=BAWhite,
+    borderline west={1.2pt}{0pt}{BAHaloBlue},
+  },
+  ba proposition box/.style={
+    ba theorem base,
+    colback=BAWhite,
+    colframe=BAThemeSecondary!70!black,
+    colbacktitle=BAThemeSecondary!92!black,
+    coltitle=BAWhite,
+    borderline west={1.2pt}{0pt}{BAThemePrimary!80!white},
+  },
+  ba corollary box/.style={
+    ba theorem base,
+    colback=BAWhite,
+    colframe=BAThemeLine!95!BAThemeSecondary,
+    colbacktitle=BAThemePrimary!72!BAThemeSecondary,
+    coltitle=BAWhite,
+    borderline west={1.0pt}{0pt}{BAThemeLine},
+  },
+  % Observations record useful structural consequences without giving them the
+  % visual weight of a theorem or proposition.
+  ba observation box/.style={
+    ba theorem base,
+    colback=BAThemeSoft!58!BAThemeWhite,
+    colframe=BAThemeAccent!68!BAThemeSecondary,
+    colbacktitle=BAThemePrimary!58!BAThemeSecondary,
+    coltitle=BAWhite,
+    borderline west={1.1pt}{0pt}{BAThemeAccent},
+  },
+  ba example box/.style={
+    ba theorem base,
+    colback=BABoxGreen,
+    colframe=BAGreen!75!black,
+    colbacktitle=BAGreen!45!black,
+    coltitle=BAWhite,
+    borderline west={1.4pt}{0pt}{BAGreen!85!black},
+  },
+  ba exercise box/.style={
+    ba theorem base,
+    colback=BABoxYellow,
+    colframe=BAYellow!85!black,
+    colbacktitle=BAYellow!50!black,
+    coltitle=BAWhite,
+    borderline west={1.4pt}{0pt}{BAYellow!85!black},
+  },
+  ba problem box/.style={
+    ba theorem base,
+    colback=BABoxPink,
+    colframe=BAOrange!88!black,
+    colbacktitle=BAOrange!75!black,
+    coltitle=BAWhite,
+    borderline west={1.5pt}{0pt}{BAOrange},
+  },
+  ba remark box/.style={
+    ba theorem base,
+    colback=BABoxGray,
+    colframe=BAThemeLine!85!BAThemeMuted,
+    colbacktitle=BAMuted,
+    coltitle=BAWhite,
+    borderline west={1.0pt}{0pt}{BAThemeLine},
+  },
+  ba proofidea box/.style={
+    ba theorem base,
+    colback=BABoxPurple,
+    colframe=BAPurple!85!black,
+    colbacktitle=BAPurple!55!black,
+    coltitle=BAWhite,
+    borderline west={1.4pt}{0pt}{BAPurple!80!black},
+  },
+  ba solution box/.style={
+    ba theorem base,
+    colback=BAWhite,
+    colframe=BAThemePrimary!70!BAThemeSecondary,
+    colbacktitle=BAThemePrimary!65!BAThemeSecondary,
+    coltitle=BAWhite,
+    borderline west={1.2pt}{0pt}{BAThemePrimary},
+  },
+}
+
+\endinput

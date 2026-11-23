@@ -1,0 +1,63 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/shanhaijing-chapter-default.jpg},
+  student = {Shanhaijing Guide},
+  quote = {A clean structure is already half of the proof.},
+  mission = {Test the Shanhaijing jade-vermilion palette with algebraic and analytic structure statements.},
+  label = {SHANHAIJING MISSION}
+}
+\chapter{Structured Estimates and Linear Maps}
+
+\BAChapterBriefing{
+  name = {Shanhaijing Guide},
+  school = {Shanhaijing},
+  role = {Structure Theme Inspector},
+  focus = {Linear maps, estimates, and foundation-style statements},
+  advice = {When a theorem feels mysterious, first check which structure it preserves. The monster is often just a norm wearing a hat.},
+  duty = {Check that the jade, vermilion, and gold palette remains academic rather than decorative.},
+  image = {}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {STRUCTURE ROUTE},
+  objective = {Use a compact chapter to test the new Shanhaijing school theme.},
+  prerequisites = {Normed spaces, linear maps, and elementary completeness arguments.},
+  route = {\BACheckpoint{01}{State boundedness of linear maps.}\BACheckpoint{02}{Record the equivalence between continuity and boundedness.}\BACheckpoint{03}{Check theorem, example, and mission-complete boxes under the jade palette.}},
+  output = {A stable theme option for classical analysis, algebraic structure, and orderly foundation chapters.}
+}
+
+\section{Bounded Linear Maps}
+
+\begin{definition}[Bounded linear operator]
+Let $X$ and $Y$ be normed vector spaces. A linear map $T:X\to Y$ is bounded if
+there exists a constant $C\geq0$ such that
+\[
+  \|Tx\|_Y\leq C\|x\|_X\qquad\text{for all }x\in X.
+\]
+The smallest such constant is denoted by $\|T\|_{\mathcal L(X,Y)}$.
+\end{definition}
+
+\begin{theorem}[Continuity and boundedness]
+Let $T:X\to Y$ be linear between normed vector spaces. Then $T$ is continuous on
+$X$ if and only if $T$ is bounded.
+\end{theorem}
+
+\begin{proofidea}
+Continuity at the origin gives control of $\|Tx\|$ on a small ball. Linearity
+then rescales this local estimate to a global estimate. Conversely, boundedness
+immediately gives Lipschitz continuity.
+\end{proofidea}
+
+\begin{example}[A useful structural check]
+The inclusion $C^1[0,1]\hookrightarrow C[0,1]$ is bounded if $C^1[0,1]$ is
+equipped with the norm
+\[
+  \|f\|_{C^1}=\|f\|_\infty+\|f'\|_\infty.
+\]
+Indeed, $\|f\|_\infty\leq \|f\|_{C^1}$.
+\end{example}
+
+\begin{BAMissionComplete}[SHANHAIJING CHECK COMPLETE]
+\BASuccessItem{The Shanhaijing theme is registered through the public theme interface.}
+\BASuccessItem{The new jade-vermilion palette propagates to boxes, headers, and footers.}
+\BASuccessItem{The chapter works even without a character PNG because the avatar fallback is still active.}
+\end{BAMissionComplete}

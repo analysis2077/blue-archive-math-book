@@ -1,0 +1,117 @@
+\documentclass[lang=en,theme=schale,flavor=normal,solutions=true,parttoc=true]{ba-book}
+
+\BASetup{
+  theme = schale,
+  title = {Seven-Theme Demo},
+  subtitle = {Schale, Millennium, Gehenna, Trinity, Shanhaijing, Hyakkiyako, and Abydos},
+  author = {Analysis2077},
+  affiliation = {Schale Mathematical Archive},
+  date = {v1.2.0 example},
+  coverimage = {assets/cg/cover/cover-main.jpg}
+}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+
+\BAPartSetup{theme = schale, image = {assets/cg/schale/part/schale-part-default.jpg}}
+\part{Schale}
+\BAChapterSetup{theme = schale, image = {assets/cg/schale/chapter/schale-chapter-default.jpg}, student = {Arona}, mission = {Test Schale.}, label = {SCHALE MISSION}}
+\chapter{Baseline Analysis}
+\begin{theorem}[Completeness check]
+A good mathematical template begins by keeping definitions and estimates readable.
+\end{theorem}
+\begin{assumption}[Baseline hypothesis]
+The working space is complete.
+\end{assumption}
+\begin{observation}[Theme inheritance]
+Both new environments inherit the active Schale semantic palette.
+\end{observation}
+
+\BAPartSetup{theme = millennium, image = {assets/cg/millennium/part/millennium-part-default.jpg}}
+\part{Millennium}
+\BAChapterSetup{theme = millennium, image = {assets/cg/millennium/chapter/millennium-chapter-default.jpg}, student = {Yuuka}, mission = {Test Millennium.}, label = {MILLENNIUM MISSION}}
+\chapter{Linear Systems}
+\begin{theorem}[Linear flow]
+The solution of $\dot{x}=Ax$ is $x(t)=e^{tA}x_0$.
+\end{theorem}
+\begin{assumption}[Spectral hypothesis]
+Every eigenvalue of $A$ has negative real part.
+\end{assumption}
+\begin{observation}[Decay]
+The linear flow decays exponentially under this assumption.
+\end{observation}
+
+\BAPartSetup{theme = gehenna, image = {assets/cg/gehenna/part/gehenna-part-default.jpg}}
+\part{Gehenna}
+\BAChapterSetup{theme = gehenna, image = {assets/cg/gehenna/chapter/gehenna-chapter-default.jpg}, student = {Hina}, mission = {Test Gehenna.}, label = {GEHENNA MISSION}}
+\chapter{Energy Estimates}
+\begin{theorem}[Energy inequality]
+A dissipative equation should control its natural energy by data and forcing.
+\end{theorem}
+\begin{assumption}[Admissible data]
+The forcing belongs to the dual energy space.
+\end{assumption}
+\begin{observation}[Compactness route]
+Uniform energy bounds identify the first compactness step.
+\end{observation}
+
+\BAPartSetup{theme = trinity, image = {assets/cg/trinity/part/trinity-part-default.jpg}}
+\part{Trinity}
+\BAChapterSetup{theme = trinity, image = {assets/cg/trinity/chapter/trinity-chapter-default.jpg}, student = {Mika}, mission = {Test Trinity.}, label = {TRINITY MISSION}}
+\chapter{Holomorphic Functions}
+\begin{theorem}[Cauchy's theorem]
+If $f$ is holomorphic in a simply connected domain, then its integral along a closed curve is zero.
+\end{theorem}
+\begin{assumption}[Domain hypothesis]
+The domain is simply connected.
+\end{assumption}
+\begin{observation}[Topological role]
+The domain assumption removes periods around holes.
+\end{observation}
+
+\BAPartSetup{theme = shanhaijing, image = {assets/cg/shanhaijing/part/shanhaijing-part-default.jpg}}
+\part{Shanhaijing}
+\BAChapterSetup{theme = shanhaijing, image = {assets/cg/shanhaijing/chapter/shanhaijing-chapter-default.jpg}, student = {Shanhaijing Guide}, mission = {Test Shanhaijing.}, label = {SHANHAIJING MISSION}}
+\chapter{Structure}
+\begin{theorem}[Boundedness criterion]
+A linear map between normed spaces is continuous if and only if it is bounded.
+\end{theorem}
+\begin{assumption}[Linearity]
+The map is linear between normed spaces.
+\end{assumption}
+\begin{observation}[Local-to-global]
+Linearity turns continuity at the origin into a global bound.
+\end{observation}
+
+\BAPartSetup{theme = hyakkiyako, image = {assets/cg/hyakkiyako/part/hyakkiyako-part-default.jpg}}
+\part{Hyakkiyako}
+\BAChapterSetup{theme = hyakkiyako, image = {assets/cg/hyakkiyako/chapter/hyakkiyako-chapter-default.jpg}, student = {Hyakkiyako Guide}, mission = {Test Hyakkiyako.}, label = {HYAKKIYAKO MISSION}}
+\chapter{Charts}
+\begin{definition}[Chart]
+A chart is a local coordinate system represented by a homeomorphism onto an open subset of Euclidean space.
+\end{definition}
+\begin{assumption}[Compatibility]
+Transition maps are smooth on every nonempty overlap.
+\end{assumption}
+\begin{observation}[Coordinate independence]
+Compatible charts describe the same local smooth structure.
+\end{observation}
+
+\BAPartSetup{theme = abydos, image = {assets/cg/abydos/part/abydos-part-default.jpg}}
+\part{Abydos}
+\BAChapterSetup{theme = abydos, image = {assets/cg/abydos/chapter/abydos-chapter-default.jpg}, student = {Abydos Guide}, mission = {Test Abydos.}, label = {ABYDOS MISSION}}
+\chapter{Heat Equation}
+\begin{theorem}[Energy identity]
+For smooth homogeneous Dirichlet solutions of the heat equation, the $L^2$ energy is nonincreasing.
+\end{theorem}
+\begin{assumption}[Boundary condition]
+The solution vanishes on the spatial boundary.
+\end{assumption}
+\begin{observation}[Dissipation]
+The Dirichlet condition removes the boundary contribution in the energy identity.
+\end{observation}
+
+\end{document}

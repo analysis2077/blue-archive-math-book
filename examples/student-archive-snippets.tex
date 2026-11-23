@@ -1,0 +1,47 @@
+% Student Archive UI snippets for ba-book v1.2.0.
+% Copy this unified dossier after \chapter{...} in a chapter file.
+
+\BAChapterBriefing{
+  name = {Kuromi Serika},
+  school = {Abydos},
+  role = {Field Archive Runner},
+  focus = {Definitions, estimates, and examples},
+  advice = {Do the computation cleanly before spending the whole budget on notation.},
+  duty = {Keep assumptions and examples connected.},
+  image = {assets/character/arona.png}
+}{
+  dossier = {SERIKA DOSSIER},
+  title = {MISSION BOARD},
+  objective = {Build the mathematical language of this chapter.},
+  prerequisites = {$L^p$ spaces; integration by parts; previous definitions.},
+  route = {\BACheckpoint{01}{Read the main definitions.}\BACheckpoint{02}{Locate the first estimate.}\BACheckpoint{03}{Summarize the proof strategy.}},
+  output = {A concise working map of the chapter.}
+}
+
+% Empty or missing images automatically use the built-in vector fallback avatar.
+\BAChapterBriefing{
+  name = {Blank Archive Student},
+  school = {Fallback},
+  role = {Fallback Inspector},
+  focus = {Missing assets and robust compilation},
+  advice = {A blank image field should become a placeholder, not an error.},
+  duty = {Verify that the visual layer is optional.},
+  image = {}
+}{
+  dossier = {BLANK FALLBACK DOSSIER},
+  title = {FALLBACK MISSION},
+  objective = {Check that empty student images do not interrupt the chapter.},
+  prerequisites = {Chapter metadata; image fallback logic.},
+  route = {\BACheckpoint{01}{Leave the image key empty.}\BACheckpoint{02}{Compile twice.}\BACheckpoint{03}{Confirm that the fallback avatar appears.}},
+  output = {A chapter dossier that remains readable even without character assets.}
+}
+
+\BALocalMission{Use this small card at the beginning of a difficult section.}
+
+\begin{BAMissionComplete}
+\BASuccessItem{State the main definition.}
+\BASuccessItem{Apply the core estimate.}
+\BASuccessItem{Explain the role of the assumptions.}
+\end{BAMissionComplete}
+
+\BAArchiveNote{Use this for short implementation or reading notes.}

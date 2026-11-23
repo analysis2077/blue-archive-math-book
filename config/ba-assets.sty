@@ -1,0 +1,180 @@
+% config/ba-assets.sty -- v1.1 multi-school asset keys and fallbacks
+% This module stores metadata and image paths only.  The paths now follow the
+% future-ready naming scheme:
+%
+%   assets/cg/cover/cover-main.jpg                         (default cover)
+%   assets/cg/<school>/part/<school>-part-default.jpg      (default part page)
+%   assets/cg/<school>/chapter/<school>-chapter-default.jpg (default chapter banner)
+%   assets/school-logos/<school>/<school>-logo-*.pdf or .png
+%
+% Page rendering lives in config/ba-chapters.sty.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-assets}[2026/06/11 v1.1 Multi-school asset layer]
+
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{pgfkeys}
+\RequirePackage{xparse}
+\RequirePackage{etoolbox}
+
+% -----------------------------------------------------------------------------
+% Global document metadata.
+% -----------------------------------------------------------------------------
+\def\BA@title{Blue Archive Mathematical Notes}
+\def\BA@subtitle{Schale Mathematical Archive}
+\def\BA@author{}
+\def\BA@affiliation{}
+\def\BA@date{\today}
+\def\BA@coverimage{\BA@ThemeCoverImage}
+\def\BA@coverstudent{Schale}
+\def\BA@coverquote{The archive opens when the definitions are stable.}
+
+\pgfkeys{/ba/setup/.is family, /ba/setup,
+  theme/.code={\BATheme{#1}\def\BA@coverimage{\BA@ThemeCoverImage}},
+  title/.store in=\BA@title,
+  subtitle/.store in=\BA@subtitle,
+  author/.store in=\BA@author,
+  affiliation/.store in=\BA@affiliation,
+  date/.store in=\BA@date,
+  coverimage/.store in=\BA@coverimage,
+  coverstudent/.store in=\BA@coverstudent,
+  coverquote/.store in=\BA@coverquote
+}
+
+\NewDocumentCommand{\BASetup}{m}{%
+  \pgfkeys{/ba/setup,#1}%
+  \hypersetup{pdftitle={\BA@title},pdfauthor={\BA@author}}%
+}
+
+% -----------------------------------------------------------------------------
+% Part metadata.  The image defaults to the current theme's part image.
+% -----------------------------------------------------------------------------
+\def\BA@partimage{\BA@ThemePartImage}
+\def\BA@partsubtitle{}
+\def\BA@partlabel{PART}
+
+\pgfkeys{/ba/part/.is family, /ba/part,
+  theme/.code={\BATheme{#1}\def\BA@partimage{\BA@ThemePartImage}},
+  image/.store in=\BA@partimage,
+  subtitle/.store in=\BA@partsubtitle,
+  label/.store in=\BA@partlabel
+}
+
+\NewDocumentCommand{\BAPartSetup}{m}{%
+  \pgfkeys{/ba/part,#1}%
+}
+
+% -----------------------------------------------------------------------------
+% Chapter metadata. \BAChapterSetup deliberately resets to safe defaults first
+% so one chapter's student/quote/image cannot leak into the next chapter.
+% -----------------------------------------------------------------------------
+\newcommand{\BAChapterDefaults}{%
+  \def\BA@chapterimage{\BA@ThemeChapterDefaultImage}%
+  \def\BA@chapterstudent{Schale}%
+  \def\BA@chapterquote{Every good proof starts with a clean statement.}%
+  \def\BA@chaptermission{State the main definitions, identify the estimates, and keep the notation stable.}%
+  \def\BA@chapterlabel{MISSION}%
+}
+\BAChapterDefaults
+
+\pgfkeys{/ba/chapter/.is family, /ba/chapter,
+  theme/.code={\BAChapterTheme{#1}\def\BA@chapterimage{\BA@ThemeChapterDefaultImage}},
+  image/.store in=\BA@chapterimage,
+  student/.store in=\BA@chapterstudent,
+  quote/.store in=\BA@chapterquote,
+  mission/.store in=\BA@chaptermission,
+  label/.store in=\BA@chapterlabel
+}
+
+\NewDocumentCommand{\BAChapterSetup}{m}{%
+  \BAChapterDefaults
+  \pgfkeys{/ba/chapter,#1}%
+}
+
+% -----------------------------------------------------------------------------
+% Image fallback helpers.
+% Priority: requested path -> current theme chapter-default path -> pure TikZ.
+% The TikZ fallback guarantees that missing assets never stop compilation.
+% -----------------------------------------------------------------------------
+\def\BA@fallbackimage{\BA@ThemeChapterDefaultImage}
+
+\newcommand{\BA@DrawPureFallback}{%
+  \path[shade,top color=BAThemeSoftAlt,bottom color=BAThemeSoft]
+    (current page.south west) rectangle (current page.north east);
+  \foreach \x in {-20,0,...,220}{
+    \draw[BAThemePrimary!12,line width=0.3pt]
+      ([xshift=\x mm]current page.south west) -- ([xshift=\x mm]current page.north west);
+  }
+  \foreach \y in {-20,0,...,320}{
+    \draw[BAThemePrimary!12,line width=0.3pt]
+      ([yshift=\y mm]current page.south west) -- ([yshift=\y mm]current page.south east);
+  }
+  \draw[BAThemePrimary!25,line width=1.2pt]
+    ([xshift=18mm,yshift=-22mm]current page.north west)
+    circle [radius=10mm];
+  \draw[BAThemeSecondary!10,line width=1.4pt]
+    ([xshift=-32mm,yshift=38mm]current page.south east)
+    circle [radius=28mm];
+}
+
+\newcommand{\BA@DrawBandFallback}[1]{%
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-#1]current page.north east);
+    \path[shade,top color=BAThemeSoft,bottom color=BAThemeWhite]
+      (current page.north west) rectangle ([yshift=-#1]current page.north east);
+    \foreach \x in {-20,0,...,220}{
+      \draw[BAThemePrimary!18,line width=0.3pt]
+        ([xshift=\x mm]current page.north west) -- ([xshift=\x mm,yshift=-#1]current page.north west);
+    }
+    \foreach \y in {0,10,...,110}{
+      \draw[BAThemePrimary!18,line width=0.3pt]
+        ([yshift=-\y mm]current page.north west) -- ([yshift=-\y mm]current page.north east);
+    }
+    \draw[BAThemePrimary!35,line width=1pt]
+      ([xshift=25mm,yshift=-18mm]current page.north west) circle [radius=12mm];
+    \draw[BAThemeSecondary!18,line width=1.3pt]
+      ([xshift=-28mm,yshift=-35mm]current page.north east) circle [radius=22mm];
+  \end{scope}%
+}
+
+\newcommand{\BA@PutBackgroundImage}[2]{%
+  \BAIfArtworkTF{%
+    \IfFileExists{#1}{%
+      \node[inner sep=0pt,opacity=#2] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{#1}};%
+    }{%
+      \IfFileExists{\BA@fallbackimage}{%
+        \node[inner sep=0pt,opacity=#2] at (current page.center)
+          {\includegraphics[width=\paperwidth,height=\paperheight]{\BA@fallbackimage}};%
+      }{%
+        \BA@DrawPureFallback
+      }%
+    }%
+  }{%
+    \BA@DrawPureFallback
+  }%
+}
+
+\newcommand{\BA@PutTopBandImage}[3]{%
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-#2]current page.north east);
+    \BAIfArtworkTF{%
+      \IfFileExists{#1}{%
+        \node[anchor=north,inner sep=0pt,opacity=#3] at (current page.north)
+          {\includegraphics[width=\paperwidth]{#1}};%
+      }{%
+        \IfFileExists{\BA@fallbackimage}{%
+          \node[anchor=north,inner sep=0pt,opacity=#3] at (current page.north)
+            {\includegraphics[width=\paperwidth]{\BA@fallbackimage}};%
+        }{%
+          \BA@DrawBandFallback{#2}%
+        }%
+      }%
+    }{%
+      \BA@DrawBandFallback{#2}%
+    }%
+  \end{scope}%
+}
+
+\endinput

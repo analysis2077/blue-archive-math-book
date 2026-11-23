@@ -1,0 +1,158 @@
+% config/ba-theorems.sty -- Blue Archive theorem environments, v1.1.3
+% Numbering layer + tcolorbox environments + cleveref names + solution toggle.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-theorems}[2026/07/13 v1.1.3 Multi-theme theorem environments]
+
+\RequirePackage{aliascnt}
+\RequirePackage{etoolbox}
+\RequirePackage{amsthm}
+\RequirePackage{environ}
+\RequirePackage{config/ba-boxes}
+
+% One shared theorem counter per chapter. Alias counters let cleveref distinguish
+% theorem, lemma, definition, etc. while keeping a unified numbering sequence.
+\newcounter{theorem}[chapter]
+\renewcommand{\thetheorem}{\thechapter.\arabic{theorem}}
+
+\newaliascnt{definition}{theorem}\aliascntresetthe{definition}
+\newaliascnt{assumption}{theorem}\aliascntresetthe{assumption}
+\newaliascnt{lemma}{theorem}\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}\aliascntresetthe{corollary}
+\newaliascnt{example}{theorem}\aliascntresetthe{example}
+\newaliascnt{exercise}{theorem}\aliascntresetthe{exercise}
+\newaliascnt{problem}{theorem}\aliascntresetthe{problem}
+\newaliascnt{remark}{theorem}\aliascntresetthe{remark}
+\newaliascnt{observation}{theorem}\aliascntresetthe{observation}
+
+% Hyperref anchor names: explicit prefixes avoid duplicated destinations.
+\providecommand*{\theHchapter}{\arabic{chapter}}
+\renewcommand*{\theHtheorem}{theorem.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHdefinition}{definition.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHassumption}{assumption.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHlemma}{lemma.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHproposition}{proposition.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHcorollary}{corollary.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHexample}{example.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHexercise}{exercise.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHproblem}{problem.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHremark}{remark.\theHchapter.\arabic{theorem}}
+\renewcommand*{\theHobservation}{observation.\theHchapter.\arabic{theorem}}
+
+\newcommand{\BAThmTitle}[3]{%
+  \textsf{\bfseries #1~#2}%
+  \ifstrempty{#3}{}{\quad\textnormal{\textsf{#3}}}%
+}
+
+% Main mathematical environments. Syntax remains close to amsthm:
+%   \begin{theorem}[Optional title]\label{...} ... \end{theorem}
+\NewDocumentEnvironment{theorem}{O{}}{%
+  \refstepcounter{theorem}%
+  \begin{tcolorbox}[ba theorem box,title={\BAThmTitle{Theorem}{\thetheorem}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{definition}{O{}}{%
+  \refstepcounter{definition}%
+  \begin{tcolorbox}[ba definition box,title={\BAThmTitle{Definition}{\thedefinition}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{assumption}{O{}}{%
+  \refstepcounter{assumption}%
+  \begin{tcolorbox}[ba assumption box,title={\BAThmTitle{Assumption}{\theassumption}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{lemma}{O{}}{%
+  \refstepcounter{lemma}%
+  \begin{tcolorbox}[ba lemma box,title={\BAThmTitle{Lemma}{\thelemma}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{proposition}{O{}}{%
+  \refstepcounter{proposition}%
+  \begin{tcolorbox}[ba proposition box,title={\BAThmTitle{Proposition}{\theproposition}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{corollary}{O{}}{%
+  \refstepcounter{corollary}%
+  \begin{tcolorbox}[ba corollary box,title={\BAThmTitle{Corollary}{\thecorollary}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{observation}{O{}}{%
+  \refstepcounter{observation}%
+  \begin{tcolorbox}[ba observation box,title={\BAThmTitle{Observation}{\theobservation}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{example}{O{}}{%
+  \refstepcounter{example}%
+  \begin{tcolorbox}[ba example box,title={\BAThmTitle{Example}{\theexample}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{exercise}{O{}}{%
+  \refstepcounter{exercise}%
+  \begin{tcolorbox}[ba exercise box,title={\BAThmTitle{Exercise}{\theexercise}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{problem}{O{}}{%
+  \refstepcounter{problem}%
+  \begin{tcolorbox}[ba problem box,title={\BAThmTitle{Problem}{\theproblem}{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{remark}{O{}}{%
+  \refstepcounter{remark}%
+  \begin{tcolorbox}[ba remark box,title={\BAThmTitle{Remark}{\theremark}{#1}}]%
+}{\end{tcolorbox}}
+
+% Unnumbered strategic environments. These are boxes, but intentionally lighter
+% than full theorem boxes.
+\NewDocumentEnvironment{proofidea}{O{Strategy Briefing}}{%
+  \begin{tcolorbox}[ba proofidea box,title={\textsf{\bfseries #1}}]%
+}{\end{tcolorbox}}
+
+\NewEnviron{solution}[1][Mission Report]{%
+  \ifBASolutions
+    \begin{tcolorbox}[ba solution box,title={\textsf{\bfseries #1}}]%
+      \BODY
+      \hfill\textcolor{BAThemePrimary}{$\square$}%
+    \end{tcolorbox}%
+  \fi
+}
+
+% Proof remains mostly ordinary text, as planned: the mathematical proof should
+% read like a proof, not like a poster panel.
+\renewcommand{\qedsymbol}{\textcolor{BAThemePrimary}{$\square$}}
+
+\RequirePackage{cleveref}
+\crefname{theorem}{theorem}{theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{definition}{definition}{definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{assumption}{assumption}{assumptions}
+\Crefname{assumption}{Assumption}{Assumptions}
+\crefname{lemma}{lemma}{lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{corollary}{corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{example}{example}{examples}
+\Crefname{example}{Example}{Examples}
+\crefname{exercise}{exercise}{exercises}
+\Crefname{exercise}{Exercise}{Exercises}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{observation}{observation}{observations}
+\Crefname{observation}{Observation}{Observations}
+\crefname{equation}{equation}{equations}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{table}{tables}
+\Crefname{table}{Table}{Tables}
+\crefname{section}{section}{sections}
+\Crefname{section}{Section}{Sections}
+\crefname{chapter}{chapter}{chapters}
+\Crefname{chapter}{Chapter}{Chapters}
+\crefname{BApartappendix}{appendix}{appendices}
+\Crefname{BApartappendix}{Appendix}{Appendices}
+
+\endinput

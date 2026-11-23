@@ -1,0 +1,80 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/gehenna-chapter-default.jpg},
+  student = {Hina},
+  mission = {Test the Gehenna theme with weak formulations, energy estimates, and compactness language.},
+  label = {GEHENNA MISSION}
+}
+\chapter{Weak Solutions and Energy Estimates}
+
+\BAChapterBriefing{
+  name = {Hina},
+  school = {Gehenna},
+  role = {Modern PDE Stress Tester},
+  focus = {Weak solutions, energy inequalities, compactness, and nonlinear difficulty},
+  advice = {A red theme is allowed; a red error log is not. Keep the estimates calm.},
+  duty = {Check that the darker Gehenna palette remains readable in ordinary theorem boxes.},
+  image = {assets/character/hina.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {MODERN PDE ROUTE},
+  objective = {Use a weak-formulation chapter to test the red-purple school theme without sacrificing readability.},
+  prerequisites = {Integration by parts, Sobolev spaces, weak convergence, and basic energy methods.},
+  route = {\BACheckpoint{01}{Write the weak formulation.}\BACheckpoint{02}{State a basic energy inequality.}\BACheckpoint{03}{Record why compactness enters modern PDE.}},
+  output = {A readable Gehenna part for nonlinear PDE, singularity, and weak-solution chapters.}
+}
+
+\section{Weak Formulations}
+
+\begin{definition}[Weak solution, schematic form]
+Let $V\subset H\subset V'$ be a Hilbert triple. A function $u$ is called a weak
+solution of an evolution equation if
+\[
+  u\in L^2(0,T;V),\qquad u_t\in L^2(0,T;V'),
+\]
+and the equation holds after testing against all admissible test functions
+$\varphi\in V$.
+\end{definition}
+
+\begin{theorem}[Basic energy inequality]
+Assume that $u$ is a sufficiently regular solution of a dissipative model for
+which testing by $u$ is justified. Suppose the forcing term $f$ belongs to
+$L^2(0,T;V')$. Then one typically obtains an estimate of the form
+\[
+  \frac12\|u(t)\|_H^2 + c\int_0^t\|u(s)\|_V^2\,ds
+  \leq \frac12\|u(0)\|_H^2 + C\int_0^t\|f(s)\|_{V'}^2\,ds.
+\]
+\end{theorem}
+
+\begin{proofidea}
+Test the equation by $u$, use the duality pairing between $V'$ and $V$, then
+apply Young's inequality. The estimate controls the natural energy level without
+requiring a classical solution.
+\end{proofidea}
+
+\begin{remark}[Compactness]
+Energy estimates usually provide boundedness, not strong convergence. To pass
+to the limit in nonlinear terms, one often needs compactness results or weak
+lower semicontinuity. This is why modern PDE quickly becomes an analysis of
+limits rather than a direct computation of formulas.
+\end{remark}
+
+\begin{example}[Heat equation energy]
+For $u_t-\Delta u=f$ with homogeneous Dirichlet boundary condition, testing by
+$u$ gives
+\[
+  \frac12\frac{d}{dt}\|u(t)\|_{L^2}^2+\|\nabla u(t)\|_{L^2}^2
+  =\int_\Omega f(t)u(t)\,dx.
+\]
+This is the prototype of the energy method.
+\end{example}
+
+\begin{exercise}
+Starting from the last identity, use Cauchy--Schwarz, Young's inequality, and
+Poincare's inequality to derive an a priori bound for $\|u(t)\|_{L^2}^2$.
+\end{exercise}
+
+\begin{BAMissionComplete}[GEHENNA CHECK COMPLETE]
+\BASuccessItem{The Gehenna Part page uses the red-purple CG and logo.}
+\BASuccessItem{The chapter banner and boxes remain readable despite the stronger palette.}
+\BASuccessItem{The modern PDE sample confirms that darker themes can still serve serious notes.}
+\end{BAMissionComplete}

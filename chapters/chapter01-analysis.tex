@@ -1,0 +1,87 @@
+\BAChapterSetup{
+  image = {assets/cg/schale/chapter/schale-chapter-default.jpg},
+  student = {Arona},
+  mission = {Review normed spaces, completeness, compactness, and the first layer of analysis notation.},
+  label = {SCHALE MISSION}
+}
+\chapter{Norms, Completeness, and Compactness}
+
+\BAChapterBriefing{
+  name = {Arona},
+  school = {Schale},
+  role = {Baseline Theme Inspector},
+  focus = {Norms, Banach spaces, compactness, and clean mathematical hierarchy},
+  advice = {Use this part as the reference layout: later themes should change colour and assets, not the mathematical skeleton.},
+  duty = {Verify that the original Schale part remains stable after adding new schools.},
+  image = {assets/character/arona.png}
+}{
+  dossier = {SCHALE DOSSIER},
+  title = {ANALYSIS ROUTE},
+  objective = {Check the default Schale style using basic functional-analysis language.},
+  prerequisites = {Vector spaces, norms, metric convergence, and elementary real analysis.},
+  route = {\BACheckpoint{01}{Define normed and Banach spaces.}\BACheckpoint{02}{Record a completeness statement.}\BACheckpoint{03}{Test theorem, example, remark, and exercise boxes.}},
+  output = {A stable baseline for comparing Millennium, Gehenna, and Trinity themes.}
+}
+
+\section{Normed Spaces}
+
+\begin{definition}[Normed vector space]
+Let $X$ be a vector space over $\mathbb{K}$, where $\mathbb{K}=\mathbb{R}$ or
+$\mathbb{C}$. A norm on $X$ is a map $\|\cdot\|:X\to[0,\infty)$ such that, for
+all $x,y\in X$ and $\lambda\in\mathbb{K}$,
+\[
+  \|x\|=0 \iff x=0,\qquad
+  \|\lambda x\|=|\lambda|\|x\|,\qquad
+  \|x+y\|\leq \|x\|+\|y\|.
+\]
+The pair $(X,\|\cdot\|)$ is called a normed vector space.
+\end{definition}
+
+\begin{assumption}[Standing completeness hypothesis]\label{ass:analysis-complete}
+Whenever an approximation argument is used below, the ambient normed space is
+assumed to be complete unless another hypothesis is stated explicitly.
+\end{assumption}
+
+\begin{example}[$C[0,1]$ with the supremum norm]
+The space $C[0,1]$ becomes a normed vector space under
+\[
+  \|f\|_\infty=\max_{x\in[0,1]} |f(x)|.
+\]
+This example is useful because convergence in this norm is exactly uniform
+convergence.
+\end{example}
+
+\begin{theorem}[Completeness of $C[0,1]$]
+The space $(C[0,1],\|\cdot\|_\infty)$ is complete. In other words, every Cauchy
+sequence with respect to the supremum norm converges uniformly to a continuous
+limit.
+\end{theorem}
+
+\begin{observation}[Why the hypothesis matters]\label{obs:analysis-complete}
+The conclusion of the preceding theorem makes $C[0,1]$ an admissible ambient
+space under \cref{ass:analysis-complete}: uniformly Cauchy approximation
+sequences cannot escape the space.
+\end{observation}
+
+\begin{proofidea}
+A Cauchy sequence in the supremum norm is uniformly Cauchy. It therefore has a
+pointwise limit, and the uniform estimate passes to the limit. The uniform limit
+of continuous functions is continuous.
+\end{proofidea}
+
+\begin{remark}[Why completeness matters]
+Completeness lets one construct objects by approximation. In PDE, weak
+solutions are often obtained by taking limits of approximate solutions; the
+ambient function space must be able to keep the limit.
+\end{remark}
+
+\begin{exercise}
+Let $(f_n)$ be a Cauchy sequence in $C[0,1]$ under $\|\cdot\|_\infty$. Prove that
+there exists $f\in C[0,1]$ such that $\|f_n-f\|_\infty\to0$.
+\end{exercise}
+
+\begin{BAMissionComplete}[SCHALE CHECK COMPLETE]
+\BASuccessItem{The original Schale blue-white palette remains unchanged.}
+\BASuccessItem{The standard mathematical boxes compile in the baseline part.}
+\BASuccessItem{The chapter banner, footer capsule, and dossier card remain stable.}
+\end{BAMissionComplete}

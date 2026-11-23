@@ -1,0 +1,33 @@
+\BAChapterSetup{
+  theme = schale,
+  image = {assets/cg/schale/chapter/schale-chapter-default.jpg},
+  student = {Arona},
+  mission = {Collect auxiliary estimates that belong to the Analysis part but would interrupt the main chapter route.},
+  label = {APPENDIX}
+}
+\chapter{Auxiliary Estimates for the Analysis Part}
+
+\section{A compact estimate used repeatedly}
+
+\BAArchiveNote[PART-LOCAL APPENDIX TEST]{%
+This short appendix is intentionally placed inside Part~\thepart.  Its chapter number is local to the current part, so it appears as Appendix~\thechapter, while the next ordinary chapter keeps the global book chapter sequence.%
+}
+
+\begin{lemma}[A two-line Young estimate]\label{lem:part-appendix-young}
+For every $a,b\geq 0$ and every $\varepsilon>0$, one has
+\[
+  ab\leq \varepsilon a^2+\frac{1}{4\varepsilon}b^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The inequality follows from the non-negativity of
+\[
+  \left(\sqrt{\varepsilon}\,a-\frac{b}{2\sqrt{\varepsilon}}\right)^2.
+\]
+Expanding this square gives the claimed estimate.
+\end{proof}
+
+\begin{example}[Reading the numbering]
+Inside this part appendix, sections, displayed equations, and theorem-like boxes inherit the local appendix chapter label.  For example, \cref{lem:part-appendix-young} is numbered inside Appendix~\thechapter{} rather than as an ordinary Chapter~\arabic{chapter} result.
+\end{example}

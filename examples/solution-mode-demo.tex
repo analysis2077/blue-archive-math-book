@@ -1,0 +1,19 @@
+% Compile once with `solutions=true` and once with `nosolutions`.
+\documentclass[theme=schale,flavor=light,nosolutions]{ba-book}
+
+\BASetup{title={Solution Mode Demo}, subtitle={v1.2.0}, author={Analysis2077}}
+
+\begin{document}
+\maketitle
+\BAChapterSetup{mission={Check that solution boxes can be hidden.}}
+\chapter{Solution Toggle}
+
+\begin{exercise}
+Prove that every convergent sequence is bounded.
+\end{exercise}
+
+\begin{solution}
+Let $x_n\to x$.  Choose $N$ such that $\|x_n-x\|\leq 1$ for $n\geq N$.  The first finitely many terms and the tail are both bounded.
+\end{solution}
+
+\end{document}

@@ -1,0 +1,70 @@
+\BAChapterSetup{
+  theme = abydos,
+  image = {assets/cg/abydos/chapter/abydos-chapter-default.jpg},
+  student = {Abydos Guide},
+  quote = {In the desert, every estimate must carry its own water.},
+  mission = {Test the Abydos sand-oasis palette with introductory PDE and heat-equation material.},
+  label = {ABYDOS MISSION}
+}
+\chapter{The Heat Equation as a Survival Estimate}
+
+\BAChapterBriefing{
+  name = {Abydos Guide},
+  school = {Abydos},
+  role = {Introductory PDE Theme Inspector},
+  focus = {Heat equation, energy estimates, and maximum-principle intuition},
+  advice = {Before crossing a PDE desert, pack the initial data, boundary conditions, and one good inequality.},
+  duty = {Check that the sand and oasis palette is soft enough for beginner-friendly chapters.},
+  image = {}
+}{
+  dossier = {ABYDOS DOSSIER},
+  title = {SURVIVAL ROUTE},
+  objective = {Use a compact heat-equation chapter to test the Abydos school theme.},
+  prerequisites = {Partial derivatives, integration by parts, and elementary boundary conditions.},
+  route = {\BACheckpoint{01}{State the model equation.}\BACheckpoint{02}{Record the energy identity.}\BACheckpoint{03}{Check that the soft palette keeps estimates readable.}},
+  output = {A theme option for introductory PDE, basic estimates, and first-pass lecture notes.}
+}
+
+\section{A Model Parabolic Equation}
+
+\begin{definition}[Heat equation]
+Let $\Omega\subset\mathbb R^n$ be open and let $u=u(x,t)$. The homogeneous heat
+equation is
+\[
+  \partial_t u-\Delta u=0.
+\]
+It models diffusion, and its basic estimates express the smoothing and
+dissipative nature of the equation.
+\end{definition}
+
+\begin{theorem}[Formal energy identity]
+Assume $u$ is smooth, satisfies the heat equation on a bounded domain $\Omega$,
+and has homogeneous Dirichlet boundary condition on $\partial\Omega$. Then
+\[
+  \frac12\frac{d}{dt}\int_\Omega |u(x,t)|^2\,dx
+  +\int_\Omega |\nabla u(x,t)|^2\,dx=0.
+\]
+\end{theorem}
+
+\begin{proofidea}
+Multiply the equation by $u$, integrate over $\Omega$, and integrate the
+Laplacian term by parts. The boundary term vanishes under the homogeneous
+Dirichlet condition.
+\end{proofidea}
+
+\begin{remark}[Template role]
+Abydos is intentionally less dramatic than Gehenna. It is a good home for
+foundational PDE chapters where the reader should feel guided rather than
+ambushed by estimates. We save the boss music for Navier--Stokes.
+\end{remark}
+
+\begin{exercise}
+Repeat the formal energy calculation for the equation
+$\partial_t u-\Delta u=f$ and identify the extra forcing term.
+\end{exercise}
+
+\begin{BAMissionComplete}[ABYDOS CHECK COMPLETE]
+\BASuccessItem{The Abydos theme is registered and uses the new sand-oasis palette.}
+\BASuccessItem{The default Abydos part and chapter assets compile without missing-file fallbacks.}
+\BASuccessItem{The theme is suitable for softer introductory mathematical material.}
+\end{BAMissionComplete}
