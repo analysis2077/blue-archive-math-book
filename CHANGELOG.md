@@ -1,3 +1,9 @@
+# v1.3.0 — 2026-12-26
+
+- Added Serika as a selectable eighth theme with a dedicated cover, part opening, local contents motif, dossier, portrait, chapter banners and optional ornament.
+- Added a harmonic analysis example, a switch-back test and nine indexed chapter illustrations. The previous seven parts keep their page numbers.
+- Retained the v1.2.1 page-target fixes for sections, theorem boxes, and part labels.
+
 # Changelog
 
 ## v1.2.1 - 2026-11-23

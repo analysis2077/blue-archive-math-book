@@ -21,3 +21,5 @@ assets/school-logos/<school>/<school>-logo-white-transparent.png
 ```
 
 The v1.1 Shanhaijing, Hyakkiyako, and Abydos logo files are generated neutral badges, not official logos.  They exist to make the seven-theme demo compile and to provide a clear replacement path.
+
+Serika uses the existing Abydos emblem. No duplicate logo file is needed.

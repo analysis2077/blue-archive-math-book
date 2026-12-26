@@ -1,7 +1,7 @@
 % ba-ornament-boxes.sty -- Independent Blue Archive ornament boxes
-% Version 1.1.0 (2026/11/23)
+% Version 1.2.0 (2026/12/26)
 %
-% Seven fixed-height, unnumbered, unbreakable quotation/reflection boxes.
+% Eight fixed-height, unnumbered, unbreakable quotation/reflection boxes.
 % The package is deliberately independent of ba-book.cls, the BA theme layer,
 % and the theorem counter system.  Every colour, length, style, and drawing
 % command owned by this package uses the BAOB namespace.
@@ -11,7 +11,7 @@
 % deprecated aliases bound to identical styles.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ba-ornament-boxes}[2026/11/23 v1.1.0 Independent BA ornament boxes]
+\ProvidesPackage{ba-ornament-boxes}[2026/12/26 v1.2.0 Independent BA ornament boxes]
 
 \RequirePackage{xcolor}
 \RequirePackage{tikz}
@@ -357,6 +357,25 @@
   \fill[BAOBHyakkiyakoIndigo] ([xshift=7mm,yshift=2.3mm]frame.south) circle (.48mm);
 }
 
+% Serika uses the same fixed inset and text area as the school designs.
+\definecolor{BAOBSerikaNavy}{HTML}{26263F}
+\definecolor{BAOBSerikaPink}{HTML}{FF518C}
+\definecolor{BAOBSerikaTie}{HTML}{31D5DD}
+\definecolor{BAOBSerikaPaper}{HTML}{FCFBFF}
+\newcommand{\BAOB@draw@serika}{%
+  \BAOB@innerframe{BAOBSerikaTie!80!white}%
+  \begin{scope}[shift={(frame.west)},x=1mm,y=1mm]
+    \draw[BAOBSerikaPink,ba ornament/strong,rotate around={23:(8,0)}]
+      (8,0) ellipse (4.25 and 1.66);
+    \draw[BAOBSerikaPink,ba ornament/medium] (4,-2.3)--(12,2.3);
+    \draw[BAOBSerikaNavy,ba ornament/fine] (8,3.1)--(8,5.1);
+  \end{scope}
+  \begin{scope}[shift={(frame.east)},x=1mm,y=1mm]
+    \fill[BAOBSerikaPink] (-11,-2)--(-9.7,-2)--(-8.1,2)--(-9.4,2)--cycle;
+    \fill[BAOBSerikaTie] (-8.1,-2)--(-6.8,-2)--(-5.2,2)--(-6.5,2)--cycle;
+  \end{scope}
+}
+
 % 7. Abydos: a small sun, open dunes, ruin triangles, and sparse sand points.
 \newcommand{\BAOB@draw@abydos}{%
   \BAOB@innerframe{BAOBAbydosOasis}%
@@ -451,6 +470,12 @@
     colframe=BAOBHyakkiyakoIndigo,
     overlay={\BAOB@draw@hyakkiyako},
   },
+  ba ornament/serika/.style={
+    ba ornament/base,
+    colback=BAOBSerikaPaper,
+    colframe=BAOBSerikaNavy,
+    overlay={\BAOB@draw@serika},
+  },
   ba ornament/abydos/.style={
     ba ornament/base,
     colback=BAOBAbydosPaper,
@@ -467,6 +492,8 @@
 \newtcolorbox{BAOrnamentShanhaijing}[1][]{ba ornament/shanhaijing,#1}
 \newtcolorbox{BAOrnamentHyakkiyako}[1][]{ba ornament/hyakkiyako,#1}
 \newtcolorbox{BAOrnamentAbydos}[1][]{ba ornament/abydos,#1}
+
+\newtcolorbox{BAOrnamentSerika}[1][]{ba ornament/serika,#1}
 
 % Deprecated numeric aliases kept for v1.0.0 source compatibility.
 % They bind to exactly the same styles as the named environments above.

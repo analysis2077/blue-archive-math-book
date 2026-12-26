@@ -112,7 +112,11 @@
 % -----------------------------------------------------------------------------
 % Cover page.
 % -----------------------------------------------------------------------------
+\RequirePackage{config/ba-serika-cover}
 \renewcommand{\maketitle}{%
+  \BAIfSerikaTF{\BA@SerikaCover}{\BA@SchoolCover}%
+}
+\newcommand{\BA@SchoolCover}{%
   \begin{titlepage}
   \thispagestyle{empty}%
   \begin{tikzpicture}[remember picture,overlay]
@@ -168,7 +172,39 @@
 % number and title.  v1.2 may print a separate local ToC on the following page.
 % -----------------------------------------------------------------------------
 \newcommand{\BA@PartOpeningPage}[2]{%
-  \clearpage
+  \BAIfSerikaTF{\SK@PartOpening{#1}{#2}}{\BA@SchoolPartOpening{#1}{#2}}%
+}
+\newcommand{\SK@PartOpening}[2]{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \BAIfArtworkTF{%
+      \IfFileExists{\BA@partimage}{%
+        \node[anchor=north west,inner sep=0pt,outer sep=0pt]
+          at ([xshift=-33.93mm]current page.north west)
+          {\includegraphics[height=\paperheight]{\BA@partimage}};
+      }{\BA@DrawPureFallback}%
+    }{\BA@DrawPureFallback}
+    \fill[white,opacity=.14] (current page.south west) rectangle (current page.north east);
+    % Same 154 x 57 mm title card as the book. Move it below Serika's face.
+    \begin{scope}[shift={([yshift=-154mm]current page.north)},x=1mm,y=-1mm]
+      \path[fill=white,fill opacity=.86,draw=SKNavy!30,line width=.7pt,rounded corners=14pt]
+        (-77,0) rectangle (77,57);
+      \node[anchor=north,text=SKRose] at (0,11)
+        {\fontsize{13}{16}\selectfont\BA@SmallCaps{PART\ifstrempty{#2}{}{~#2}}};
+      \node[anchor=north,align=center,text=SKNavy,text width=145mm] at (0,28)
+        {\fontsize{30}{36}\selectfont\sffamily\bfseries\SK@FitLine{145mm}{#1}};
+      \draw[SKPink,line width=2.2pt] (-62,48) -- (34.72,48);
+      \draw[SKTie,line width=2.2pt] (34.72,48) -- (62,48);
+    \end{scope}
+    \path[fill=white,fill opacity=.90,draw=SKNavy!35,line width=.55pt,rounded corners=9pt]
+      ([xshift=-58mm,yshift=12mm]current page.south east)
+      rectangle ([xshift=-14mm,yshift=56mm]current page.south east);
+    \node at ([xshift=-36mm,yshift=34mm]current page.south east) {\BAThemeLogo[29mm]};
+  \end{tikzpicture}%
+  \null\clearpage
+}
+
+\newcommand{\BA@SchoolPartOpening}[2]{%
   \thispagestyle{empty}%
   \begin{tikzpicture}[remember picture,overlay]
     \BA@PutBackgroundImage{\BA@partimage}{1.00}
@@ -208,6 +244,8 @@
 }
 
 \RenewDocumentCommand{\part}{s o m}{%
+  % Finish the previous page before creating the Part anchor and ToC entry.
+  \clearpage
   \BA@partappendixfalse
   \setcounter{BApartappendix}{0}%
   \IfBooleanTF{#1}{%
@@ -219,13 +257,27 @@
     % one before any current-Part chapter entries are written.
     \BA@StartPartTOC
     \IfNoValueTF{#2}{%
+      \NR@gettitle{#3}%
       \addcontentsline{toc}{part}{\protect\numberline{\thepart}#3}%
     }{%
+      \NR@gettitle{#2}%
       \addcontentsline{toc}{part}{\protect\numberline{\thepart}#2}%
     }%
-    \BA@PartOpeningPage{#3}{\thepart}%
-    \BA@PrintPartTOC{#3}{\thepart}%
+    \BA@FinishPart{#3}%
   }%
+}
+
+% Write any immediately following \label on the opening page, before its
+% closing \clearpage and the optional local contents advance the folio.
+\NewDocumentCommand{\BA@FinishPart}{m t\label}{%
+  \IfBooleanTF{#2}{\BA@PartLabel{#1}}{%
+    \BA@PartOpeningPage{#1}{\thepart}%
+    \BA@PrintPartTOC{#1}{\thepart}%
+  }%
+}
+\NewDocumentCommand{\BA@PartLabel}{m o m}{%
+  \IfNoValueTF{#2}{\label{#3}}{\label[#2]{#3}}%
+  \BA@FinishPart{#1}%
 }
 
 % -----------------------------------------------------------------------------
@@ -265,6 +317,7 @@
   \begin{tikzpicture}
     \node[anchor=north west,inner sep=0pt] (box) at (0,0) {%
       \begin{minipage}{\textwidth}
+      \BAIfSerikaTF{\colorlet{BAChapterEdge}{SKPink}}{\colorlet{BAChapterEdge}{BAThemeAccent}}%
       \raggedright
       \begin{tcolorbox}[
         enhanced,
@@ -276,7 +329,7 @@
         right=4mm,
         top=2.2mm,
         bottom=2.4mm,
-        borderline west={2.2pt}{0pt}{BAThemeAccent},
+        borderline west={2.2pt}{0pt}{BAChapterEdge},
         drop fuzzy shadow=BAThemeSecondary!12
       ]
       \raggedright
@@ -310,6 +363,7 @@
       \typeout{Chapter \thechapter.}%
     \fi
     \IfNoValueTF{#2}{%
+      \NR@gettitle{#3}%
       \ifBA@partappendix
         \addcontentsline{toc}{chapter}{\protect\numberline{\theBApartappendixshort}#3}%
       \else
@@ -317,6 +371,7 @@
       \fi
       \chaptermark{#3}%
     }{%
+      \NR@gettitle{#2}%
       \ifBA@partappendix
         \addcontentsline{toc}{chapter}{\protect\numberline{\theBApartappendixshort}#2}%
       \else

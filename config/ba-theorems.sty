@@ -45,61 +45,61 @@
   \ifstrempty{#3}{}{\quad\textnormal{\textsf{#3}}}%
 }
 
+% Keep the label available in the body, but ship its target with the first
+% part of the box. Include the raised title tab in the link destination.
+\ifdefined\MakeLinkTarget
+  \tcbset{ba number/.style={
+    code={\LinkTargetOff\refstepcounter{#1}\LinkTargetOn},
+    phantom={\raisebox{\baselineskip}[0pt][0pt]{\MakeLinkTarget{#1}}},
+  }}
+\else
+  \tcbset{ba number/.style={code={\refstepcounter{#1}}}}
+\fi
+
 % Main mathematical environments. Syntax remains close to amsthm:
 %   \begin{theorem}[Optional title]\label{...} ... \end{theorem}
 \NewDocumentEnvironment{theorem}{O{}}{%
-  \refstepcounter{theorem}%
-  \begin{tcolorbox}[ba theorem box,title={\BAThmTitle{Theorem}{\thetheorem}{#1}}]%
+  \begin{tcolorbox}[ba theorem box,ba number=theorem,title={\BAThmTitle{Theorem}{\thetheorem}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{definition}{O{}}{%
-  \refstepcounter{definition}%
-  \begin{tcolorbox}[ba definition box,title={\BAThmTitle{Definition}{\thedefinition}{#1}}]%
+  \begin{tcolorbox}[ba definition box,ba number=definition,title={\BAThmTitle{Definition}{\thedefinition}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{assumption}{O{}}{%
-  \refstepcounter{assumption}%
-  \begin{tcolorbox}[ba assumption box,title={\BAThmTitle{Assumption}{\theassumption}{#1}}]%
+  \begin{tcolorbox}[ba assumption box,ba number=assumption,title={\BAThmTitle{Assumption}{\theassumption}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{lemma}{O{}}{%
-  \refstepcounter{lemma}%
-  \begin{tcolorbox}[ba lemma box,title={\BAThmTitle{Lemma}{\thelemma}{#1}}]%
+  \begin{tcolorbox}[ba lemma box,ba number=lemma,title={\BAThmTitle{Lemma}{\thelemma}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{proposition}{O{}}{%
-  \refstepcounter{proposition}%
-  \begin{tcolorbox}[ba proposition box,title={\BAThmTitle{Proposition}{\theproposition}{#1}}]%
+  \begin{tcolorbox}[ba proposition box,ba number=proposition,title={\BAThmTitle{Proposition}{\theproposition}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{corollary}{O{}}{%
-  \refstepcounter{corollary}%
-  \begin{tcolorbox}[ba corollary box,title={\BAThmTitle{Corollary}{\thecorollary}{#1}}]%
+  \begin{tcolorbox}[ba corollary box,ba number=corollary,title={\BAThmTitle{Corollary}{\thecorollary}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{observation}{O{}}{%
-  \refstepcounter{observation}%
-  \begin{tcolorbox}[ba observation box,title={\BAThmTitle{Observation}{\theobservation}{#1}}]%
+  \begin{tcolorbox}[ba observation box,ba number=observation,title={\BAThmTitle{Observation}{\theobservation}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{example}{O{}}{%
-  \refstepcounter{example}%
-  \begin{tcolorbox}[ba example box,title={\BAThmTitle{Example}{\theexample}{#1}}]%
+  \begin{tcolorbox}[ba example box,ba number=example,title={\BAThmTitle{Example}{\theexample}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{exercise}{O{}}{%
-  \refstepcounter{exercise}%
-  \begin{tcolorbox}[ba exercise box,title={\BAThmTitle{Exercise}{\theexercise}{#1}}]%
+  \begin{tcolorbox}[ba exercise box,ba number=exercise,title={\BAThmTitle{Exercise}{\theexercise}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{problem}{O{}}{%
-  \refstepcounter{problem}%
-  \begin{tcolorbox}[ba problem box,title={\BAThmTitle{Problem}{\theproblem}{#1}}]%
+  \begin{tcolorbox}[ba problem box,ba number=problem,title={\BAThmTitle{Problem}{\theproblem}{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{remark}{O{}}{%
-  \refstepcounter{remark}%
-  \begin{tcolorbox}[ba remark box,title={\BAThmTitle{Remark}{\theremark}{#1}}]%
+  \begin{tcolorbox}[ba remark box,ba number=remark,title={\BAThmTitle{Remark}{\theremark}{#1}}]%
 }{\end{tcolorbox}}
 
 % Unnumbered strategic environments. These are boxes, but intentionally lighter

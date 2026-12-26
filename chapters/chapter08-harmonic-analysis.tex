@@ -1,0 +1,73 @@
+% Choose a two-digit artwork number from 01 through 09.
+\BAChapterSetup{
+  theme=serika,
+  image={\SerikaBand{01}},
+  student={Kuromi Serika},
+  label={SERIKA MISSION},
+  mission={How well can we approximate a periodic signal using only its lowest frequencies?}
+}
+\chapter{Fourier Series on the Circle}\label{ch:fourier}
+\BAChapterBriefing{
+  name={Kuromi Serika},
+  school={Abydos},
+  image={assets/character/serika-smile.png},
+  role={After-school study partner},
+  focus={Fourier coefficients and partial sums},
+  advice={Sensei, try $f=1$ first. The constant term should be one.},
+  duty={Measure the energy lost when we drop the higher frequencies.}
+}{
+  dossier={SERIKA DOSSIER},
+  title={HARMONIC ANALYSIS},
+  objective={For $f\in L^2(\mathbb{T})$, prove that $S_N f$ minimizes the mean square error among trigonometric polynomials of degree at most~$N$.},
+  prerequisites={Inner products on the circle with normalized measure $dx/(2\pi)$.},
+  route={\raggedright
+    \BACheckpoint{01}{Check that $\langle e^{ikx},e^{ijx}\rangle=\delta_{kj}$.}
+    \vspace{1.6mm}
+    \BACheckpoint{02}{Form $S_N f=\sum_{|k|\leq N}\widehat f(k)e^{ikx}$.}
+    \vspace{1.6mm}
+    \BACheckpoint{03}{Show that $f-S_N f\perp e^{ikx}$ for $|k|\leq N$.}
+  },
+  output={For every trigonometric polynomial $p$ of degree at most~$N$,\\[3pt]
+    $\displaystyle \|f-p\|_2^2=\|f-S_N f\|_2^2+\|S_N f-p\|_2^2$.}
+}
+
+\clearpage
+\section{Orthogonal projection onto finitely many modes}
+\label{sec:projection}
+Use normalized measure $dm(x)=dx/(2\pi)$ on $\mathbb T=\mathbb R/(2\pi\mathbb Z)$.
+The functions $e_k(x)=e^{ikx}$ satisfy
+$\langle e_k,e_j\rangle=\int_{\mathbb T}e^{i(k-j)x}\,dm(x)=\delta_{kj}$.
+
+\begin{definition}[Fourier partial sum]\label{def:partial}
+For $f\in L^2(\mathbb T)$ and $N\geq0$, put
+\[
+  \widehat f(k)=\langle f,e_k\rangle,\qquad
+  S_Nf=\sum_{|k|\leq N}\widehat f(k)e_k .
+\]
+Write $\mathcal P_N$ for the span of these $2N+1$ modes.
+\end{definition}
+
+\begin{theorem}[Best approximation]\label{thm:best}
+For every $p\in\mathcal P_N$,
+\begin{equation}\label{eq:best}
+  \|f-p\|_2^2=\|f-S_Nf\|_2^2+\|S_Nf-p\|_2^2 .
+\end{equation}
+In particular, $S_Nf$ is the unique minimizer of $\|f-p\|_2$ in $\mathcal P_N$.
+\end{theorem}
+
+\begin{proof}
+For $|j|\leq N$, orthonormality gives $\langle S_Nf,e_j\rangle=\widehat f(j)$.
+Hence $f-S_Nf$ is orthogonal to $\mathcal P_N$. Split $f-p$ as
+$(f-S_Nf)+(S_Nf-p)$ and apply the Pythagorean identity. The last term
+of \eqref{eq:best} vanishes exactly when $p=S_Nf$.
+\end{proof}
+
+\begin{exercise}[A missing harmonic]\label{ex:missing}
+Take $f(x)=2+\cos x+3\sin(4x)$. Find the best approximation in
+$\mathcal P_2$ and the squared error.
+\end{exercise}
+\begin{solution}
+By \cref{thm:best}, the answer is $S_2f=2+\cos x$. The error consists
+of the two modes at $\pm4$, so its squared norm is
+$9\int_{\mathbb T}\sin^2(4x)\,dm(x)=9/2$.
+\end{solution}

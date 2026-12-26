@@ -1,0 +1,65 @@
+% Square original on top, a separate typographic area below.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-serika-cover}[2026/12/26 Serika course cover]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+% Preserve the natural type size of short titles. Scale only on overflow.
+\newsavebox{\SK@titlebox}
+\newcommand{\SK@FitLine}[2]{%
+  \sbox{\SK@titlebox}{#2}%
+  \ifdim\wd\SK@titlebox>#1\relax
+    \resizebox{#1}{!}{\usebox{\SK@titlebox}}%
+  \else\usebox{\SK@titlebox}\fi
+}
+
+% Two partial sums of the Fourier series of a square wave (odd modes).
+\newcommand{\SK@Series}{%
+  \begin{scope}[shift={(130,226)},x=1mm,y=1mm,line join=round,line cap=round]
+    \draw[SKLine,line width=.45pt] (0,0) -- (60,0);
+    \draw[SKTie!85!SKTeal,line width=.78pt]
+      plot[domain=0:60,samples=125] (\x,{-4.25*sin(12*\x)});
+    \draw[SKPink,line width=.94pt]
+      plot[domain=0:60,samples=245]
+        (\x,{-4.25*(sin(12*\x)+sin(36*\x)/3+sin(60*\x)/5+sin(84*\x)/7)});
+  \end{scope}%
+}
+
+\newcommand{\BA@SerikaCover}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \pdfbookmark[0]{\BA@title}{serika.cover}%
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
+    \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+      \begin{scope}
+        \clip (0,0) rectangle (210,210);
+        \BAIfArtworkTF{%
+          \IfFileExists{\BA@coverimage}{%
+            \node[anchor=north west] at (0,0)
+              {\includegraphics[width=\paperwidth]{\BA@coverimage}};
+          }{\BA@DrawPureFallback}%
+        }{\BA@DrawPureFallback}%
+        \fill[white,opacity=.06] (0,0) rectangle (210,210);
+      \end{scope}
+      \fill[white] (0,210) rectangle (210,297);
+      \draw[SKPink,line width=2.2pt] (0,210) -- (163.8,210);
+      \draw[SKTie,line width=2.2pt] (163.8,210) -- (210,210);
+      \fill[SKPink] (20,228)--(21.5,228)--(23,224)--(21.5,224)--cycle;
+      \fill[SKTie] (22.9,228)--(24.4,228)--(25.9,224)--(24.4,224)--cycle;
+      \node[anchor=west,text=SKRose,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+        at (29.5,226) {\SK@FitLine{96mm}{\MakeUppercase{\BA@subtitle}}};
+      \SK@Series
+      \node[anchor=west,text=SKNavy,font=\sffamily\bfseries\fontsize{39}{46}\selectfont]
+        at (19.2,245) {\SK@FitLine{171mm}{\BA@title}};
+      \draw[SKLine,line width=.65pt] (20,259) -- (190,259);
+      \node[anchor=base west,text=SKNavy,font=\sffamily\bfseries\fontsize{13}{16}\selectfont]
+        at (20,272) {\SK@FitLine{137mm}{\BA@author}};
+      \node[anchor=base west,text=SKMute,font=\sffamily\fontsize{10}{12}\selectfont]
+        at (20,280) {\SK@FitLine{137mm}{\BA@affiliation
+          \ifdefempty{\BA@date}{}{\ifdefempty{\BA@affiliation}{}{\enspace\textcolor{SKRose}{/}\enspace}\BA@date}}};
+      \node[anchor=east] at (190,274) {\BAThemeLogo[22mm]};
+    \end{scope}
+  \end{tikzpicture}%
+  \null\clearpage
+}
+\endinput

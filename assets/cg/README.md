@@ -29,3 +29,5 @@ assets/cg/abydos/chapter/abydos-chapter-default.jpg
 ```
 
 Optional extra CG files may still use descriptive lowercase names, for example `schale-chapter-sobolev.jpg`, but the theme defaults should remain `part-default.jpg` and `chapter-default.jpg`.
+
+Serika adds `serika/part/serika-part-p1.jpg` and nine chapter files from `serika/chapter/serika-chapter-01.png` through `serika/chapter/serika-chapter-09.png`.

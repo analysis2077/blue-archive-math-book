@@ -1,10 +1,10 @@
-% config/ba-themes.sty -- v1.1 seven-school theme system
+% config/ba-themes.sty -- v1.3 eight-theme theme system
 % This module is the semantic theme layer for the Blue Archive mathematical
 % template.  Visual modules should read BATheme* aliases and theme asset paths
 % instead of hard-coding one concrete school palette.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{config/ba-themes}[2026/08/28 v1.2 Seven-school theme and contents palette system]
+\ProvidesPackage{config/ba-themes}[2026/12/26 v1.3 Eight-theme theme and contents palette system]
 
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
@@ -306,6 +306,49 @@
   \colorlet{BAThemeTOCLine}{BAAbydosAccent}%
 }
 
+\definecolor{SKNavy}{HTML}{26263F}
+\definecolor{SKHair}{HTML}{454565}
+\definecolor{SKInk}{HTML}{242439}
+\definecolor{SKMute}{HTML}{5F607A}
+\definecolor{SKPink}{HTML}{FF518C}
+\definecolor{SKRose}{HTML}{BC235B}
+\definecolor{SKTint}{HTML}{FFF1F6}
+\definecolor{SKTie}{HTML}{31D5DD}
+\definecolor{SKTeal}{HTML}{006F79}
+\definecolor{SKMint}{HTML}{EBFAFB}
+\definecolor{SKLine}{HTML}{D7D7E6}
+\definecolor{SKPaper}{HTML}{F5F5FC}
+
+\newcommand{\SerikaBand}[1]{assets/cg/serika/chapter/serika-chapter-#1.png}
+\csdef{BA@ApplyTheme@serika}{%
+  \def\BA@ThemeLogoPath{assets/school-logos/abydos/abydos-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{\BA@ThemeLogoPath}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{SKNavy}%
+  \colorlet{BAThemeTOCText}{SKTeal}%
+  \colorlet{BAThemeTOCAccent}{SKRose}%
+  \colorlet{BAThemeTOCLine}{SKTie!70!SKTeal}%
+  \def\BA@ThemeId{serika}%
+  \def\BA@ThemeName{Serika}%
+  \def\BA@ThemeDisplayName{Kuromi Serika}%
+  \def\BA@ThemePartImage{assets/cg/serika/part/serika-part-p1.jpg}%
+  \def\BA@ThemeChapterDefaultImage{\SerikaBand{01}}%
+  \def\BA@ThemeCoverImage{\BA@ThemePartImage}%
+  \def\BA@ThemeGridImage{\BA@ThemeChapterDefaultImage}%
+  \colorlet{BAThemePrimary}{SKTie}%
+  \colorlet{BAThemeSecondary}{SKTeal}%
+  \colorlet{BAThemeAccent}{SKTie}%
+  \colorlet{BAThemeSoft}{SKMint}%
+  \colorlet{BAThemeSoftAlt}{SKTint}%
+  \colorlet{BAThemeDark}{SKNavy}%
+  \colorlet{BAThemeTitle}{SKRose}%
+  \colorlet{BAThemeLine}{SKLine}%
+  \colorlet{BAThemeBoxBack}{SKPaper!68!white}%
+  \colorlet{BAThemeInk}{SKInk}%
+  \colorlet{BAThemeMuted}{SKMute}%
+}
+\newcommand{\BAIfSerikaTF}{\ifdefstring{\BA@ThemeId}{serika}}
+
 % Registry-based dispatcher.  Adding a new school now only requires defining the
 % apply macro and registering a lowercase theme id here.
 \csdef{BA@ApplyTheme@schale}{\BA@ApplySchaleTheme}
@@ -316,7 +359,7 @@
 \csdef{BA@ApplyTheme@hyakkiyako}{\BA@ApplyHyakkiyakoTheme}
 \csdef{BA@ApplyTheme@abydos}{\BA@ApplyAbydosTheme}
 
-\def\BARegisteredThemes{schale, millennium, gehenna, trinity, shanhaijing, hyakkiyako, abydos}
+\def\BARegisteredThemes{schale, millennium, gehenna, trinity, shanhaijing, hyakkiyako, abydos, serika}
 
 \NewDocumentCommand{\BATheme}{m}{%
   \ifcsdef{BA@ApplyTheme@#1}{%

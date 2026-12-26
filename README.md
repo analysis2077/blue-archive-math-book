@@ -1,6 +1,6 @@
 # Blue Archive Mathematical Book Template
 
-Current release: **v1.2.1** (2026-11-23)
+**v1.3.0** (2026-12-26)
 
 > **Notice.** This is an unofficial fan work. Blue Archive game artwork,
 > logos, and character assets under `assets/` remain the property of their
@@ -8,8 +8,29 @@ Current release: **v1.2.1** (2026-11-23)
 > use only; see `ASSETS_NOTICE.md`. The LaTeX template code itself is
 > released under the MIT License; see `LICENSE`.
 
-This is a reusable XeLaTeX `book` template with seven school themes:
-Schale, Millennium, Gehenna, Trinity, Shanhaijing, Hyakkiyako, and Abydos.
+This is a reusable XeLaTeX `book` template with eight themes.
+Schale, Millennium, Gehenna, Trinity, Shanhaijing, Hyakkiyako, Abydos, and Serika.
+
+## 八主题书册快速上手
+
+用 XeLaTeX 编译 `main.tex`。原有七个 Part 的顺序不变，第八部分是调和分析。只想看芹香主题时，可在项目根目录执行 `latexmk -xelatex examples/serika.tex`。
+
+```latex
+\clearpage
+\BAPartSetup{theme=serika}
+\part{Harmonic Analysis}
+\BAChapterSetup{
+  theme=serika, image={\SerikaBand{01}},
+  mission={How do partial sums approximate a periodic function?}
+}
+\chapter{Fourier Series on the Circle}
+```
+
+- 在有内容的页面结束后切换主题，先用 `\clearpage` 输出上一页，确保页眉和页脚沿用原主题。
+- 默认使用 P1 扉页和第一张横幅。`\SerikaBand{01}` 至 `\SerikaBand{09}` 对应已裁好的九张图。使用 `\BAChapterBriefing` 可显示芹香档案卡，完整示例见 `chapters/chapter08-harmonic-analysis.tex`。
+- 整本书使用芹香封面时，在 `\documentclass` 和 `\BASetup` 都选 `theme=serika`，删除原封面路径，让主题自动选图。芹香封面和扉页使用方形图片，章首使用 210 × 88 mm 横幅。
+- 需要短引文装饰框时可加载 `\usepackage{ba-ornament-boxes}` 并使用 `BAOrnamentSerika` 环境。八套主题仍共用原来的定理、证明、练习和解答环境。
+- `SERIKA_ASSETS.md` 记录插画文件名、原始尺寸和裁切位置。`qa/serika-switch.tex` 演示芹香与阿拜多斯来回切换。
 
 ## Compile
 
@@ -36,7 +57,7 @@ XeLaTeX passes. `latexmk` handles those passes automatically.
 ```
 
 - `theme`: `schale`, `millennium`, `gehenna`, `trinity`, `shanhaijing`,
-  `hyakkiyako`, or `abydos`.
+  `hyakkiyako`, `abydos`, or `serika`.
 - `flavor`: `light`, `normal`, or `heavy`. (`heavy` is currently a reserved
   placeholder and behaves exactly like `normal`; `lang` is likewise reserved
   for future localization and only English strings ship today.)
@@ -257,8 +278,8 @@ a worked example is `examples/reading-guide-demo.tex`:
 
 ## Optional ornament-box package
 
-`ba-ornament-boxes.sty` is an independent, theme-free package of seven
-fixed-height quotation boxes `BAOrnamentSchale` ... `BAOrnamentAbydos` plus
+`ba-ornament-boxes.sty` is an independent, theme-free package of eight
+fixed-height quotation boxes `BAOrnamentSchale` ... `BAOrnamentSerika` plus
 `\BASetOrnamentBoxHeight` / `\BAResetOrnamentBoxHeight`.  The older numeric
 names `tcolorbox1` ... `tcolorbox7` remain as deprecated aliases. See
 `ORNAMENT_BOXES_README.md` and `examples/ornament-boxes-demo.tex`.
@@ -269,7 +290,7 @@ names `tcolorbox1` ... `tcolorbox7` remain as deprecated aliases. See
 |---|---|
 | `ba-book.cls` | class options, version macros, module loading |
 | `config/ba-colors.sty` | Schale base palette and neutral global-contents palette |
-| `config/ba-themes.sty` | seven-school semantic palettes, logos, theme dispatcher |
+| `config/ba-themes.sty` | eight-theme semantic palettes, logos, theme dispatcher |
 | `config/ba-assets.sty` | `\BASetup`/`\BAPartSetup`/`\BAChapterSetup` keys and image fallbacks |
 | `config/ba-chapters.sty` | cover, Part gates, chapter banners, per-Part appendices, `\part` hooks |
 | `config/ba-headerfooter.sty` | ordinary and contents page styles |
@@ -285,7 +306,7 @@ names `tcolorbox1` ... `tcolorbox7` remain as deprecated aliases. See
 - `ba-book.cls`: class options, version, depth, and module loading.
 - `config/ba-parttoc.sty`: global/local contents collection, typography, and
   minimal motifs.
-- `config/ba-themes.sty`: seven-school palette registry and directory aliases.
+- `config/ba-themes.sty`: eight-theme palette registry and directory aliases.
 - `config/ba-headerfooter.sty`: ordinary, global-ToC, and local-ToC page styles.
 - `config/ba-chapters.sty`: cover, Part, chapter, automatic ToC hooks, and
   inline per-Part appendices.
@@ -302,7 +323,7 @@ names `tcolorbox1` ... `tcolorbox7` remain as deprecated aliases. See
 
 ## Asset paths
 
-Default theme assets follow this naming rule:
+The original seven themes use the following paths.
 
 ```text
 assets/cg/<school>/part/<school>-part-default.jpg

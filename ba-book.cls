@@ -1,11 +1,11 @@
-% ba-book.cls -- Blue Archive Mathematical Book Class, v1.2.1
-% Reusable multi-school mathematical book template: seven school themes,
+% ba-book.cls -- Blue Archive Mathematical Book Class, v1.3.0
+% Reusable multi-school mathematical book template: eight themes,
 % automatic per-Part contents (parttoc), local per-part appendices, cover/Part/
 % chapter artwork with fallbacks, theorem-like environments, solution toggles,
 % draft mode, documentation, examples, and QA sources.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ba-book}[2026/11/23 v1.2.1 Blue Archive Mathematical Book Template]
+\ProvidesClass{ba-book}[2026/12/26 v1.3.0 Blue Archive Mathematical Book Template]
 
 % -----------------------------------------------------------------------------
 % Version and class options
@@ -13,8 +13,8 @@
 \RequirePackage{kvoptions}
 \RequirePackage{etoolbox}
 
-\newcommand{\BAVersion}{v1.2.1}
-\newcommand{\BAReleaseDate}{2026/11/23}
+\newcommand{\BAVersion}{v1.3.0}
+\newcommand{\BAReleaseDate}{2026/12/26}
 
 \SetupKeyvalOptions{family=BABook,prefix=BA@opt@}
 \DeclareStringOption[en]{lang}
@@ -45,7 +45,7 @@
   \ifBADraftMode
     #2%
   \else
-    \ifstrequal{\BAFlavorMode}{light}{#2}{#1}%
+    \ifdefstring{\BA@opt@flavor}{light}{#2}{#1}%
   \fi
 }
 
@@ -76,7 +76,7 @@
 \RequirePackage{array,tabularx,booktabs,colortbl}
 
 % -----------------------------------------------------------------------------
-% Colour layer and v1.1 semantic seven-school theme foundation
+% Colour layer and v1.1 semantic eight-theme theme foundation
 % -----------------------------------------------------------------------------
 \RequirePackage{config/ba-colors}
 \RequirePackage{config/ba-themes}
@@ -159,13 +159,20 @@
 % Hyperlinks: must be loaded before cleveref/theorem names.
 % -----------------------------------------------------------------------------
 \RequirePackage{hyperref}
+% Keep the target on the heading's first line across automatic page breaks.
+\ifdefined\MakeLinkTarget
+  \renewcommand*{\ttl@Hy@refstepcounter}[1]{%
+    \LinkTargetOff\refstepcounter{#1}\LinkTargetOn
+    \def\ttl@Hy@saveanchor{\AddToHookNext{para/begin}{\MakeLinkTarget{#1}}}%
+  }
+\fi
 \hypersetup{
   colorlinks=true,
   linkcolor=BAThemeSecondary,
   citecolor=BAThemeSecondary,
   urlcolor=BAThemePrimary!75!black,
   filecolor=BAThemeSecondary,
-  pdfcreator={LaTeX with ba-book.cls v1.2.1},
+  pdfcreator={LaTeX with ba-book.cls v1.3.0},
   pdfproducer={XeLaTeX}
 }
 

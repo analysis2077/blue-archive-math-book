@@ -1,4 +1,4 @@
-# BA Ornament Boxes v1.1.0
+# BA Ornament Boxes v1.2.0
 
 `ba-ornament-boxes.sty` is an optional, independent ornament-box package for
 short quotations, reflections, mottos, and otherwise unclassified short text.
@@ -28,6 +28,7 @@ Removing that line disables the entire ornament system. No change to
 | `BAOrnamentShanhaijing` | Shanhaijing | Meanders, jade bi discs, seals, cloud lines |
 | `BAOrnamentHyakkiyako` | Hyakkiyako | Seigaiha waves, blossom, geometric knot |
 | `BAOrnamentAbydos` | Abydos | Sun, dunes, ruin triangles, sand points |
+| `BAOrnamentSerika` | Serika | Tilted halo and twin ribbon marks |
 
 The v1.0.0 numeric names `tcolorbox1` ... `tcolorbox7` remain available as
 deprecated aliases bound to identical styles; existing sources keep working,
@@ -78,7 +79,7 @@ theorem, proof, or exercise containers.
 The package loads only `xcolor`, `tikz` with the `calc` library, and
 `tcolorbox` with the `skins` library. All owned colours and macros use the
 `BAOB` prefix; TikZ and tcolorbox styles use the `ba ornament/` namespace. The
-seven environments can therefore be used under any active BA school theme.
+eight environments can therefore be used under any active BA school theme.
 
 See `examples/ornament-boxes-demo.tex` and `examples/ornament-boxes-demo.pdf`
 for the BA v1.2.0 integration example.

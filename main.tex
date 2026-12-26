@@ -9,7 +9,7 @@
 \BASetup{
   theme = schale,
   title = {Blue Archive Mathematical Book},
-  subtitle = {Seven-School Template Demonstration},
+  subtitle = {Eight-Theme Template Demonstration},
   author = {Analysis2077},
   affiliation = {Schale Mathematical Archive},
   date = {\BAVersion},
@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{BAPreface}
-This demonstration book verifies the reusable seven-school theme system,
+This demonstration book verifies the reusable eight-theme system,
 chapter banners, automatic school-themed Part contents, inline Part appendices,
 archive cards, and theorem-like environments.  Version~\BAVersion{} keeps the
 global contents neutral and prints every local contents list through Section.
@@ -71,8 +71,16 @@ coordinate systems.}
 
 \BAPartSetup{theme=abydos,image={assets/cg/abydos/part/abydos-part-default.jpg}}
 \part{Abydos Introductory PDE Module}
-\BAPartIntro{Abydos closes the test route with a soft sand-oasis palette and an
+\BAPartIntro{Abydos closes the school sequence with a soft sand-oasis palette and an
 introductory heat-equation estimate.}
 \input{chapters/chapter07-abydos}
+
+\clearpage % Ship the preceding Abydos footer before selecting Serika.
+\BAPartSetup{theme=serika}
+\part{Harmonic Analysis}\label{part:harmonic}
+\BAPartIntro{Fourier analysis starts with a question about approximation.
+Which trigonometric polynomial best represents a periodic signal when only
+a finite number of frequencies are available?}
+\input{chapters/chapter08-harmonic-analysis}
 
 \end{document}

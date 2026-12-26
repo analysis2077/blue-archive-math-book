@@ -182,11 +182,13 @@
 }
 
 \newcommand{\BA@ArchiveField}[2]{%
+  \BAIfSerikaTF{\raggedright}{}%
   {\sffamily\scriptsize\bfseries\color{BAThemeTitle}#1}\par
   {\sffamily\small\color{BAThemeInk}#2}\par\vspace{1.2mm}%
 }
 
 \newcommand{\BA@MissionField}[2]{%
+  \BAIfSerikaTF{\raggedright}{}%
   {\sffamily\scriptsize\bfseries\color{BAThemeTitle}#1}\par
   {\sffamily\small\color{BAThemeInk}#2}\par\vspace{1.35mm}%
 }
@@ -226,7 +228,9 @@
         \path[rounded corners=5pt,fill=BAThemeSoft!70!white]
           (-13,-15) rectangle (13,15);
         \clip[rounded corners=5pt] (-13,-15) rectangle (13,15);
-        \node[inner sep=0pt] at (0,0) {\includegraphics[width=26mm,height=30mm,keepaspectratio]{#1}};
+        \node[inner sep=0pt] at (0,0) {\BAIfSerikaTF
+          {\includegraphics[height=30mm]{#1}}%
+          {\includegraphics[width=26mm,height=30mm,keepaspectratio]{#1}}};
         \draw[BAThemePrimary!78,line width=0.45pt,rounded corners=5pt]
           (-13,-15) rectangle (13,15);
       \end{tikzpicture}%
@@ -255,6 +259,10 @@
   \def\BA@studentadvice{Keep the assumptions visible before applying a theorem.}%
   \def\BA@studentduty{Guide the reader through the chapter route.}%
   \def\BA@studentimage{}%
+  \BAIfSerikaTF{%
+    \def\BA@studentschool{Abydos}%
+    \def\BA@studentimage{assets/character/serika-smile.png}%
+  }{}%
 }
 
 \pgfkeys{/ba/student/.is family, /ba/student,
@@ -326,7 +334,7 @@
 \def\BA@missionoutput{A usable summary of the chapter.}
 
 \newcommand{\BA@ResetMission}{%
-  \def\BA@dossiertitle{MISSION DOSSIER}%
+  \def\BA@dossiertitle{\BAIfSerikaTF{SERIKA DOSSIER}{MISSION DOSSIER}}%
   \def\BA@missiontitle{MISSION BOARD}%
   \def\BA@missionobjective{State the main definitions and identify the estimates.}%
   \def\BA@missionprereq{Basic notation and previous chapter material.}%
@@ -384,12 +392,26 @@
 
 % Unified chapter dossier: upper student archive row + lower mission row.  This
 % replaces the old left/right layout and removes top/bottom alignment problems.
+\newcommand{\BA@SerikaDossierStyle}{%
+\tcbset{ba chapter dossier/.append style={
+  colbacktitle=SKNavy,
+  colframe=SKHair!60!white,
+  segmentation style={draw=SKPink!56,line width=.45pt,dash pattern=on 3pt off 2pt},
+  overlay unbroken and first={
+    \begin{scope}[shift={([xshift=-11mm,yshift=-4.25mm]frame.north east)},x=1mm,y=1mm]
+      \fill[SKPink] (0,0)--(1.3,0)--(2.5,3)--(1.2,3)--cycle;
+      \fill[SKTie] (2.5,0)--(3.8,0)--(5,3)--(3.7,3)--cycle;
+    \end{scope}
+  },
+}}%
+}
 \NewDocumentCommand{\BAChapterDossier}{m m}{%
   \begingroup
   \BA@ResetStudent
   \BA@ResetMission
   \pgfkeys{/ba/student,#1}%
   \pgfkeys{/ba/mission,#2}%
+  \BAIfSerikaTF{\BA@SerikaDossierStyle}{}%
   \Needspace{72mm}%
   \par\smallskip
   \noindent

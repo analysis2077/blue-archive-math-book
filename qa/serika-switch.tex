@@ -1,0 +1,26 @@
+% Select Serika at load time, then switch away, then return.
+\documentclass[theme=serika,parttoc=false,solutions=false]{ba-book}
+\usepackage{ba-ornament-boxes}
+\BASetup{title={Harmonic Analysis},subtitle={Course Notes},author={Analysis2077},
+         affiliation={Abydos High School},date={2026}}
+\begin{document}
+\frontmatter\maketitle
+\mainmatter
+\BAIfSerikaTF{}{\errmessage{Serika was not selected}}
+\BAChapterSetup{mission={A course note with a Fourier identity.}}
+\chapter{Frequency}
+\begin{BAOrnamentSerika}
+Every mode contributes its own share of energy.
+\end{BAOrnamentSerika}
+\begin{solution}SOLUTION-SHOULD-BE-HIDDEN\end{solution}
+\clearpage
+\BAPartSetup{theme=abydos}
+\BAIfSerikaTF{\errmessage{Serika leaked into Abydos}}{}
+\part{Abydos}
+\input{chapters/chapter07-abydos}
+\clearpage
+\BAPartSetup{theme=serika}
+\part{Harmonic Analysis}
+\BAIfSerikaTF{}{\errmessage{Serika did not return}}
+\input{chapters/chapter08-harmonic-analysis}
+\end{document}

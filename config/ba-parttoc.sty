@@ -102,6 +102,13 @@
 \expandafter\let\csname BA@PartTOCOrnamenthyakkiyako\endcsname\BA@PartTOCOrnamentHyakkiyako
 \expandafter\let\csname BA@PartTOCOrnamentabydos\endcsname\BA@PartTOCOrnamentAbydos
 
+\newcommand{\BA@PartTOCOrnamentserika}{%
+  \tikz[baseline=-.55ex,x=1mm,y=1mm,line cap=round]{%
+    \draw[BAThemeTOCLine,line width=.65pt] (0,0)--(6.8,0);
+    \draw[SKPink,line width=1.55pt] (8.3,-1.55)--(9.6,1.55);
+    \draw[SKTie,line width=1.55pt] (10.8,-1.55)--(12.1,1.55);
+  }%
+}
 \newcommand{\BA@PartTOCOrnament}{%
   \ifcsname BA@PartTOCOrnament\BA@ThemeId\endcsname
     \csname BA@PartTOCOrnament\BA@ThemeId\endcsname
